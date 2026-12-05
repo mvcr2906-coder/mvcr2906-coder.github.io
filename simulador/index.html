@@ -31,6 +31,7 @@ body{
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px;min-width:0}
 @media(max-width:420px){.tag{font-size:8.5px;letter-spacing:.10em;padding:5px 8px}}
 
+/* ---------- HEADER ---------- */
 header{
   border-bottom:1px solid var(--line2);
   background:linear-gradient(180deg,rgba(20,20,20,.95),rgba(10,10,10,.6));
@@ -56,6 +57,7 @@ header{
   background:rgba(212,167,60,.06);
 }
 
+/* ---------- HERO ---------- */
 .hero{padding:34px 0 6px}
 .eyebrow{font-size:10.5px;letter-spacing:.30em;color:var(--gold);font-weight:800;margin-bottom:12px}
 h1{
@@ -65,6 +67,7 @@ h1{
 h1 em{font-style:normal;color:var(--gold2)}
 .sub{color:var(--muted);font-size:14.5px;max-width:640px;margin:0}
 
+/* ---------- GRID ---------- */
 .layout{display:grid;grid-template-columns:360px minmax(0,1fr);gap:22px;margin-top:26px;align-items:start}
 .layout>*{min-width:0}
 @media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr);gap:18px}}
@@ -133,6 +136,7 @@ label{display:block;font-size:10.5px;letter-spacing:.14em;font-weight:700;color:
 }
 .btn-ghost:hover{background:rgba(212,167,60,.07)}
 
+/* ---------- RESULT ---------- */
 .res{min-height:200px}
 .empty{
   padding:60px 24px;text-align:center;color:#5e5e5e;
@@ -207,6 +211,7 @@ details[open] summary::before{content:"–"}
 .act{display:flex;gap:9px;margin-top:18px}
 .act button{flex:1}
 
+/* tabela */
 .tblwrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;border:1px solid var(--line2);border-radius:13px;margin-top:22px}
 table{width:100%;border-collapse:collapse;font-size:12px;min-width:700px}
 th{
@@ -256,20 +261,21 @@ footer b{color:#8a8a8a}
     </div>
     <div class="brand"><b>DRIVE</b><span>ECOSSISTEMA</span></div>
     <div class="spacer"></div>
-    <div class="tag">SIMULADOR DE CONTEMPLAÇÃO</div>
+    <div class="tag">743 ASSEMBLEIAS</div>
   </div>
 </header>
 
 <div class="wrap">
 
   <div class="hero">
-    <div class="eyebrow">CRUZAMENTO DE DADOS DE GRUPO</div>
+    <div class="eyebrow">743 ASSEMBLEIAS REAIS · 38 GRUPOS</div>
     <h1>Onde o seu lance tem <em>mais chance</em>.</h1>
-    <p class="sub">Cruza bem, crédito, prazo e lance com a média real de lance de cada grupo e mostra o ranking de onde você entra com mais força.</p>
+    <p class="sub">Cruza o seu lance com o que <b style="color:#c9c2b0;font-weight:700">venceu de verdade</b> em 743 assembleias de 38 grupos e mostra onde você entra com mais força.</p>
   </div>
 
   <div class="layout">
 
+    <!-- ============ FORM ============ -->
     <div class="card form">
       <div class="fld">
         <label>Bem / veículo</label>
@@ -317,6 +323,7 @@ footer b{color:#8a8a8a}
       <button class="btn" id="simular">SIMULAR</button>
     </div>
 
+    <!-- ============ RESULT ============ -->
     <div class="res" id="res">
       <div class="empty">
         <svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -330,55 +337,25 @@ footer b{color:#8a8a8a}
   </div>
 
   <footer>
-    <b>Fonte dos dados:</b> tabela de grupos em andamento — média real de lance por grupo, taxa de administração e prazo restante.
-    Rendimento e valores são calculados na hora. <b>Este simulador não promete contemplação.</b>
+    <b>Fonte dos dados:</b> 743 assembleias reais de 38 grupos em andamento — o lance que efetivamente venceu em cada uma,
+    mais a média de lance do grupo, a taxa de administração e o prazo restante.
+    A chance é a contagem: em quantas dessas assembleias o seu lance teria vencido. <b>Este simulador não promete contemplação.</b>
     Probabilidade estatística não é garantia: a contemplação depende da assembleia, do lance dos outros participantes e das regras da administradora.
     Valores de parcela e crédito são simulados e podem variar conforme a atualização do bem, do grupo e do contrato. Consulte o boletim vigente antes de fechar.
   </footer>
 </div>
 
 <script>
-const BASE=[
-{g:"003247",r:20,t:84,ta:15,m:13.89,pc:2296.97,c:168000,a:"065"},
-{g:"003250",r:20,t:84,ta:15,m:18.96,pc:2296.97,c:168000,a:"065"},
-{g:"003251",r:20,t:84,ta:15,m:19.28,pc:2296.97,c:168000,a:"065"},
-{g:"003259",r:22,t:84,ta:15,m:14.11,pc:2092.42,c:154000,a:"063"},
-{g:"003248",r:20,t:84,ta:15,m:23.01,pc:2296.97,c:168000,a:"065"},
-{g:"003265",r:23,t:84,ta:15,m:19.07,pc:2003.52,c:148000,a:"062"},
-{g:"003232",r:19,t:84,ta:15,m:24.21,pc:2415.37,c:178000,a:"066"},
-{g:"003263",r:23,t:84,ta:15,m:21.26,pc:2003.52,c:148000,a:"062"},
-{g:"003262",r:22,t:84,ta:15,m:21.71,pc:2092.42,c:154000,a:"063"},
-{g:"003258",r:21,t:84,ta:15,m:22.08,pc:2189.82,c:160000,a:"064"},
-{g:"003260",r:22,t:84,ta:15,m:22.71,pc:2092.42,c:154000,a:"063"},
-{g:"003253",r:21,t:84,ta:15,m:23.38,pc:2189.82,c:160000,a:"064"},
-{g:"003266",r:23,t:84,ta:15,m:23.46,pc:2003.52,c:148000,a:"062"},
-{g:"003267",r:23,t:84,ta:15,m:24.70,pc:2003.52,c:148000,a:"062"},
-{g:"003268",r:24,t:84,ta:15,m:24.91,pc:1921.97,c:142000,a:"061"},
-{g:"003256",r:21,t:84,ta:15,m:25.19,pc:2189.82,c:160000,a:"064"},
-{g:"003257",r:24,t:84,ta:15,m:25.75,pc:1921.97,c:142000,a:"064"},
-{g:"003272",r:24,t:84,ta:16,m:25.89,pc:1943.17,c:142000,a:"061"},
-{g:"003275",r:25,t:84,ta:16,m:24.00,pc:1867.37,c:136000,a:"060"},
-{g:"003276",r:25,t:84,ta:16,m:26.43,pc:1867.37,c:136000,a:"060"},
-{g:"003277",r:25,t:84,ta:16,m:26.89,pc:1867.37,c:136000,a:"060"},
-{g:"003269",r:24,t:84,ta:15,m:28.79,pc:1921.97,c:142000,a:"061"},
-{g:"003274",r:25,t:84,ta:16,m:29.10,pc:1867.37,c:136000,a:"060"},
-{g:"003279",r:26,t:84,ta:16,m:29.71,pc:1797.37,c:130000,a:"059"},
-{g:"003270",r:24,t:84,ta:15,m:31.77,pc:1921.97,c:142000,a:"061"},
-{g:"003281",r:26,t:84,ta:16,m:32.14,pc:1797.37,c:130000,a:"059"},
-{g:"003280",r:26,t:84,ta:16,m:32.28,pc:1797.37,c:130000,a:"059"},
-{g:"003282",r:27,t:84,ta:16,m:31.72,pc:1732.52,c:126000,a:"058"},
-{g:"003283",r:27,t:84,ta:16,m:33.28,pc:1732.52,c:126000,a:"058"},
-{g:"003291",r:29,t:84,ta:16,m:31.98,pc:1616.32,c:118000,a:"056"},
-{g:"003293",r:29,t:84,ta:16,m:37.30,pc:1616.32,c:118000,a:"056"},
-{g:"003294",r:30,t:84,ta:16,m:38.64,pc:1564.07,c:114000,a:"055"},
-{g:"003298",r:31,t:84,ta:16,m:43.07,pc:1515.12,c:112000,a:"054"},
-{g:"003322",r:72,t:84,ta:17,m:61.16,pc:1648.04,c:118000,a:"037"},
-{g:"003331",r:84,t:96,ta:17,m:65.00,pc:1428.68,c:117000,a:"002"},
-{g:"003327",r:84,t:96,ta:17,m:69.53,pc:1428.68,c:117000,a:"013"},
-{g:"003329",r:84,t:92,ta:17,m:70.65,pc:1428.68,c:112000,a:"009"},
-{g:"003328",r:84,t:95,ta:17,m:71.22,pc:1428.68,c:116000,a:"012"}
-];
+/* ================= BASE REAL DE GRUPOS =================
+   g=grupo  r=prazo restante  t=prazo total  ta=taxa adm %
+   m=média real de lance do grupo (% sobre preço do bem)
+   pc=parcela cheia atual   c=crédito de referência   a=assembleia
+   A parcela é proporcional ao crédito, então escalamos por crédito-alvo.
+========================================================== */
+const BASE_RAW=[["003232",19,84,15.0,24.21,2415.37,176000,"066",[37.29,28.96,46.29,39.82,45.11,43.78,44.72,45.51,44.11,19.61,39.91,15.6,27.51,23.51,46.43,25.0,33.25,20.0,38.13,25.0,3.12]],["003247",20,84,15.0,13.89,2296.97,168000,"065",[42.84,49.13,46.61,47.34,45.22,27.46,24.25,37.84,40.28,32.86,43.1,32.95,34.0,38.46,38.05,34.34,17.3,20.0,3.0,5.0,15.82]],["003250",20,84,15.0,18.96,2296.97,168000,"065",[46.43,45.24,44.05,42.86,41.67,31.22,39.29,9.86,36.91,35.72,34.52,33.33,27.46,29.76,28.57,27.38,15.0,25.0,23.81,7.87]],["003251",20,84,15.0,19.28,2296.97,168000,"065",[42.98,45.24,44.05,42.86,41.67,40.48,39.29,38.1,36.91,35.72,34.52,33.33,32.14,30.95,29.76,28.57,10.0,25.0,25.0,10.0,16.11]],["003248",20,84,15.0,23.01,2296.97,168000,"065",[47.22,25.93,11.46,25.01,30.21,8.21,47.02,43.68,47.02,51.79,46.92,34.48,35.81,7.32,44.9,28.57,21.78,30.0,10.0,30.0,17.53]],["003258",21,84,15.0,22.08,2189.82,160000,"064",[31.34,40.2,41.02,44.5,43.1,51.72,51.54,54.47,28.45,36.06,33.25,40.71,43.54,44.0,27.4,33.05,22.58,10.0,25.5,27.75,26.0]],["003253",21,84,15.0,23.38,2189.82,160000,"064",[40.53,46.43,45.24,44.05,42.86,41.67,40.48,39.29,38.1,36.91,35.72,30.95,33.33,27.77,30.95,29.76,28.57,27.38,26.0,25.0,18.07]],["003256",21,84,15.0,25.19,2189.82,160000,"064",[47.62,46.43,36.1,37.93,42.86,41.67,40.48,39.29,38.1,36.91,35.72,34.52,18.21,30.79,30.95,28.0,27.0,27.38,26.0,22.2,9.44]],["003259",22,84,15.0,14.11,2092.42,153000,"063",[39.15,47.22,40.01,32.27,46.6,45.32,49.7,44.96,43.1,44.01,26.65,17.9,34.48,35.01,38.68,39.0,43.0,10.0,5.0,44.64,25.0]],["003262",22,84,15.0,21.71,2092.42,153000,"063",[23.45,47.62,46.43,45.24,29.37,42.86,41.67,40.48,39.29,38.1,36.91,35.72,34.09,33.33,32.14,30.95,29.76,28.57,27.38,5.57,22.5]],["003260",22,84,15.0,22.71,2092.42,153000,"063",[48.81,47.62,46.43,38.02,44.05,42.86,41.67,40.48,39.29,38.1,36.91,35.72,34.52,33.33,32.14,25.0,28.0,28.57,27.38,26.19,25.0]],["003265",23,84,15.0,19.07,2003.52,146000,"062",[33.46,15.77,25.01,33.01,40.8,44.05,36.56,41.67,40.48,39.29,21.96,36.91,35.72,34.52,33.33,32.14,19.0,15.0,27.38,23.0]],["003263",23,84,15.0,21.26,2003.52,146000,"062",[50.0,48.81,43.74,31.35,33.33,44.05,42.86,40.48,39.29,38.1,36.91,35.72,34.52,33.33,32.14,30.0,29.76,10.0,21.0]],["003266",23,84,15.0,23.46,2003.52,146000,"062",[19.81,41.59,43.7,46.43,45.24,44.05,39.42,41.67,40.48,39.29,38.1,36.91,35.72,18.83,33.33,30.0,30.95,29.76,28.57,18.5,12.83]],["003267",23,84,15.0,24.7,2003.52,146000,"062",[50.0,41.71,47.62,41.6,45.24,44.05,42.86,41.67,40.48,39.29,38.1,36.91,3.77,30.17,29.56,32.14,30.95,29.76,10.0,16.0,26.19]],["003268",24,84,15.0,24.91,1921.97,140000,"061",[39.09,50.0,48.81,47.62,46.43,45.24,44.05,42.86,25.12,40.48,39.29,38.1,36.91,35.72,34.52,20.0,25.0,30.95,29.76,28.57,26.0]],["003257",24,87,15.0,25.75,1921.97,145000,"064",[38.28,39.06,45.24,44.05,34.92,33.18,40.48,39.29,38.1,36.91,35.72,34.52,33.33,32.14,30.95,29.76,28.57,27.38,26.19,25.0,23.81]],["003272",24,84,16.0,25.89,1943.17,141000,"061",[44.22,45.41,48.81,47.62,46.43,40.9,44.05,42.86,41.67,40.48,39.29,38.1,30.07,33.0,34.52,33.33,26.0,20.0,29.76,28.57,27.38]],["003269",24,84,15.0,28.79,1921.97,140000,"061",[21.21,41.01,48.81,47.62,46.43,45.24,44.05,42.86,41.67,40.48,39.29,32.14,33.05,35.72,34.52,18.97,15.0,30.95,29.76,28.57,18.0]],["003270",24,84,15.0,31.77,1921.97,140000,"061",[38.08,43.5,48.61,45.41,45.55,31.64,27.81,42.58,47.72,45.01,45.11,44.5,47.0,35.7,35.52,34.0,19.0,35.0,35.0,46.43,40.0]],["003275",25,84,16.0,24.0,1867.37,135000,"060",[44.01,41.09,41.53,44.31,47.62,46.43,45.24,44.05,42.86,41.67,40.48,39.29,33.77,36.91,35.72,34.52,33.33,10.0,30.95,25.0,28.57]],["003276",25,84,16.0,26.43,1867.37,135000,"060",[47.28,31.59,37.17,48.81,47.62,46.43,45.24,44.05,42.86,41.67,40.48,39.29,38.1,36.91,30.42,34.52,33.33,32.14,30.0,29.76,28.57]],["003277",25,84,16.0,26.89,1867.37,135000,"060",[35.54,33.23,39.03,43.05,47.62,46.43,45.24,44.05,42.86,41.67,40.48,39.29,38.1,36.91,35.72,34.52,33.33,32.14,30.0,29.76,28.57]],["003274",25,84,16.0,29.1,1867.37,135000,"060",[43.11,43.52,46.0,48.81,47.62,46.43,45.24,44.05,42.86,41.67,40.48,39.29,38.1,36.91,35.72,34.52,33.33,32.14,30.95,29.76,28.57]],["003279",26,84,16.0,29.71,1797.37,130000,"059",[32.78,42.93,45.44,50.0,48.81,47.62,46.43,31.48,44.05,42.86,41.67,40.48,39.29,15.56,36.91,35.72,34.52,33.33,32.14,30.95,29.76]],["003281",26,84,16.0,32.14,1797.37,130000,"059",[39.41,42.37,42.37,46.21,38.82,47.62,42.99,45.24,44.05,42.86,41.67,40.48,39.29,36.13,29.79,35.72,34.52,33.33,32.14,30.95,29.76]],["003280",26,84,16.0,32.28,1797.37,130000,"059",[45.71,41.23,39.36,46.5,48.02,48.22,49.0,43.1,45.57,39.87,46.93,46.0,46.35,15.19,40.0,34.0,32.65,34.1,40.0,45.0,32.0]],["003282",27,84,16.0,31.72,1732.52,125000,"058",[49.18,45.7,47.43,45.64,47.22,46.21,25.04,39.55,47.46,48.67,48.11,13.16,43.31,44.43,42.25,42.0,38.1,34.66,40.0,40.0,34.2]],["003283",27,84,16.0,33.28,1732.52,125000,"058",[44.4,45.41,52.38,51.19,50.0,48.81,21.7,46.43,45.24,44.05,21.4,41.67,40.48,39.29,38.1,36.91,35.72,34.52,33.33,32.14,30.95]],["003291",29,84,16.0,31.98,1616.32,117000,"056",[34.56,46.94,54.76,48.94,52.38,51.19,50.0,32.99,43.79,46.43,45.24,32.41,40.0,35.02,40.48,39.29,20.0,36.91,35.72,34.52,33.33]],["003293",29,84,16.0,37.3,1616.32,117000,"056",[46.12,46.25,51.41,46.79,27.63,46.23,52.54,51.01,50.37,55.08,45.01,43.87,56.25,27.29,38.9,42.0,44.0,37.8,45.9,41.0]],["003294",30,84,16.0,38.64,1564.07,113000,"055",[43.77,43.93,44.44,49.13,46.0,45.41,46.02,50.0,42.71,42.98,42.98,30.82,16.95,42.86,41.67,40.48,39.29,38.1,36.91,35.72,34.52]],["003298",31,84,16.0,43.07,1515.12,110000,"054",[45.99,40.09,48.43,50.85,51.23,47.78,54.24,51.55,62.5,51.01,29.2,52.15,49.0,49.0,47.0,48.0,47.7,41.0,41.02,40.68,41.0]],["003322",72,108,17.0,61.16,1648.04,152000,"037",[67.0,67.0,67.0,68.0,69.0,70.0,65.0,68.0,65.0,67.0,65.0,60.0,60.0,60.0,60.08,61.0,62.0,62.0,60.0,60.0,60.0]],["003331",84,85,17.0,65.0,1428.68,104000,"002",[65.0,67.0]],["003327",84,96,17.0,69.53,1428.68,117000,"013",[67.0,66.5,67.05,65.0,66.09,67.16,65.0,70.5,72.0,65.0,69.02,68.0]],["003329",84,92,17.0,70.65,1428.68,112000,"009",[62.07,63.22,65.0,71.59,72.48,69.0,70.0,69.46]],["003328",84,95,17.0,71.22,1428.68,116000,"012",[68.0,68.12,69.4,65.48,68.11,69.82,70.0,70.0,71.0,69.6,70.0,65.0]]];
+const BASE=BASE_RAW.map(a=>({g:a[0],r:a[1],t:a[2],ta:a[3],m:a[4],pc:a[5],c:a[6],a:a[7],hist:a[8]}));
 
+/* ============ HELPERS ============ */
 const $=s=>document.querySelector(s);
 const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 const brl2=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:2,maximumFractionDigits:2});
@@ -386,14 +363,17 @@ const pct=n=>n.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDi
 const parseBR=s=>{s=String(s||'').replace(/[^\d,]/g,'');if(!s)return 0;s=s.replace(/\./g,'').replace(',','.');const n=parseFloat(s);return isNaN(n)?0:n;};
 const fmtInput=(el)=>{const v=parseBR(el.value);el.value=v?v.toLocaleString('pt-BR'):'';};
 
+/* ============ ESTADO ============ */
 let prazoMax=120;
 
+/* máscara nos campos de dinheiro */
 ['#credito','#lance','#embutido'].forEach(sel=>{
   const el=$(sel);
   el.addEventListener('input',()=>fmtInput(el));
   el.addEventListener('blur',()=>fmtInput(el));
 });
 
+/* chips de crédito */
 $('#chipsCred').addEventListener('click',e=>{
   const b=e.target.closest('.chip');if(!b)return;
   document.querySelectorAll('#chipsCred .chip').forEach(c=>c.classList.remove('on'));
@@ -401,6 +381,7 @@ $('#chipsCred').addEventListener('click',e=>{
   $('#credito').value=Number(b.dataset.c).toLocaleString('pt-BR');
   simular();
 });
+/* chips de prazo */
 $('#chipsPrazo').addEventListener('click',e=>{
   const b=e.target.closest('.chip');if(!b)return;
   document.querySelectorAll('#chipsPrazo .chip').forEach(c=>c.classList.remove('on'));
@@ -408,6 +389,7 @@ $('#chipsPrazo').addEventListener('click',e=>{
   prazoMax=Number(b.dataset.p);
   simular();
 });
+/* switch embutido */
 $('#swEmb').addEventListener('click',()=>{
   const sw=$('#swEmb');sw.classList.toggle('on');
   $('#wrapEmb').style.display=sw.classList.contains('on')?'block':'none';
@@ -417,6 +399,7 @@ $('#swEmb').addEventListener('click',()=>{
   simular();
 });
 
+/* ============ MOTOR ============ */
 function simular(){
   const credito=parseBR($('#credito').value);
   const lanceProprio=parseBR($('#lance').value);
@@ -437,22 +420,37 @@ function simular(){
   const creditoLiq=credito-embutido;
 
   const props=BASE.map(g=>{
+    // preço do bem = crédito x (1 + taxa de administração)
     const precoBem=credito*(1+g.ta/100);
-    const parcCheia=precoBem/g.t;
-    const lancePct=precoBem>0?(lanceTotal/precoBem*100):0;
-    const ratio=g.m>0?(lancePct/g.m):0;
+    const parcCheia=precoBem/g.t;                            // parcela cheia
+    const lancePct=precoBem>0?(lanceTotal/precoBem*100):0;   // lance sobre o PREÇO DO BEM
+    const ratio=g.m>0?(lancePct/g.m):0;                      // seu lance / média do grupo
 
-    let p=1-Math.exp(-0.80*Math.pow(Math.max(ratio,0.0001),1.15));
-    p=Math.max(0.004,Math.min(0.92,p));
+    // chance por assembleia — saturação calibrada na média do grupo
+    // ===== chance EMPÍRICA: quantas das assembleias reais do grupo esse lance teria vencido =====
+    const hist=g.hist||[];
+    const nA=hist.length;
+    const venceu=hist.filter(h=>h<=lancePct).length;
+    // suavização Beta(0.5,0.5) para não dar 0% nem 100% com amostra pequena
+    let p=(venceu+0.5)/(nA+1);
+    // amostra pequena puxa para a média geral dos grupos
+    if(nA<6){
+      const mediaGeral=mediaGeralLance();
+      const w=nA/6;
+      p=p*w+mediaGeral*(1-w);
+    }
+    p=Math.max(0.01,Math.min(0.95,p));
 
     const saldo=Math.max(0,precoBem-lanceTotal);
-    const posReduzValor=g.r>0?saldo/g.r:0;
-    const mesesSeReduzirPrazo=parcCheia>0?saldo/parcCheia:0;
+
+    // pós-contemplação: as duas opções reais
+    const posReduzValor=g.r>0?saldo/g.r:0;                   // mantém prazo, cai a parcela
+    const mesesSeReduzirPrazo=parcCheia>0?saldo/parcCheia:0; // mantém parcela, cai o prazo
 
     const alavancado=creditoLiq-lanceProprio;
     const desembolso=lanceProprio+parcCheia;
 
-    return {...g,precoBem,parcCheia,lancePct,ratio,p,saldo,
+    return {...g,precoBem,parcCheia,lancePct,ratio,p,saldo,venceu,nA,
             posReduzValor,mesesSeReduzirPrazo,alavancado,desembolso,creditoLiq};
   })
   .filter(x=>prazoMax>=120||x.r<=prazoMax)
@@ -464,11 +462,27 @@ function simular(){
   }
 
   props.forEach(x=>{
+    // ordena por chance, com leve bônus por prazo curto
+    // 55% chance · 25% parcela mais leve · 20% menos tempo pela frente
     x.score=x.p*0.55 + Math.max(0,1-x.parcCheia/4000)*0.25 + Math.max(0,1-x.r/96)*0.20;
   });
   props.sort((a,b)=>b.score-a.score);
 
   render(props,{credito,lanceProprio,embutido,usaEmb,lanceTotal,creditoLiq,bem});
+}
+
+
+function mediaGeralLance(){
+  const hs=BASE.flatMap(g=>g.hist||[]);
+  if(!hs.length)return 0.25;
+  const med=hs.reduce((a,b)=>a+b,0)/hs.length;
+  return hs.filter(h=>h<=med).length/hs.length;
+}
+function confianca(n){
+  if(n>=15)return{t:'sólida',w:'alta'};
+  if(n>=8)return{t:'boa',w:'média'};
+  if(n>=4)return{t:'limitada',w:'baixa'};
+  return{t:'fraca',w:'baixa'};
 }
 
 function nivel(p){
@@ -498,6 +512,14 @@ function render(props,ctx){
       <div class="mlbl"><span>Seu lance vs média do grupo</span><b>${pct(x.lancePct)} · média ${pct(x.m)}</b></div>
       <div class="meter"><i style="width:${barra}%"></i></div>
 
+      <div style="display:flex;gap:6px;align-items:center;padding:8px 10px;border-radius:9px;background:rgba(212,167,60,.05);border:1px solid rgba(212,167,60,.13);margin-bottom:12px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#D4A73C" stroke-width="1.8" stroke-linecap="round" style="width:14px;height:14px;flex:0 0 auto"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 2 4-5"/></svg>
+        <div style="font-size:11px;color:#c0b9a8;line-height:1.35">
+          Venceu <b style="color:var(--gold2)">${x.venceu} de ${x.nA}</b> assembleias reais ·
+          amostra ${confianca(x.nA).t}
+        </div>
+      </div>
+
       <div class="kpis">
         <div class="kpi"><div class="k">DESEMBOLSO NO 1º MÊS</div><div class="v">${brl(x.desembolso)}</div></div>
         <div class="kpi"><div class="k">PARCELA ATÉ CONTEMPLAR</div><div class="v">${brl2(x.parcCheia)}</div></div>
@@ -514,6 +536,14 @@ function render(props,ctx){
           <div><span>Saldo após o lance</span><b>${brl(x.saldo)}</b></div>
           <div><span>Prazo restante</span><b>${x.r} meses</b></div>
         </div>
+        ${x.hist.length?`
+        <div style="margin-top:12px">
+          <div style="font-size:10px;letter-spacing:.1em;color:#777;font-weight:800;margin-bottom:7px">LANCE QUE VENCEU NAS ÚLTIMAS ASSEMBLEIAS</div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px">
+            ${x.hist.slice(-8).map(h=>`<span style="font-size:11px;font-weight:700;padding:3px 7px;border-radius:5px;background:${h<=x.lancePct?'rgba(61,220,132,.14)':'rgba(255,255,255,.05)'};color:${h<=x.lancePct?'#3DDC84':'#8a8a8a'}">${h.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})}%</span>`).join('')}
+          </div>
+          <div style="font-size:10.5px;color:#666;margin-top:7px">Verde = seu lance teria vencido naquela assembleia.</div>
+        </div>`:''}
         <div style="margin-top:12px;padding:11px 12px;border-radius:10px;background:#0E0E0E;border:1px solid #232323">
           <div style="font-size:10px;letter-spacing:.1em;color:var(--gold);font-weight:800;margin-bottom:8px">DEPOIS DE CONTEMPLAR</div>
           <div style="display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:12px">
@@ -540,7 +570,7 @@ function render(props,ctx){
       <td class="pc">${brl2(x.parcCheia)}</td>
       <td>${brl(x.desembolso)}</td>
       <td>${Math.round(x.p*100)}%</td>
-      <td><span class="badge ${n.c}" style="font-size:9px">${n.t}</span></td>
+      <td style="font-size:11px;color:#9a9a9a">${x.venceu}/${x.nA}</td>
     </tr>`;
   }).join('');
 
@@ -554,7 +584,7 @@ function render(props,ctx){
 
     <div class="alert">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
-      <div><b>Leia antes de usar com o cliente:</b> a chance compara o seu lance com a média real de lance de cada grupo. Não é garantia de contemplação — depende da assembleia e do lance dos outros participantes.</div>
+      <div><b>Leia antes de usar com o cliente:</b> a chance é histórica — em quantas das últimas assembleias reais do grupo o seu lance teria vencido. Passado não garante futuro: depende do lance dos outros participantes na assembleia do mês.</div>
     </div>
 
     ${cards}
@@ -564,7 +594,7 @@ function render(props,ctx){
       <table>
         <thead><tr>
           <th>Grupo</th><th>Ass.</th><th>Restam</th><th>Média lance</th><th>Seu lance</th>
-          <th>Parcela cheia</th><th>1º mês</th><th>Chance</th><th>Nível</th>
+          <th>Parcela cheia</th><th>1º mês</th><th>Chance</th><th>Venceu</th>
         </tr></thead>
         <tbody>${rows}</tbody>
       </table>
@@ -603,23 +633,17 @@ ${linhas}
 
 Simulação com base na média real de lance de cada grupo. Não é garantia de contemplação — depende da assembleia e do lance dos demais participantes.`;
 
-  const ok=()=>{
+  navigator.clipboard.writeText(txt).then(()=>{
     const b=$('#copiar');const o=b.textContent;
     b.textContent='✓ COPIADO';b.style.color='#3DDC84';
     setTimeout(()=>{b.textContent=o;b.style.color='';},1800);
-  };
-  if(navigator.clipboard&&window.isSecureContext){
-    navigator.clipboard.writeText(txt).then(ok).catch(()=>fallback());
-  } else fallback();
-  function fallback(){
-    const ta=document.createElement('textarea');ta.value=txt;
-    ta.style.position='fixed';ta.style.opacity='0';
-    document.body.appendChild(ta);ta.select();
-    try{document.execCommand('copy');ok();}catch(e){alert('Selecione e copie manualmente.');}
-    ta.remove();
-  }
+  }).catch(()=>{
+    const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);
+    ta.select();document.execCommand('copy');ta.remove();
+  });
 }
 
+/* ============ INIT ============ */
 $('#simular').addEventListener('click',simular);
 $('#bem').addEventListener('keydown',e=>{if(e.key==='Enter')simular();});
 simular();
