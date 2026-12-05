@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0A0A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Simulador de contemplação DRIVE — cruza crédito, prazo e lance com a média real de lance de cada grupo.">
+<title>DRIVE · Simulador de Contemplação</title>
+<style>
+:root{
+  --bg:#0A0A0A; --bg2:#0F0F0F; --panel:#141414; --panel2:#1A1A1A;
+  --line:rgba(212,167,60,.20); --line2:rgba(255,255,255,.07);
+  --gold:#D4A73C; --gold2:#F2CE72; --txt:#F5F3EF; --muted:#9C9C9C;
+  --ok:#3DDC84; --warn:#F5B942; --bad:#F2685C;
+  --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1100px 600px at 12% -10%, rgba(212,167,60,.10), transparent 60%),
+    radial-gradient(900px 500px at 95% 0%, rgba(212,167,60,.055), transparent 55%),
+    var(--bg);
+  color:var(--txt);
+  font-family:"Inter","SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  padding-bottom:60px;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px;min-width:0}
+@media(max-width:420px){.tag{font-size:8.5px;letter-spacing:.10em;padding:5px 8px}}
+
+header{
+  border-bottom:1px solid var(--line2);
+  background:linear-gradient(180deg,rgba(20,20,20,.95),rgba(10,10,10,.6));
+  backdrop-filter:blur(12px); position:sticky; top:0; z-index:50;
+}
+.hd{display:flex;align-items:center;gap:14px;padding:14px 0;min-width:0}
+.hd .tag{overflow:hidden;text-overflow:ellipsis}
+.mark{
+  width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#2A2A2A,#0E0E0E);
+  border:1px solid var(--line);
+  box-shadow:0 0 0 1px rgba(0,0,0,.6), 0 10px 26px -14px rgba(212,167,60,.7);
+  flex:0 0 auto;
+}
+.mark svg{width:20px;height:20px}
+.brand{display:flex;flex-direction:column;line-height:1.05}
+.brand b{font-size:15px;letter-spacing:.24em;font-weight:800;color:var(--txt)}
+.brand span{font-size:9.5px;letter-spacing:.30em;color:var(--gold);font-weight:700}
+.hd .spacer{flex:1}
+.tag{
+  font-size:10px;letter-spacing:.16em;font-weight:700;color:var(--gold);
+  border:1px solid var(--line);border-radius:99px;padding:6px 12px;white-space:nowrap;
+  background:rgba(212,167,60,.06);
+}
+
+.hero{padding:34px 0 6px}
+.eyebrow{font-size:10.5px;letter-spacing:.30em;color:var(--gold);font-weight:800;margin-bottom:12px}
+h1{
+  font-size:clamp(27px,5.2vw,44px);line-height:1.06;margin:0 0 14px;
+  font-weight:800;letter-spacing:-.025em;
+}
+h1 em{font-style:normal;color:var(--gold2)}
+.sub{color:var(--muted);font-size:14.5px;max-width:640px;margin:0}
+
+.layout{display:grid;grid-template-columns:360px minmax(0,1fr);gap:22px;margin-top:26px;align-items:start}
+.layout>*{min-width:0}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr);gap:18px}}
+
+.card{
+  background:linear-gradient(180deg,var(--panel),var(--bg2));
+  border:1px solid var(--line2);border-radius:var(--r);
+  box-shadow:0 24px 60px -40px rgba(0,0,0,.9);
+}
+.form{padding:20px;position:sticky;top:82px}
+@media(max-width:900px){.form{position:static}}
+
+.fld{margin-bottom:16px}
+label{display:block;font-size:10.5px;letter-spacing:.14em;font-weight:700;color:var(--muted);margin-bottom:7px;text-transform:uppercase}
+.inp{
+  width:100%;background:#0C0C0C;border:1px solid #2A2A2A;border-radius:11px;
+  color:var(--txt);padding:12px 13px;font-size:15px;font-weight:600;
+  font-family:inherit;outline:none;transition:border-color .15s,box-shadow .15s;
+}
+.inp:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,167,60,.13)}
+.inp::placeholder{color:#555;font-weight:500}
+.money{position:relative}
+.money span{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--gold);font-weight:700;font-size:13px;pointer-events:none}
+.money input{padding-left:36px}
+
+.hint{font-size:11px;color:#6E6E6E;margin-top:6px;line-height:1.4}
+.hint b{color:var(--gold);font-weight:700}
+
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{
+  flex:1;min-width:62px;text-align:center;padding:9px 6px;border-radius:10px;
+  border:1px solid #2A2A2A;background:#0C0C0C;color:var(--muted);
+  font-size:12.5px;font-weight:700;cursor:pointer;transition:.14s;font-family:inherit;
+}
+.chip:hover{border-color:#3a3a3a;color:#ddd}
+.chip.on{background:rgba(212,167,60,.12);border-color:var(--gold);color:var(--gold2)}
+
+.switch{
+  display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:11px;
+  border:1px solid #2A2A2A;background:#0C0C0C;cursor:pointer;user-select:none;
+}
+.switch .box{
+  width:18px;height:18px;border-radius:5px;border:1.6px solid #3a3a3a;flex:0 0 auto;
+  display:grid;place-items:center;transition:.15s;
+}
+.switch.on .box{background:var(--gold);border-color:var(--gold)}
+.switch .box svg{width:11px;height:11px;opacity:0;transition:.15s;stroke:#0A0A0A}
+.switch.on .box svg{opacity:1}
+.switch span{font-size:12.5px;font-weight:600;color:#c9c9c9}
+.switch.on span{color:var(--txt)}
+
+.btn{
+  width:100%;padding:15px;border-radius:12px;border:0;cursor:pointer;
+  font-family:inherit;font-size:14px;font-weight:800;letter-spacing:.05em;
+  background:linear-gradient(180deg,var(--gold2),var(--gold));color:#0A0A0A;
+  transition:.15s; box-shadow:0 12px 30px -14px rgba(212,167,60,.75);
+}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(1px)}
+.btn-ghost{
+  width:100%;padding:12px;border-radius:11px;cursor:pointer;font-family:inherit;
+  font-size:12.5px;font-weight:700;color:var(--gold);background:transparent;
+  border:1px solid var(--line);transition:.15s;
+}
+.btn-ghost:hover{background:rgba(212,167,60,.07)}
+
+.res{min-height:200px}
+.empty{
+  padding:60px 24px;text-align:center;color:#5e5e5e;
+  border:1px dashed #262626;border-radius:var(--r);
+}
+.empty svg{width:38px;height:38px;margin-bottom:12px;opacity:.5}
+.empty b{display:block;color:#8a8a8a;font-size:14px;margin-bottom:4px;font-weight:700}
+
+.summary{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;overflow:hidden;
+  border-radius:14px;border:1px solid var(--line2);background:var(--line2);margin-bottom:16px;
+}
+@media(max-width:640px){.summary{grid-template-columns:repeat(2,1fr)}}
+.sm{background:var(--panel);padding:14px 13px}
+.sm .k{font-size:9.5px;letter-spacing:.13em;color:#777;font-weight:700;margin-bottom:5px;text-transform:uppercase}
+.sm .v{font-size:16px;font-weight:800;letter-spacing:-.01em}
+.sm .v.gold{color:var(--gold2)}
+
+.prop{
+  border:1px solid var(--line2);border-radius:15px;padding:16px;margin-bottom:12px;
+  background:linear-gradient(180deg,var(--panel),var(--bg2));
+  position:relative;overflow:hidden;
+}
+.prop.best{border-color:rgba(212,167,60,.45);background:linear-gradient(180deg,#171510,#0F0E0B)}
+.prop.best::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.ph{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.rank{
+  width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:0 0 auto;
+  font-size:12px;font-weight:800;background:#232323;color:#8a8a8a;
+}
+.prop.best .rank{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#0A0A0A}
+.pname{flex:1;min-width:0}
+.pname b{display:block;font-size:15px;font-weight:800;letter-spacing:-.01em}
+.pname small{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+.badge{
+  font-size:10px;font-weight:800;letter-spacing:.09em;padding:5px 9px;border-radius:6px;white-space:nowrap;
+}
+.bg-alta{background:rgba(61,220,132,.13);color:var(--ok)}
+.bg-media{background:rgba(245,185,66,.14);color:var(--warn)}
+.bg-baixa{background:rgba(242,104,92,.13);color:var(--bad)}
+
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+@media(max-width:560px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi .k{font-size:9.5px;letter-spacing:.1em;color:#777;font-weight:700;margin-bottom:3px}
+.kpi .v{font-size:15px;font-weight:800}
+.kpi .v.s{font-size:12.5px;font-weight:700;color:#cfcfcf}
+
+.meter{height:6px;border-radius:99px;background:#232323;overflow:hidden;margin:2px 0 10px}
+.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.mlbl{display:flex;justify-content:space-between;font-size:10.5px;color:#777;margin-bottom:5px}
+.mlbl b{color:var(--gold2)}
+
+details{border-top:1px solid var(--line2);padding-top:11px;margin-top:2px}
+summary{
+  cursor:pointer;font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.05em;
+  list-style:none;display:flex;align-items:center;gap:6px;
+}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";color:var(--gold);font-weight:800;font-size:13px}
+details[open] summary::before{content:"–"}
+.dgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 16px;margin-top:11px;font-size:12px}
+.dgrid div{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed #232323}
+.dgrid span{color:#777}
+.dgrid b{color:#e6e6e6;font-weight:700;text-align:right}
+
+.alert{
+  display:flex;gap:11px;padding:13px 14px;border-radius:12px;margin-bottom:16px;
+  background:rgba(212,167,60,.06);border:1px solid var(--line);font-size:12px;color:#c8bda3;line-height:1.45;
+}
+.alert svg{flex:0 0 auto;width:16px;height:16px;stroke:var(--gold);margin-top:1px}
+
+.act{display:flex;gap:9px;margin-top:18px}
+.act button{flex:1}
+
+.tblwrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;border:1px solid var(--line2);border-radius:13px;margin-top:22px}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:700px}
+th{
+  text-align:right;padding:11px 12px;background:#131313;color:#7a7a7a;
+  font-size:9.5px;letter-spacing:.1em;font-weight:800;text-transform:uppercase;
+  border-bottom:1px solid var(--line2);position:sticky;top:0;
+}
+th:first-child,td:first-child{text-align:left}
+td{padding:10px 12px;text-align:right;border-bottom:1px solid #1c1c1c;color:#d8d8d8}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:rgba(212,167,60,.035)}
+td.g{font-weight:800;color:var(--txt);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+td.pc{font-weight:800;color:var(--gold2)}
+
+footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line2);color:#5c5c5c;font-size:11px;line-height:1.65}
+footer b{color:#8a8a8a}
+
+.sectitle{display:flex;align-items:center;gap:10px;margin:30px 0 12px}
+.sectitle h2{font-size:14px;margin:0;font-weight:800;letter-spacing:.02em}
+.sectitle .ln{flex:1;height:1px;background:var(--line2)}
+
+@media print{
+  body{background:#fff;color:#111;padding:0}
+  header,.form,.act,footer{display:none!important}
+  .card,.prop{border-color:#ddd;background:#fff;box-shadow:none}
+  .layout{grid-template-columns:1fr}
+  .kpi .v,.sm .v,.pname b{color:#111}
+  .prop.best{background:#faf7ee}
+  .summary{background:#ddd}
+  .sm{background:#fff}
+  .inp{border-color:#ccc}
+  th{background:#f3f3f3;color:#444}
+  td{color:#222}
+  .badge,.chip{border:1px solid #ccc}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <div class="mark">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M8 4h5.2c4 0 6.8 2.9 6.8 8s-2.8 8-6.8 8H8V4z" stroke="#D4A73C" stroke-width="2.1" stroke-linejoin="round"/>
+        <path d="M12.4 9.2l2.9 2.8-2.9 2.8" stroke="#F2CE72" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="brand"><b>DRIVE</b><span>ECOSSISTEMA</span></div>
+    <div class="spacer"></div>
+    <div class="tag">SIMULADOR DE CONTEMPLAÇÃO</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">CRUZAMENTO DE DADOS DE GRUPO</div>
+    <h1>Onde o seu lance tem <em>mais chance</em>.</h1>
+    <p class="sub">Cruza bem, crédito, prazo e lance com a média real de lance de cada grupo e mostra o ranking de onde você entra com mais força.</p>
+  </div>
+
+  <div class="layout">
+
+    <div class="card form">
+      <div class="fld">
+        <label>Bem / veículo</label>
+        <input class="inp" id="bem" placeholder="Ex.: Jeep Compass Longitude" autocomplete="off">
+      </div>
+
+      <div class="fld">
+        <label>Crédito desejado</label>
+        <div class="money"><span>R$</span><input class="inp" id="credito" inputmode="numeric" value="120.000" autocomplete="off"></div>
+        <div class="chips" style="margin-top:8px" id="chipsCred">
+          <button class="chip" data-c="80000">80 mil</button>
+          <button class="chip" data-c="120000">120 mil</button>
+          <button class="chip" data-c="160000">160 mil</button>
+          <button class="chip" data-c="200000">200 mil</button>
+        </div>
+      </div>
+
+      <div class="fld">
+        <label>Prazo que você aceita</label>
+        <div class="chips" id="chipsPrazo">
+          <button class="chip" data-p="24">até 24m</button>
+          <button class="chip" data-p="36">36m</button>
+          <button class="chip" data-p="60">60m</button>
+          <button class="chip on" data-p="120">qualquer</button>
+        </div>
+      </div>
+
+      <div class="fld">
+        <label>Lance do seu bolso</label>
+        <div class="money"><span>R$</span><input class="inp" id="lance" inputmode="numeric" value="60.000" autocomplete="off"></div>
+        <div class="hint">O percentual é sempre sobre o preço do bem (crédito + taxa), nunca sobre o crédito.</div>
+      </div>
+
+      <div class="fld">
+        <div class="switch" id="swEmb">
+          <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+          <span>Usar parte do crédito como lance (embutido)</span>
+        </div>
+        <div id="wrapEmb" style="display:none;margin-top:9px">
+          <div class="money"><span>R$</span><input class="inp" id="embutido" inputmode="numeric" value="0" autocomplete="off"></div>
+          <div class="hint">Soma ao lance e sai do próprio crédito — reduz o valor líquido que você recebe.</div>
+        </div>
+      </div>
+
+      <button class="btn" id="simular">SIMULAR</button>
+    </div>
+
+    <div class="res" id="res">
+      <div class="empty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 4-6"/>
+        </svg>
+        <b>Preencha e clique em Simular</b>
+        O cruzamento leva menos de um segundo.
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <b>Fonte dos dados:</b> tabela de grupos em andamento — média real de lance por grupo, taxa de administração e prazo restante.
+    Rendimento e valores são calculados na hora. <b>Este simulador não promete contemplação.</b>
+    Probabilidade estatística não é garantia: a contemplação depende da assembleia, do lance dos outros participantes e das regras da administradora.
+    Valores de parcela e crédito são simulados e podem variar conforme a atualização do bem, do grupo e do contrato. Consulte o boletim vigente antes de fechar.
+  </footer>
+</div>
+
+<script>
+const BASE=[
+{g:"003247",r:20,t:84,ta:15,m:13.89,pc:2296.97,c:168000,a:"065"},
+{g:"003250",r:20,t:84,ta:15,m:18.96,pc:2296.97,c:168000,a:"065"},
+{g:"003251",r:20,t:84,ta:15,m:19.28,pc:2296.97,c:168000,a:"065"},
+{g:"003259",r:22,t:84,ta:15,m:14.11,pc:2092.42,c:154000,a:"063"},
+{g:"003248",r:20,t:84,ta:15,m:23.01,pc:2296.97,c:168000,a:"065"},
+{g:"003265",r:23,t:84,ta:15,m:19.07,pc:2003.52,c:148000,a:"062"},
+{g:"003232",r:19,t:84,ta:15,m:24.21,pc:2415.37,c:178000,a:"066"},
+{g:"003263",r:23,t:84,ta:15,m:21.26,pc:2003.52,c:148000,a:"062"},
+{g:"003262",r:22,t:84,ta:15,m:21.71,pc:2092.42,c:154000,a:"063"},
+{g:"003258",r:21,t:84,ta:15,m:22.08,pc:2189.82,c:160000,a:"064"},
+{g:"003260",r:22,t:84,ta:15,m:22.71,pc:2092.42,c:154000,a:"063"},
+{g:"003253",r:21,t:84,ta:15,m:23.38,pc:2189.82,c:160000,a:"064"},
+{g:"003266",r:23,t:84,ta:15,m:23.46,pc:2003.52,c:148000,a:"062"},
+{g:"003267",r:23,t:84,ta:15,m:24.70,pc:2003.52,c:148000,a:"062"},
+{g:"003268",r:24,t:84,ta:15,m:24.91,pc:1921.97,c:142000,a:"061"},
+{g:"003256",r:21,t:84,ta:15,m:25.19,pc:2189.82,c:160000,a:"064"},
+{g:"003257",r:24,t:84,ta:15,m:25.75,pc:1921.97,c:142000,a:"064"},
+{g:"003272",r:24,t:84,ta:16,m:25.89,pc:1943.17,c:142000,a:"061"},
+{g:"003275",r:25,t:84,ta:16,m:24.00,pc:1867.37,c:136000,a:"060"},
+{g:"003276",r:25,t:84,ta:16,m:26.43,pc:1867.37,c:136000,a:"060"},
+{g:"003277",r:25,t:84,ta:16,m:26.89,pc:1867.37,c:136000,a:"060"},
+{g:"003269",r:24,t:84,ta:15,m:28.79,pc:1921.97,c:142000,a:"061"},
+{g:"003274",r:25,t:84,ta:16,m:29.10,pc:1867.37,c:136000,a:"060"},
+{g:"003279",r:26,t:84,ta:16,m:29.71,pc:1797.37,c:130000,a:"059"},
+{g:"003270",r:24,t:84,ta:15,m:31.77,pc:1921.97,c:142000,a:"061"},
+{g:"003281",r:26,t:84,ta:16,m:32.14,pc:1797.37,c:130000,a:"059"},
+{g:"003280",r:26,t:84,ta:16,m:32.28,pc:1797.37,c:130000,a:"059"},
+{g:"003282",r:27,t:84,ta:16,m:31.72,pc:1732.52,c:126000,a:"058"},
+{g:"003283",r:27,t:84,ta:16,m:33.28,pc:1732.52,c:126000,a:"058"},
+{g:"003291",r:29,t:84,ta:16,m:31.98,pc:1616.32,c:118000,a:"056"},
+{g:"003293",r:29,t:84,ta:16,m:37.30,pc:1616.32,c:118000,a:"056"},
+{g:"003294",r:30,t:84,ta:16,m:38.64,pc:1564.07,c:114000,a:"055"},
+{g:"003298",r:31,t:84,ta:16,m:43.07,pc:1515.12,c:112000,a:"054"},
+{g:"003322",r:72,t:84,ta:17,m:61.16,pc:1648.04,c:118000,a:"037"},
+{g:"003331",r:84,t:96,ta:17,m:65.00,pc:1428.68,c:117000,a:"002"},
+{g:"003327",r:84,t:96,ta:17,m:69.53,pc:1428.68,c:117000,a:"013"},
+{g:"003329",r:84,t:92,ta:17,m:70.65,pc:1428.68,c:112000,a:"009"},
+{g:"003328",r:84,t:95,ta:17,m:71.22,pc:1428.68,c:116000,a:"012"}
+];
+
+const $=s=>document.querySelector(s);
+const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const brl2=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:2,maximumFractionDigits:2});
+const pct=n=>n.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+const parseBR=s=>{s=String(s||'').replace(/[^\d,]/g,'');if(!s)return 0;s=s.replace(/\./g,'').replace(',','.');const n=parseFloat(s);return isNaN(n)?0:n;};
+const fmtInput=(el)=>{const v=parseBR(el.value);el.value=v?v.toLocaleString('pt-BR'):'';};
+
+let prazoMax=120;
+
+['#credito','#lance','#embutido'].forEach(sel=>{
+  const el=$(sel);
+  el.addEventListener('input',()=>fmtInput(el));
+  el.addEventListener('blur',()=>fmtInput(el));
+});
+
+$('#chipsCred').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  document.querySelectorAll('#chipsCred .chip').forEach(c=>c.classList.remove('on'));
+  b.classList.add('on');
+  $('#credito').value=Number(b.dataset.c).toLocaleString('pt-BR');
+  simular();
+});
+$('#chipsPrazo').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  document.querySelectorAll('#chipsPrazo .chip').forEach(c=>c.classList.remove('on'));
+  b.classList.add('on');
+  prazoMax=Number(b.dataset.p);
+  simular();
+});
+$('#swEmb').addEventListener('click',()=>{
+  const sw=$('#swEmb');sw.classList.toggle('on');
+  $('#wrapEmb').style.display=sw.classList.contains('on')?'block':'none';
+  if(sw.classList.contains('on')&&parseBR($('#embutido').value)===0){
+    $('#embutido').value=(parseBR($('#lance').value)?Math.round(parseBR($('#lance').value)):0).toLocaleString('pt-BR');
+  }
+  simular();
+});
+
+function simular(){
+  const credito=parseBR($('#credito').value);
+  const lanceProprio=parseBR($('#lance').value);
+  const usaEmb=$('#swEmb').classList.contains('on');
+  const embutido=usaEmb?parseBR($('#embutido').value):0;
+  const bem=$('#bem').value.trim();
+
+  if(!credito||credito<20000){
+    $('#res').innerHTML='<div class="empty"><b>Informe o crédito desejado</b>Acima de R$ 20.000 para simular.</div>';
+    return;
+  }
+  if(embutido>credito*0.5){
+    $('#res').innerHTML='<div class="empty"><b>Embutido acima do limite</b>O lance embutido não pode passar de 50% do crédito.</div>';
+    return;
+  }
+
+  const lanceTotal=lanceProprio+embutido;
+  const creditoLiq=credito-embutido;
+
+  const props=BASE.map(g=>{
+    const precoBem=credito*(1+g.ta/100);
+    const parcCheia=precoBem/g.t;
+    const lancePct=precoBem>0?(lanceTotal/precoBem*100):0;
+    const ratio=g.m>0?(lancePct/g.m):0;
+
+    let p=1-Math.exp(-0.80*Math.pow(Math.max(ratio,0.0001),1.15));
+    p=Math.max(0.004,Math.min(0.92,p));
+
+    const saldo=Math.max(0,precoBem-lanceTotal);
+    const posReduzValor=g.r>0?saldo/g.r:0;
+    const mesesSeReduzirPrazo=parcCheia>0?saldo/parcCheia:0;
+
+    const alavancado=creditoLiq-lanceProprio;
+    const desembolso=lanceProprio+parcCheia;
+
+    return {...g,precoBem,parcCheia,lancePct,ratio,p,saldo,
+            posReduzValor,mesesSeReduzirPrazo,alavancado,desembolso,creditoLiq};
+  })
+  .filter(x=>prazoMax>=120||x.r<=prazoMax)
+  .filter(x=>x.saldo>0);
+
+  if(!props.length){
+    $('#res').innerHTML='<div class="empty"><b>Nenhum grupo atende esse prazo</b>Aumente o prazo aceito ou reduza o lance.</div>';
+    return;
+  }
+
+  props.forEach(x=>{
+    x.score=x.p*0.55 + Math.max(0,1-x.parcCheia/4000)*0.25 + Math.max(0,1-x.r/96)*0.20;
+  });
+  props.sort((a,b)=>b.score-a.score);
+
+  render(props,{credito,lanceProprio,embutido,usaEmb,lanceTotal,creditoLiq,bem});
+}
+
+function nivel(p){
+  if(p>=0.60)return{t:'ALTA',c:'bg-alta'};
+  if(p>=0.30)return{t:'MÉDIA',c:'bg-media'};
+  return{t:'BAIXA',c:'bg-baixa'};
+}
+
+function render(props,ctx){
+  const best=props[0];
+  const top=props.slice(0,5);
+
+  const cards=top.map((x,i)=>{
+    const n=nivel(x.p);
+    const barra=Math.min(100,(x.ratio)*100);
+    return `
+    <div class="prop ${i===0?'best':''}">
+      <div class="ph">
+        <div class="rank">${i+1}</div>
+        <div class="pname">
+          <b>Grupo ${x.g}</b>
+          <small>${x.r} parcelas restantes · assembleia ${x.a} · taxa ${pct(x.ta)}</small>
+        </div>
+        <div class="badge ${n.c}">${n.t} ${Math.round(x.p*100)}%</div>
+      </div>
+
+      <div class="mlbl"><span>Seu lance vs média do grupo</span><b>${pct(x.lancePct)} · média ${pct(x.m)}</b></div>
+      <div class="meter"><i style="width:${barra}%"></i></div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="k">DESEMBOLSO NO 1º MÊS</div><div class="v">${brl(x.desembolso)}</div></div>
+        <div class="kpi"><div class="k">PARCELA ATÉ CONTEMPLAR</div><div class="v">${brl2(x.parcCheia)}</div></div>
+        <div class="kpi"><div class="k">SEU LANCE SOBRE O BEM</div><div class="v">${pct(x.lancePct)}</div></div>
+      </div>
+
+      <details>
+        <summary>Ver o que acontece depois de contemplar</summary>
+        <div class="dgrid">
+          <div><span>Preço do bem</span><b>${brl(x.precoBem)}</b></div>
+          <div><span>Lance total</span><b>${brl(ctx.lanceTotal)}</b></div>
+          <div><span>Lance sobre o bem</span><b>${pct(x.lancePct)}</b></div>
+          <div><span>Média real do grupo</span><b>${pct(x.m)}</b></div>
+          <div><span>Saldo após o lance</span><b>${brl(x.saldo)}</b></div>
+          <div><span>Prazo restante</span><b>${x.r} meses</b></div>
+        </div>
+        <div style="margin-top:12px;padding:11px 12px;border-radius:10px;background:#0E0E0E;border:1px solid #232323">
+          <div style="font-size:10px;letter-spacing:.1em;color:var(--gold);font-weight:800;margin-bottom:8px">DEPOIS DE CONTEMPLAR</div>
+          <div style="display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:12px">
+            <span style="color:#888">Mantém a parcela e encurta</span>
+            <b style="color:#E8E8E8">${brl2(x.parcCheia)} · quita em ${Math.ceil(x.mesesSeReduzirPrazo)} meses</b>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:12px">
+            <span style="color:#888">Mantém o prazo e reduz</span>
+            <b style="color:#E8E8E8">${brl2(x.posReduzValor)} · em ${x.r} meses</b>
+          </div>
+        </div>
+      </details>
+    </div>`;
+  }).join('');
+
+  const rows=props.map(x=>{
+    const n=nivel(x.p);
+    return `<tr>
+      <td class="g">${x.g}</td>
+      <td>${x.a}</td>
+      <td>${x.r}</td>
+      <td>${pct(x.m)}</td>
+      <td>${pct(x.lancePct)}</td>
+      <td class="pc">${brl2(x.parcCheia)}</td>
+      <td>${brl(x.desembolso)}</td>
+      <td>${Math.round(x.p*100)}%</td>
+      <td><span class="badge ${n.c}" style="font-size:9px">${n.t}</span></td>
+    </tr>`;
+  }).join('');
+
+  $('#res').innerHTML=`
+    <div class="summary">
+      <div class="sm"><div class="k">Melhor grupo</div><div class="v gold">${best.g}</div></div>
+      <div class="sm"><div class="k">Chance por assembleia</div><div class="v gold">${Math.round(best.p*100)}%</div></div>
+      <div class="sm"><div class="k">Parcela até contemplar</div><div class="v">${brl2(best.parcCheia)}</div></div>
+      <div class="sm"><div class="k">Grupos no radar</div><div class="v">${props.length}</div></div>
+    </div>
+
+    <div class="alert">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+      <div><b>Leia antes de usar com o cliente:</b> a chance compara o seu lance com a média real de lance de cada grupo. Não é garantia de contemplação — depende da assembleia e do lance dos outros participantes.</div>
+    </div>
+
+    ${cards}
+
+    <div class="sectitle"><h2>TODOS OS GRUPOS</h2><div class="ln"></div></div>
+    <div class="tblwrap">
+      <table>
+        <thead><tr>
+          <th>Grupo</th><th>Ass.</th><th>Restam</th><th>Média lance</th><th>Seu lance</th>
+          <th>Parcela cheia</th><th>1º mês</th><th>Chance</th><th>Nível</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+
+    <div class="act">
+      <button class="btn-ghost" id="copiar">COPIAR RESUMO</button>
+      <button class="btn-ghost" id="pdf">SALVAR PDF</button>
+    </div>
+  `;
+
+  $('#copiar').addEventListener('click',()=>copiar(props,ctx));
+  $('#pdf').addEventListener('click',()=>window.print());
+}
+
+function copiar(props,ctx){
+  const linhas=props.slice(0,3).map((x,i)=>{
+    const n=nivel(x.p);
+    return `${i+1}) Grupo ${x.g} — ${x.r} parcelas restantes
+   • Lance: ${brl(ctx.lanceTotal)} (${pct(x.lancePct)} do bem)
+   • Parcela até contemplar: ${brl2(x.parcCheia)}
+   • Desembolso no 1º mês: ${brl(x.desembolso)}
+   • Chance estimada: ${n.t} (${Math.round(x.p*100)}% por assembleia)`;
+  }).join('\n\n');
+
+  const txt=`*SIMULAÇÃO DE CONSÓRCIO*${ctx.bem?`
+Bem: ${ctx.bem}`:''}
+
+Crédito: ${brl(ctx.credito)}${ctx.usaEmb?`
+Crédito líquido: ${brl(ctx.creditoLiq)}`:''}
+Lance: ${brl(ctx.lanceTotal)}${ctx.usaEmb?` (${brl(ctx.embutido)} embutido)`:''}
+
+*ONDE SEU LANCE TEM MAIS FORÇA:*
+
+${linhas}
+
+Simulação com base na média real de lance de cada grupo. Não é garantia de contemplação — depende da assembleia e do lance dos demais participantes.`;
+
+  const ok=()=>{
+    const b=$('#copiar');const o=b.textContent;
+    b.textContent='✓ COPIADO';b.style.color='#3DDC84';
+    setTimeout(()=>{b.textContent=o;b.style.color='';},1800);
+  };
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(txt).then(ok).catch(()=>fallback());
+  } else fallback();
+  function fallback(){
+    const ta=document.createElement('textarea');ta.value=txt;
+    ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');ok();}catch(e){alert('Selecione e copie manualmente.');}
+    ta.remove();
+  }
+}
+
+$('#simular').addEventListener('click',simular);
+$('#bem').addEventListener('keydown',e=>{if(e.key==='Enter')simular();});
+simular();
+</script>
+</body>
+</html>
