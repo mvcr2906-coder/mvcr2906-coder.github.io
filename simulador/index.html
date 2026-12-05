@@ -2,359 +2,119 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0A0A0A">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FAF9F5">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="description" content="Simulador de contemplação DRIVE — cruza crédito, prazo e lance com a média real de lance de cada grupo.">
-<title>DRIVE · Simulador de Contemplação</title>
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="DRIVE">
+<meta name="description" content="Simulador de contemplação com dados reais de assembleias.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>DRIVE — Simulador</title>
 <style>
+
 :root{
-  --bg:#0A0A0A; --bg2:#0F0F0F; --panel:#141414; --panel2:#1A1A1A;
-  --line:rgba(212,167,60,.20); --line2:rgba(255,255,255,.07);
-  --gold:#D4A73C; --gold2:#F2CE72; --txt:#F5F3EF; --muted:#9C9C9C;
-  --ok:#3DDC84; --warn:#F5B942; --bad:#F2685C;
-  --r:16px;
+ --bg:#FAF9F5;--surface:#FFFFFF;--surface2:#F5F2EC;--ink:#1F1E1D;--muted:#75726B;
+ --accent:#D97757;--accent2:#B85C3F;--accentSoft:#FBEEE7;--line:#E9E5DD;
+ --green:#3D7A5B;--greenSoft:#E8F2EC;--amber:#9C6A18;--amberSoft:#F8F0DC;
+ --red:#B0574A;--redSoft:#F8EAE6;--shadow:0 10px 34px rgba(60,50,40,.07);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
-body{
-  background:
-    radial-gradient(1100px 600px at 12% -10%, rgba(212,167,60,.10), transparent 60%),
-    radial-gradient(900px 500px at 95% 0%, rgba(212,167,60,.055), transparent 55%),
-    var(--bg);
-  color:var(--txt);
-  font-family:"Inter","SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased;
-  padding-bottom:60px;
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Inter',Roboto,sans-serif;font-size:15px;line-height:1.45;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1080px;margin:auto;padding:0 18px;min-width:0}
+.top{background:rgba(252,251,248,.96);backdrop-filter:blur(18px);position:sticky;top:0;z-index:30;border-bottom:1px solid rgba(233,229,221,.9)}
+.topin{height:68px;display:flex;align-items:center;gap:11px}
+.logo{width:38px;height:38px;border-radius:12px;background:var(--accent);display:grid;place-items:center;box-shadow:0 5px 14px rgba(201,106,69,.2)}
+.logo svg{width:22px;height:22px}
+.brand{line-height:1.05}.brand b{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:15px;letter-spacing:.16em}.brand small{display:block;font-size:8px;letter-spacing:.2em;color:var(--muted);margin-top:4px;font-weight:700}
+.live{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);font-weight:600}.dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px var(--greenSoft)}
+.hero{padding:26px 0 20px;position:relative}
+.heroline{position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--accent),#E9B48F 60%,transparent)}.eyebrow{font-size:10px;letter-spacing:.15em;color:var(--accent);font-weight:800;margin-bottom:9px}
+h1{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:clamp(28px,5vw,42px);line-height:1.1;letter-spacing:-.035em;margin:0 0 10px;max-width:600px}h1 em{font-style:normal;color:var(--accent)}
+.sub{color:var(--muted);font-size:14px;max-width:560px;margin:0}
+.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start}.layout>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.form{padding:20px;position:sticky;top:88px}.formtitle{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-weight:800;font-size:16px;margin-bottom:18px;display:flex;align-items:center;gap:8px}.formtitle svg{width:18px;height:18px;stroke:var(--accent)}
+.fld{margin-bottom:17px}label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:7px}
+.inp{width:100%;border:1px solid var(--line);background:var(--surface2);border-radius:12px;padding:13px 14px;color:var(--ink);font-size:16px;font-weight:600;outline:none;transition:.15s}.inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accentSoft);background:#fff}.inp::placeholder{color:#AAA49B;font-weight:400}
+.money{position:relative}.money span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:700;color:var(--accent)}.money input{padding-left:38px}
+.chips{display:flex;gap:6px;margin-top:8px}.chip{flex:1;min-width:0;padding:8px 4px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--muted);font-size:11px;font-weight:700;transition:.15s}.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.hint{font-size:10.5px;color:#969087;line-height:1.4;margin-top:7px}
+.switch{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:var(--surface2);cursor:pointer}.switch .box{width:20px;height:20px;border-radius:6px;border:1.5px solid #C9C1B6;display:grid;place-items:center;flex:0 0 auto;background:#fff}.switch.on .box{background:var(--accent);border-color:var(--accent)}.switch svg{width:12px;height:12px;opacity:0;stroke:#fff}.switch.on svg{opacity:1}.switch span{font-size:11.5px;font-weight:600;line-height:1.3}
+.btn{width:100%;border:0;border-radius:13px;background:var(--accent);color:#fff;padding:15px;font-size:13px;font-weight:800;letter-spacing:.04em;box-shadow:0 7px 18px rgba(217,119,87,.28);transition:.15s}.btn:hover{background:var(--accent2)}.btn:active{transform:scale(.985)}
+.btn-ghost{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:12px;font-size:11px;font-weight:800;letter-spacing:.03em}.btn-ghost:hover{background:var(--surface2)}
+.res{min-width:0}.empty{padding:56px 22px;text-align:center;color:var(--muted);border:1px dashed #D9D0C4;border-radius:20px;background:rgba(255,255,255,.45)}.empty svg{width:34px;height:34px;margin-bottom:12px;stroke:#B7AEA2}.empty b{display:block;color:var(--ink);margin-bottom:4px}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px}.sm{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:13px 12px;box-shadow:0 4px 16px rgba(52,42,31,.035)}.sm .k{font-size:9px;color:var(--muted);font-weight:700;line-height:1.3;margin-bottom:6px;min-height:23px}.sm .v{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:17px;font-weight:800;letter-spacing:-.02em}.sm .v.gold{color:var(--accent)}
+.alert{display:flex;gap:10px;padding:12px 14px;border-radius:14px;background:var(--accentSoft);color:#79503D;font-size:11px;line-height:1.45;margin-bottom:14px}.alert svg{width:16px;height:16px;flex:0 0 auto;stroke:var(--accent);margin-top:1px}
+.prop{background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:17px;margin-bottom:12px;box-shadow:0 5px 22px rgba(52,42,31,.045)}.prop.best{border-color:#D8A78E;box-shadow:0 8px 28px rgba(201,106,69,.10)}
+.ph{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}.rank{width:27px;height:27px;border-radius:9px;background:var(--surface2);color:var(--muted);display:grid;place-items:center;font-size:12px;font-weight:800;flex:0 0 auto}.best .rank{background:var(--accent);color:#fff}.pname{flex:1;min-width:0}.pname b{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:16px;font-weight:800}.pname small{display:block;color:var(--muted);font-size:10.5px;margin-top:3px}
+.badge{font-size:9px;font-weight:800;letter-spacing:.04em;padding:6px 8px;border-radius:8px;white-space:nowrap}.bg-alta{background:var(--greenSoft);color:var(--green)}.bg-media{background:var(--amberSoft);color:var(--amber)}.bg-baixa{background:var(--redSoft);color:var(--red)}
+.mlbl{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:var(--muted);margin-bottom:6px}.mlbl b{color:var(--accent2)}.meter{height:6px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-bottom:11px}.meter i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.evidence{display:flex;gap:8px;align-items:center;padding:9px 11px;border-radius:11px;background:var(--surface2);border:1px solid var(--line);margin-bottom:14px}.evidence svg{width:14px;height:14px;stroke:var(--accent);flex:0 0 auto}.evidence div{font-size:10.5px;color:var(--muted)}.evidence b{color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:13px}.kpi .k{font-size:8.5px;color:var(--muted);font-weight:700;line-height:1.3;margin-bottom:5px;min-height:22px}.kpi .v{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:14px;font-weight:800}
+details{border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;list-style:none;color:var(--accent2);font-size:11px;font-weight:700;display:flex;align-items:center;gap:6px}summary::-webkit-details-marker{display:none}summary::before{content:'+';font-size:15px;font-weight:500}details[open] summary::before{content:'–'}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px 16px;margin-top:12px;font-size:11px}.dgrid div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:4px 0}.dgrid span{color:var(--muted)}.dgrid b{text-align:right}
+.histtitle{font-size:9px;letter-spacing:.06em;color:var(--muted);font-weight:800;margin:14px 0 7px}.hist{display:flex;flex-wrap:wrap;gap:5px}.hchip{font-size:10px;font-weight:700;padding:4px 7px;border-radius:6px;background:var(--surface2);color:var(--muted)}.hchip.win{background:var(--greenSoft);color:var(--green)}.histnote{font-size:10px;color:#969087;margin-top:7px}
+.after{margin-top:13px;padding:12px;border-radius:12px;background:var(--surface2)}.aftertitle{font-size:9px;letter-spacing:.08em;color:var(--accent2);font-weight:800;margin-bottom:8px}.afterrow{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:11px}.afterrow span{color:var(--muted)}.afterrow b{text-align:right}
+.sectitle{display:flex;align-items:center;gap:10px;margin:26px 0 11px}.sectitle h2{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:13px;margin:0}.sectitle .ln{height:1px;background:var(--line);flex:1}
+.tblwrap{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:15px;background:#fff}table{border-collapse:collapse;width:100%;min-width:700px;font-size:11px}th{text-align:right;padding:11px;background:var(--surface2);color:var(--muted);font-size:8.5px;letter-spacing:.05em;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}td{text-align:right;padding:10px 11px;border-bottom:1px solid #F1EDE6}tr:last-child td{border-bottom:0}td.g{font-weight:800}td.pc{font-weight:800;color:var(--accent2)}
+.act{display:flex;gap:8px;margin-top:14px}.act button{flex:1}
+footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:10px;color:#8D867C;line-height:1.6}footer b{color:#655F57}
+.bottomnav{display:none}
+@media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr)}.form{position:static}.hero{padding-top:22px}}
+@media(max-width:600px){
+ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}.wrap{padding:0 14px}.topin{height:60px}.logo{width:34px;height:34px;border-radius:11px}.live{font-size:10px}
+ .hero{padding:21px 0 17px}h1{font-size:30px;max-width:350px}.sub{font-size:13px}.eyebrow{font-size:9px}
+ .form{padding:17px;border-radius:18px}.summary{grid-template-columns:1fr 1fr;gap:8px}.sm{padding:12px}.sm .k{min-height:auto}.sm .v{font-size:16px}
+ .prop{padding:15px;border-radius:17px}.kpis{grid-template-columns:1fr 1fr}.kpi:last-child{grid-column:1/-1}.kpi .k{min-height:auto}.dgrid{grid-template-columns:1fr}
+ .bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:9px 18px calc(9px + env(safe-area-inset-bottom));justify-content:space-around}
+ .navitem{border:0;background:transparent;color:#9A938A;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;font-weight:700;padding:3px 16px}.navitem svg{width:20px;height:20px}.navitem.on{color:var(--accent)}
 }
-.wrap{max-width:1180px;margin:0 auto;padding:0 18px;min-width:0}
-@media(max-width:420px){.tag{font-size:8.5px;letter-spacing:.10em;padding:5px 8px}}
-
-/* ---------- HEADER ---------- */
-header{
-  border-bottom:1px solid var(--line2);
-  background:linear-gradient(180deg,rgba(20,20,20,.95),rgba(10,10,10,.6));
-  backdrop-filter:blur(12px); position:sticky; top:0; z-index:50;
-}
-.hd{display:flex;align-items:center;gap:14px;padding:14px 0;min-width:0}
-.hd .tag{overflow:hidden;text-overflow:ellipsis}
-.mark{
-  width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
-  background:linear-gradient(145deg,#2A2A2A,#0E0E0E);
-  border:1px solid var(--line);
-  box-shadow:0 0 0 1px rgba(0,0,0,.6), 0 10px 26px -14px rgba(212,167,60,.7);
-  flex:0 0 auto;
-}
-.mark svg{width:20px;height:20px}
-.brand{display:flex;flex-direction:column;line-height:1.05}
-.brand b{font-size:15px;letter-spacing:.24em;font-weight:800;color:var(--txt)}
-.brand span{font-size:9.5px;letter-spacing:.30em;color:var(--gold);font-weight:700}
-.hd .spacer{flex:1}
-.tag{
-  font-size:10px;letter-spacing:.16em;font-weight:700;color:var(--gold);
-  border:1px solid var(--line);border-radius:99px;padding:6px 12px;white-space:nowrap;
-  background:rgba(212,167,60,.06);
-}
-
-/* ---------- HERO ---------- */
-.hero{padding:34px 0 6px}
-.eyebrow{font-size:10.5px;letter-spacing:.30em;color:var(--gold);font-weight:800;margin-bottom:12px}
-h1{
-  font-size:clamp(27px,5.2vw,44px);line-height:1.06;margin:0 0 14px;
-  font-weight:800;letter-spacing:-.025em;
-}
-h1 em{font-style:normal;color:var(--gold2)}
-.sub{color:var(--muted);font-size:14.5px;max-width:640px;margin:0}
-
-/* ---------- GRID ---------- */
-.layout{display:grid;grid-template-columns:360px minmax(0,1fr);gap:22px;margin-top:26px;align-items:start}
-.layout>*{min-width:0}
-@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr);gap:18px}}
-
-.card{
-  background:linear-gradient(180deg,var(--panel),var(--bg2));
-  border:1px solid var(--line2);border-radius:var(--r);
-  box-shadow:0 24px 60px -40px rgba(0,0,0,.9);
-}
-.form{padding:20px;position:sticky;top:82px}
-@media(max-width:900px){.form{position:static}}
-
-.fld{margin-bottom:16px}
-label{display:block;font-size:10.5px;letter-spacing:.14em;font-weight:700;color:var(--muted);margin-bottom:7px;text-transform:uppercase}
-.inp{
-  width:100%;background:#0C0C0C;border:1px solid #2A2A2A;border-radius:11px;
-  color:var(--txt);padding:12px 13px;font-size:15px;font-weight:600;
-  font-family:inherit;outline:none;transition:border-color .15s,box-shadow .15s;
-}
-.inp:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,167,60,.13)}
-.inp::placeholder{color:#555;font-weight:500}
-.money{position:relative}
-.money span{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--gold);font-weight:700;font-size:13px;pointer-events:none}
-.money input{padding-left:36px}
-
-.hint{font-size:11px;color:#6E6E6E;margin-top:6px;line-height:1.4}
-.hint b{color:var(--gold);font-weight:700}
-
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-
-.chips{display:flex;gap:7px;flex-wrap:wrap}
-.chip{
-  flex:1;min-width:62px;text-align:center;padding:9px 6px;border-radius:10px;
-  border:1px solid #2A2A2A;background:#0C0C0C;color:var(--muted);
-  font-size:12.5px;font-weight:700;cursor:pointer;transition:.14s;font-family:inherit;
-}
-.chip:hover{border-color:#3a3a3a;color:#ddd}
-.chip.on{background:rgba(212,167,60,.12);border-color:var(--gold);color:var(--gold2)}
-
-.switch{
-  display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:11px;
-  border:1px solid #2A2A2A;background:#0C0C0C;cursor:pointer;user-select:none;
-}
-.switch .box{
-  width:18px;height:18px;border-radius:5px;border:1.6px solid #3a3a3a;flex:0 0 auto;
-  display:grid;place-items:center;transition:.15s;
-}
-.switch.on .box{background:var(--gold);border-color:var(--gold)}
-.switch .box svg{width:11px;height:11px;opacity:0;transition:.15s;stroke:#0A0A0A}
-.switch.on .box svg{opacity:1}
-.switch span{font-size:12.5px;font-weight:600;color:#c9c9c9}
-.switch.on span{color:var(--txt)}
-
-.btn{
-  width:100%;padding:15px;border-radius:12px;border:0;cursor:pointer;
-  font-family:inherit;font-size:14px;font-weight:800;letter-spacing:.05em;
-  background:linear-gradient(180deg,var(--gold2),var(--gold));color:#0A0A0A;
-  transition:.15s; box-shadow:0 12px 30px -14px rgba(212,167,60,.75);
-}
-.btn:hover{filter:brightness(1.06)}
-.btn:active{transform:translateY(1px)}
-.btn-ghost{
-  width:100%;padding:12px;border-radius:11px;cursor:pointer;font-family:inherit;
-  font-size:12.5px;font-weight:700;color:var(--gold);background:transparent;
-  border:1px solid var(--line);transition:.15s;
-}
-.btn-ghost:hover{background:rgba(212,167,60,.07)}
-
-/* ---------- RESULT ---------- */
-.res{min-height:200px}
-.empty{
-  padding:60px 24px;text-align:center;color:#5e5e5e;
-  border:1px dashed #262626;border-radius:var(--r);
-}
-.empty svg{width:38px;height:38px;margin-bottom:12px;opacity:.5}
-.empty b{display:block;color:#8a8a8a;font-size:14px;margin-bottom:4px;font-weight:700}
-
-.summary{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;overflow:hidden;
-  border-radius:14px;border:1px solid var(--line2);background:var(--line2);margin-bottom:16px;
-}
-@media(max-width:640px){.summary{grid-template-columns:repeat(2,1fr)}}
-.sm{background:var(--panel);padding:14px 13px}
-.sm .k{font-size:9.5px;letter-spacing:.13em;color:#777;font-weight:700;margin-bottom:5px;text-transform:uppercase}
-.sm .v{font-size:16px;font-weight:800;letter-spacing:-.01em}
-.sm .v.gold{color:var(--gold2)}
-
-.prop{
-  border:1px solid var(--line2);border-radius:15px;padding:16px;margin-bottom:12px;
-  background:linear-gradient(180deg,var(--panel),var(--bg2));
-  position:relative;overflow:hidden;
-}
-.prop.best{border-color:rgba(212,167,60,.45);background:linear-gradient(180deg,#171510,#0F0E0B)}
-.prop.best::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--gold2),var(--gold))}
-.ph{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
-.rank{
-  width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:0 0 auto;
-  font-size:12px;font-weight:800;background:#232323;color:#8a8a8a;
-}
-.prop.best .rank{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#0A0A0A}
-.pname{flex:1;min-width:0}
-.pname b{display:block;font-size:15px;font-weight:800;letter-spacing:-.01em}
-.pname small{font-size:11px;color:var(--muted);display:block;margin-top:2px}
-.badge{
-  font-size:10px;font-weight:800;letter-spacing:.09em;padding:5px 9px;border-radius:6px;white-space:nowrap;
-}
-.bg-alta{background:rgba(61,220,132,.13);color:var(--ok)}
-.bg-media{background:rgba(245,185,66,.14);color:var(--warn)}
-.bg-baixa{background:rgba(242,104,92,.13);color:var(--bad)}
-
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
-@media(max-width:560px){.kpis{grid-template-columns:1fr 1fr}}
-.kpi .k{font-size:9.5px;letter-spacing:.1em;color:#777;font-weight:700;margin-bottom:3px}
-.kpi .v{font-size:15px;font-weight:800}
-.kpi .v.s{font-size:12.5px;font-weight:700;color:#cfcfcf}
-
-.meter{height:6px;border-radius:99px;background:#232323;overflow:hidden;margin:2px 0 10px}
-.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
-.mlbl{display:flex;justify-content:space-between;font-size:10.5px;color:#777;margin-bottom:5px}
-.mlbl b{color:var(--gold2)}
-
-details{border-top:1px solid var(--line2);padding-top:11px;margin-top:2px}
-summary{
-  cursor:pointer;font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.05em;
-  list-style:none;display:flex;align-items:center;gap:6px;
-}
-summary::-webkit-details-marker{display:none}
-summary::before{content:"+";color:var(--gold);font-weight:800;font-size:13px}
-details[open] summary::before{content:"–"}
-.dgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 16px;margin-top:11px;font-size:12px}
-.dgrid div{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed #232323}
-.dgrid span{color:#777}
-.dgrid b{color:#e6e6e6;font-weight:700;text-align:right}
-
-.alert{
-  display:flex;gap:11px;padding:13px 14px;border-radius:12px;margin-bottom:16px;
-  background:rgba(212,167,60,.06);border:1px solid var(--line);font-size:12px;color:#c8bda3;line-height:1.45;
-}
-.alert svg{flex:0 0 auto;width:16px;height:16px;stroke:var(--gold);margin-top:1px}
-
-.act{display:flex;gap:9px;margin-top:18px}
-.act button{flex:1}
-
-/* tabela */
-.tblwrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;border:1px solid var(--line2);border-radius:13px;margin-top:22px}
-table{width:100%;border-collapse:collapse;font-size:12px;min-width:700px}
-th{
-  text-align:right;padding:11px 12px;background:#131313;color:#7a7a7a;
-  font-size:9.5px;letter-spacing:.1em;font-weight:800;text-transform:uppercase;
-  border-bottom:1px solid var(--line2);position:sticky;top:0;
-}
-th:first-child,td:first-child{text-align:left}
-td{padding:10px 12px;text-align:right;border-bottom:1px solid #1c1c1c;color:#d8d8d8}
-tr:last-child td{border-bottom:0}
-tbody tr:hover{background:rgba(212,167,60,.035)}
-td.g{font-weight:800;color:var(--txt);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-td.pc{font-weight:800;color:var(--gold2)}
-
-footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line2);color:#5c5c5c;font-size:11px;line-height:1.65}
-footer b{color:#8a8a8a}
-
-.sectitle{display:flex;align-items:center;gap:10px;margin:30px 0 12px}
-.sectitle h2{font-size:14px;margin:0;font-weight:800;letter-spacing:.02em}
-.sectitle .ln{flex:1;height:1px;background:var(--line2)}
-
-@media print{
-  body{background:#fff;color:#111;padding:0}
-  header,.form,.act,footer{display:none!important}
-  .card,.prop{border-color:#ddd;background:#fff;box-shadow:none}
-  .layout{grid-template-columns:1fr}
-  .kpi .v,.sm .v,.pname b{color:#111}
-  .prop.best{background:#faf7ee}
-  .summary{background:#ddd}
-  .sm{background:#fff}
-  .inp{border-color:#ccc}
-  th{background:#f3f3f3;color:#444}
-  td{color:#222}
-  .badge,.chip{border:1px solid #ccc}
-}
+@media print{body{background:#fff;padding:0}.top,.form,.act,.bottomnav,footer{display:none!important}.layout{grid-template-columns:1fr}.card,.prop,.sm{box-shadow:none}.prop{break-inside:avoid}.hero{padding-top:0}}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="wrap hd">
-    <div class="mark">
-      <svg viewBox="0 0 24 24" fill="none">
-        <path d="M8 4h5.2c4 0 6.8 2.9 6.8 8s-2.8 8-6.8 8H8V4z" stroke="#D4A73C" stroke-width="2.1" stroke-linejoin="round"/>
-        <path d="M12.4 9.2l2.9 2.8-2.9 2.8" stroke="#F2CE72" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </div>
-    <div class="brand"><b>DRIVE</b><span>ECOSSISTEMA</span></div>
-    <div class="spacer"></div>
-    <div class="tag">743 ASSEMBLEIAS</div>
-  </div>
-</header>
-
-<div class="wrap">
-
-  <div class="hero">
-    <div class="eyebrow">743 ASSEMBLEIAS REAIS · 38 GRUPOS</div>
-    <h1>Onde o seu lance tem <em>mais chance</em>.</h1>
-    <p class="sub">Cruza o seu lance com o que <b style="color:#c9c2b0;font-weight:700">venceu de verdade</b> em 743 assembleias de 38 grupos e mostra onde você entra com mais força.</p>
-  </div>
-
-  <div class="layout">
-
-    <!-- ============ FORM ============ -->
-    <div class="card form">
-      <div class="fld">
-        <label>Bem / veículo</label>
-        <input class="inp" id="bem" placeholder="Ex.: Jeep Compass Longitude" autocomplete="off">
-      </div>
-
-      <div class="fld">
-        <label>Crédito desejado</label>
-        <div class="money"><span>R$</span><input class="inp" id="credito" inputmode="numeric" value="120.000" autocomplete="off"></div>
-        <div class="chips" style="margin-top:8px" id="chipsCred">
-          <button class="chip" data-c="80000">80 mil</button>
-          <button class="chip" data-c="120000">120 mil</button>
-          <button class="chip" data-c="160000">160 mil</button>
-          <button class="chip" data-c="200000">200 mil</button>
-        </div>
-      </div>
-
-      <div class="fld">
-        <label>Prazo que você aceita</label>
-        <div class="chips" id="chipsPrazo">
-          <button class="chip" data-p="24">até 24m</button>
-          <button class="chip" data-p="36">36m</button>
-          <button class="chip" data-p="60">60m</button>
-          <button class="chip on" data-p="120">qualquer</button>
-        </div>
-      </div>
-
-      <div class="fld">
-        <label>Lance do seu bolso</label>
-        <div class="money"><span>R$</span><input class="inp" id="lance" inputmode="numeric" value="60.000" autocomplete="off"></div>
-        <div class="hint">O percentual é sempre sobre o preço do bem (crédito + taxa), nunca sobre o crédito.</div>
-      </div>
-
-      <div class="fld">
-        <div class="switch" id="swEmb">
-          <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-          <span>Usar parte do crédito como lance (embutido)</span>
-        </div>
-        <div id="wrapEmb" style="display:none;margin-top:9px">
-          <div class="money"><span>R$</span><input class="inp" id="embutido" inputmode="numeric" value="0" autocomplete="off"></div>
-          <div class="hint">Soma ao lance e sai do próprio crédito — reduz o valor líquido que você recebe.</div>
-        </div>
-      </div>
-
-      <button class="btn" id="simular">SIMULAR</button>
-    </div>
-
-    <!-- ============ RESULT ============ -->
-    <div class="res" id="res">
-      <div class="empty">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 4-6"/>
-        </svg>
-        <b>Preencha e clique em Simular</b>
-        O cruzamento leva menos de um segundo.
-      </div>
-    </div>
-
-  </div>
-
-  <footer>
-    <b>Fonte dos dados:</b> 743 assembleias reais de 38 grupos em andamento — o lance que efetivamente venceu em cada uma,
-    mais a média de lance do grupo, a taxa de administração e o prazo restante.
-    A chance é a contagem: em quantas dessas assembleias o seu lance teria vencido. <b>Este simulador não promete contemplação.</b>
-    Probabilidade estatística não é garantia: a contemplação depende da assembleia, do lance dos outros participantes e das regras da administradora.
-    Valores de parcela e crédito são simulados e podem variar conforme a atualização do bem, do grupo e do contrato. Consulte o boletim vigente antes de fechar.
-  </footer>
-</div>
-
+<header class="top"><div class="wrap topin">
+ <div class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M6 4h6.5c4.5 0 7.5 3 7.5 8s-3 8-7.5 8H6V4z" stroke="white" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 9l3 3-3 3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+ <div class="brand"><b>DRIVE</b><small>ECOSSISTEMA</small></div>
+ <div class="live" id="live"><span class="dot"></span> <span id="liveTxt">BASE ATUALIZADA</span></div>
+</div></header>
+<main class="wrap">
+ <section class="hero"><div class="heroline"></div>
+  <div class="eyebrow">INTELIGÊNCIA DE CONTEMPLAÇÃO</div>
+  <h1>Seu lance, no grupo <em>certo.</em></h1>
+  <p class="sub">Compare sua proposta com 743 assembleias reais e descubra onde ela teria mais força.</p>
+ </section>
+ <div class="layout">
+  <section class="card form" id="simulacao">
+   <div class="formtitle"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h5M8 16h3"/></svg>Nova simulação</div>
+   <div class="fld"><label>Bem / veículo</label><input class="inp" id="bem" placeholder="Ex.: Jeep Compass Longitude" autocomplete="off"></div>
+   <div class="fld"><label>Crédito desejado</label><div class="money"><span>R$</span><input class="inp" id="credito" inputmode="numeric" value="120.000"></div>
+    <div class="chips" id="chipsCred"><button class="chip" data-c="80000">80 mil</button><button class="chip" data-c="120000">120 mil</button><button class="chip" data-c="160000">160 mil</button><button class="chip" data-c="200000">200 mil</button></div>
+   </div>
+   <div class="fld"><label>Prazo que você aceita</label><div class="chips" id="chipsPrazo"><button class="chip" data-p="24">até 24m</button><button class="chip" data-p="36">36m</button><button class="chip" data-p="60">60m</button><button class="chip on" data-p="120">qualquer</button></div></div>
+   <div class="fld"><label>Lance do seu bolso</label><div class="money"><span>R$</span><input class="inp" id="lance" inputmode="numeric" value="60.000"></div><div class="hint">Percentual calculado sobre o preço do bem: crédito + taxa.</div></div>
+   <div class="fld"><div class="switch" id="swEmb"><div class="box"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></div><span>Usar parte do crédito como lance embutido</span></div>
+    <div id="wrapEmb" style="display:none;margin-top:9px"><div class="money"><span>R$</span><input class="inp" id="embutido" inputmode="numeric" value="0"></div><div class="hint">Soma ao lance e reduz o crédito líquido recebido.</div></div>
+   </div>
+   <button class="btn" id="simular">ANALISAR GRUPOS</button>
+  </section>
+  <section class="res" id="res"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 4-6"/></svg><b>Preencha e clique em Analisar grupos</b>O cruzamento leva menos de um segundo.</div></section>
+ </div>
+ <footer><b>Fonte:</b> 743 assembleias reais em 38 grupos. 743 assembleias reais em 38 grupos. 743 assembleias reais de 38 grupos em andamento. A chance mostra em quantas dessas assembleias o seu lance teria vencido. Histórico não é garantia de contemplação: o resultado depende dos lances dos demais participantes e das regras da administradora. Valores simulados; confirme o boletim vigente antes de fechar.</footer>
+</main>
+<nav class="bottomnav">
+ <button class="navitem on" data-go="simulacao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h5M8 16h3"/></svg>Simular</button>
+ <button class="navitem" data-go="res"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Resultado</button>
+ <button class="navitem" id="navCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg>Copiar</button>
+</nav>
 <script>
-/* ================= BASE REAL DE GRUPOS =================
-   g=grupo  r=prazo restante  t=prazo total  ta=taxa adm %
-   m=média real de lance do grupo (% sobre preço do bem)
-   pc=parcela cheia atual   c=crédito de referência   a=assembleia
-   A parcela é proporcional ao crédito, então escalamos por crédito-alvo.
-========================================================== */
 const BASE_RAW=[["003232",19,84,15.0,24.21,2415.37,176000,"066",[37.29,28.96,46.29,39.82,45.11,43.78,44.72,45.51,44.11,19.61,39.91,15.6,27.51,23.51,46.43,25.0,33.25,20.0,38.13,25.0,3.12]],["003247",20,84,15.0,13.89,2296.97,168000,"065",[42.84,49.13,46.61,47.34,45.22,27.46,24.25,37.84,40.28,32.86,43.1,32.95,34.0,38.46,38.05,34.34,17.3,20.0,3.0,5.0,15.82]],["003250",20,84,15.0,18.96,2296.97,168000,"065",[46.43,45.24,44.05,42.86,41.67,31.22,39.29,9.86,36.91,35.72,34.52,33.33,27.46,29.76,28.57,27.38,15.0,25.0,23.81,7.87]],["003251",20,84,15.0,19.28,2296.97,168000,"065",[42.98,45.24,44.05,42.86,41.67,40.48,39.29,38.1,36.91,35.72,34.52,33.33,32.14,30.95,29.76,28.57,10.0,25.0,25.0,10.0,16.11]],["003248",20,84,15.0,23.01,2296.97,168000,"065",[47.22,25.93,11.46,25.01,30.21,8.21,47.02,43.68,47.02,51.79,46.92,34.48,35.81,7.32,44.9,28.57,21.78,30.0,10.0,30.0,17.53]],["003258",21,84,15.0,22.08,2189.82,160000,"064",[31.34,40.2,41.02,44.5,43.1,51.72,51.54,54.47,28.45,36.06,33.25,40.71,43.54,44.0,27.4,33.05,22.58,10.0,25.5,27.75,26.0]],["003253",21,84,15.0,23.38,2189.82,160000,"064",[40.53,46.43,45.24,44.05,42.86,41.67,40.48,39.29,38.1,36.91,35.72,30.95,33.33,27.77,30.95,29.76,28.57,27.38,26.0,25.0,18.07]],["003256",21,84,15.0,25.19,2189.82,160000,"064",[47.62,46.43,36.1,37.93,42.86,41.67,40.48,39.29,38.1,36.91,35.72,34.52,18.21,30.79,30.95,28.0,27.0,27.38,26.0,22.2,9.44]],["003259",22,84,15.0,14.11,2092.42,153000,"063",[39.15,47.22,40.01,32.27,46.6,45.32,49.7,44.96,43.1,44.01,26.65,17.9,34.48,35.01,38.68,39.0,43.0,10.0,5.0,44.64,25.0]],["003262",22,84,15.0,21.71,2092.42,153000,"063",[23.45,47.62,46.43,45.24,29.37,42.86,41.67,40.48,39.29,38.1,36.91,35.72,34.09,33.33,32.14,30.95,29.76,28.57,27.38,5.57,22.5]],["003260",22,84,15.0,22.71,2092.42,153000,"063",[48.81,47.62,46.43,38.02,44.05,42.86,41.67,40.48,39.29,38.1,36.91,35.72,34.52,33.33,32.14,25.0,28.0,28.57,27.38,26.19,25.0]],["003265",23,84,15.0,19.07,2003.52,146000,"062",[33.46,15.77,25.01,33.01,40.8,44.05,36.56,41.67,40.48,39.29,21.96,36.91,35.72,34.52,33.33,32.14,19.0,15.0,27.38,23.0]],["003263",23,84,15.0,21.26,2003.52,146000,"062",[50.0,48.81,43.74,31.35,33.33,44.05,42.86,40.48,39.29,38.1,36.91,35.72,34.52,33.33,32.14,30.0,29.76,10.0,21.0]],["003266",23,84,15.0,23.46,2003.52,146000,"062",[19.81,41.59,43.7,46.43,45.24,44.05,39.42,41.67,40.48,39.29,38.1,36.91,35.72,18.83,33.33,30.0,30.95,29.76,28.57,18.5,12.83]],["003267",23,84,15.0,24.7,2003.52,146000,"062",[50.0,41.71,47.62,41.6,45.24,44.05,42.86,41.67,40.48,39.29,38.1,36.91,3.77,30.17,29.56,32.14,30.95,29.76,10.0,16.0,26.19]],["003268",24,84,15.0,24.91,1921.97,140000,"061",[39.09,50.0,48.81,47.62,46.43,45.24,44.05,42.86,25.12,40.48,39.29,38.1,36.91,35.72,34.52,20.0,25.0,30.95,29.76,28.57,26.0]],["003257",24,87,15.0,25.75,1921.97,145000,"064",[38.28,39.06,45.24,44.05,34.92,33.18,40.48,39.29,38.1,36.91,35.72,34.52,33.33,32.14,30.95,29.76,28.57,27.38,26.19,25.0,23.81]],["003272",24,84,16.0,25.89,1943.17,141000,"061",[44.22,45.41,48.81,47.62,46.43,40.9,44.05,42.86,41.67,40.48,39.29,38.1,30.07,33.0,34.52,33.33,26.0,20.0,29.76,28.57,27.38]],["003269",24,84,15.0,28.79,1921.97,140000,"061",[21.21,41.01,48.81,47.62,46.43,45.24,44.05,42.86,41.67,40.48,39.29,32.14,33.05,35.72,34.52,18.97,15.0,30.95,29.76,28.57,18.0]],["003270",24,84,15.0,31.77,1921.97,140000,"061",[38.08,43.5,48.61,45.41,45.55,31.64,27.81,42.58,47.72,45.01,45.11,44.5,47.0,35.7,35.52,34.0,19.0,35.0,35.0,46.43,40.0]],["003275",25,84,16.0,24.0,1867.37,135000,"060",[44.01,41.09,41.53,44.31,47.62,46.43,45.24,44.05,42.86,41.67,40.48,39.29,33.77,36.91,35.72,34.52,33.33,10.0,30.95,25.0,28.57]],["003276",25,84,16.0,26.43,1867.37,135000,"060",[47.28,31.59,37.17,48.81,47.62,46.43,45.24,44.05,42.86,41.67,40.48,39.29,38.1,36.91,30.42,34.52,33.33,32.14,30.0,29.76,28.57]],["003277",25,84,16.0,26.89,1867.37,135000,"060",[35.54,33.23,39.03,43.05,47.62,46.43,45.24,44.05,42.86,41.67,40.48,39.29,38.1,36.91,35.72,34.52,33.33,32.14,30.0,29.76,28.57]],["003274",25,84,16.0,29.1,1867.37,135000,"060",[43.11,43.52,46.0,48.81,47.62,46.43,45.24,44.05,42.86,41.67,40.48,39.29,38.1,36.91,35.72,34.52,33.33,32.14,30.95,29.76,28.57]],["003279",26,84,16.0,29.71,1797.37,130000,"059",[32.78,42.93,45.44,50.0,48.81,47.62,46.43,31.48,44.05,42.86,41.67,40.48,39.29,15.56,36.91,35.72,34.52,33.33,32.14,30.95,29.76]],["003281",26,84,16.0,32.14,1797.37,130000,"059",[39.41,42.37,42.37,46.21,38.82,47.62,42.99,45.24,44.05,42.86,41.67,40.48,39.29,36.13,29.79,35.72,34.52,33.33,32.14,30.95,29.76]],["003280",26,84,16.0,32.28,1797.37,130000,"059",[45.71,41.23,39.36,46.5,48.02,48.22,49.0,43.1,45.57,39.87,46.93,46.0,46.35,15.19,40.0,34.0,32.65,34.1,40.0,45.0,32.0]],["003282",27,84,16.0,31.72,1732.52,125000,"058",[49.18,45.7,47.43,45.64,47.22,46.21,25.04,39.55,47.46,48.67,48.11,13.16,43.31,44.43,42.25,42.0,38.1,34.66,40.0,40.0,34.2]],["003283",27,84,16.0,33.28,1732.52,125000,"058",[44.4,45.41,52.38,51.19,50.0,48.81,21.7,46.43,45.24,44.05,21.4,41.67,40.48,39.29,38.1,36.91,35.72,34.52,33.33,32.14,30.95]],["003291",29,84,16.0,31.98,1616.32,117000,"056",[34.56,46.94,54.76,48.94,52.38,51.19,50.0,32.99,43.79,46.43,45.24,32.41,40.0,35.02,40.48,39.29,20.0,36.91,35.72,34.52,33.33]],["003293",29,84,16.0,37.3,1616.32,117000,"056",[46.12,46.25,51.41,46.79,27.63,46.23,52.54,51.01,50.37,55.08,45.01,43.87,56.25,27.29,38.9,42.0,44.0,37.8,45.9,41.0]],["003294",30,84,16.0,38.64,1564.07,113000,"055",[43.77,43.93,44.44,49.13,46.0,45.41,46.02,50.0,42.71,42.98,42.98,30.82,16.95,42.86,41.67,40.48,39.29,38.1,36.91,35.72,34.52]],["003298",31,84,16.0,43.07,1515.12,110000,"054",[45.99,40.09,48.43,50.85,51.23,47.78,54.24,51.55,62.5,51.01,29.2,52.15,49.0,49.0,47.0,48.0,47.7,41.0,41.02,40.68,41.0]],["003322",72,108,17.0,61.16,1648.04,152000,"037",[67.0,67.0,67.0,68.0,69.0,70.0,65.0,68.0,65.0,67.0,65.0,60.0,60.0,60.0,60.08,61.0,62.0,62.0,60.0,60.0,60.0]],["003331",84,85,17.0,65.0,1428.68,104000,"002",[65.0,67.0]],["003327",84,96,17.0,69.53,1428.68,117000,"013",[67.0,66.5,67.05,65.0,66.09,67.16,65.0,70.5,72.0,65.0,69.02,68.0]],["003329",84,92,17.0,70.65,1428.68,112000,"009",[62.07,63.22,65.0,71.59,72.48,69.0,70.0,69.46]],["003328",84,95,17.0,71.22,1428.68,116000,"012",[68.0,68.12,69.4,65.48,68.11,69.82,70.0,70.0,71.0,69.6,70.0,65.0]]];
 const BASE=BASE_RAW.map(a=>({g:a[0],r:a[1],t:a[2],ta:a[3],m:a[4],pc:a[5],c:a[6],a:a[7],hist:a[8]}));
-
 /* ============ HELPERS ============ */
 const $=s=>document.querySelector(s);
 const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
@@ -512,10 +272,10 @@ function render(props,ctx){
       <div class="mlbl"><span>Seu lance vs média do grupo</span><b>${pct(x.lancePct)} · média ${pct(x.m)}</b></div>
       <div class="meter"><i style="width:${barra}%"></i></div>
 
-      <div style="display:flex;gap:6px;align-items:center;padding:8px 10px;border-radius:9px;background:rgba(212,167,60,.05);border:1px solid rgba(212,167,60,.13);margin-bottom:12px">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#D4A73C" stroke-width="1.8" stroke-linecap="round" style="width:14px;height:14px;flex:0 0 auto"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 2 4-5"/></svg>
-        <div style="font-size:11px;color:#c0b9a8;line-height:1.35">
-          Venceu <b style="color:var(--gold2)">${x.venceu} de ${x.nA}</b> assembleias reais ·
+      <div style="display:flex;gap:6px;align-items:center;padding:8px 10px;border-radius:9px;background:var(--surface2);border:1px solid var(--line);margin-bottom:12px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" style="width:14px;height:14px;flex:0 0 auto"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 2 4-5"/></svg>
+        <div style="font-size:11px;color:var(--muted);line-height:1.35">
+          Venceu <b style="color:var(--accent)">${x.venceu} de ${x.nA}</b> assembleias reais ·
           amostra ${confianca(x.nA).t}
         </div>
       </div>
@@ -540,19 +300,19 @@ function render(props,ctx){
         <div style="margin-top:12px">
           <div style="font-size:10px;letter-spacing:.1em;color:#777;font-weight:800;margin-bottom:7px">LANCE QUE VENCEU NAS ÚLTIMAS ASSEMBLEIAS</div>
           <div style="display:flex;flex-wrap:wrap;gap:5px">
-            ${x.hist.slice(-8).map(h=>`<span style="font-size:11px;font-weight:700;padding:3px 7px;border-radius:5px;background:${h<=x.lancePct?'rgba(61,220,132,.14)':'rgba(255,255,255,.05)'};color:${h<=x.lancePct?'#3DDC84':'#8a8a8a'}">${h.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})}%</span>`).join('')}
+            ${x.hist.slice(-8).map(h=>`<span style="font-size:11px;font-weight:700;padding:3px 7px;border-radius:5px;background:${h<=x.lancePct?'var(--greenSoft)':'var(--surface2)'};color:${h<=x.lancePct?'var(--green)':'var(--muted)'}">${h.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})}%</span>`).join('')}
           </div>
-          <div style="font-size:10.5px;color:#666;margin-top:7px">Verde = seu lance teria vencido naquela assembleia.</div>
+          <div style="font-size:10.5px;color:#969087;margin-top:7px">Verde = seu lance teria vencido naquela assembleia.</div>
         </div>`:''}
-        <div style="margin-top:12px;padding:11px 12px;border-radius:10px;background:#0E0E0E;border:1px solid #232323">
-          <div style="font-size:10px;letter-spacing:.1em;color:var(--gold);font-weight:800;margin-bottom:8px">DEPOIS DE CONTEMPLAR</div>
+        <div style="margin-top:12px;padding:11px 12px;border-radius:10px;background:var(--surface2)">
+          <div style="font-size:10px;letter-spacing:.1em;color:var(--accent2);font-weight:800;margin-bottom:8px">DEPOIS DE CONTEMPLAR</div>
           <div style="display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:12px">
-            <span style="color:#888">Mantém a parcela e encurta</span>
-            <b style="color:#E8E8E8">${brl2(x.parcCheia)} · quita em ${Math.ceil(x.mesesSeReduzirPrazo)} meses</b>
+            <span style="color:var(--muted)">Mantém a parcela e encurta</span>
+            <b style="color:var(--ink)">${brl2(x.parcCheia)} · quita em ${Math.ceil(x.mesesSeReduzirPrazo)} meses</b>
           </div>
           <div style="display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:12px">
-            <span style="color:#888">Mantém o prazo e reduz</span>
-            <b style="color:#E8E8E8">${brl2(x.posReduzValor)} · em ${x.r} meses</b>
+            <span style="color:var(--muted)">Mantém o prazo e reduz</span>
+            <b style="color:var(--ink)">${brl2(x.posReduzValor)} · em ${x.r} meses</b>
           </div>
         </div>
       </details>
@@ -570,7 +330,7 @@ function render(props,ctx){
       <td class="pc">${brl2(x.parcCheia)}</td>
       <td>${brl(x.desembolso)}</td>
       <td>${Math.round(x.p*100)}%</td>
-      <td style="font-size:11px;color:#9a9a9a">${x.venceu}/${x.nA}</td>
+      <td style="font-size:11px;color:var(--muted)">${x.venceu}/${x.nA}</td>
     </tr>`;
   }).join('');
 
@@ -635,7 +395,7 @@ Simulação com base na média real de lance de cada grupo. Não é garantia de 
 
   navigator.clipboard.writeText(txt).then(()=>{
     const b=$('#copiar');const o=b.textContent;
-    b.textContent='✓ COPIADO';b.style.color='#3DDC84';
+    b.textContent='✓ COPIADO';b.style.color='var(--green)';
     setTimeout(()=>{b.textContent=o;b.style.color='';},1800);
   }).catch(()=>{
     const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);
@@ -647,6 +407,14 @@ Simulação com base na média real de lance de cada grupo. Não é garantia de 
 $('#simular').addEventListener('click',simular);
 $('#bem').addEventListener('keydown',e=>{if(e.key==='Enter')simular();});
 simular();
+
+// navegação inferior do app
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.navitem').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ const el=document.getElementById(b.dataset.go);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+}));
+document.getElementById('navCopy').addEventListener('click',()=>{const b=document.getElementById('copiar');if(b)b.click();else window.scrollTo({top:0,behavior:'smooth'});});
+if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
