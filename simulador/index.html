@@ -44,6 +44,22 @@ h1{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;fon
 .money{position:relative}.money span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:700;color:var(--accent)}.money input{padding-left:38px}
 .chips{display:flex;gap:6px;margin-top:8px}.chip{flex:1;min-width:0;padding:8px 4px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--muted);font-size:11px;font-weight:700;transition:.15s}.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .hint{font-size:10.5px;color:#969087;line-height:1.4;margin-top:7px}
+.embhead{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--muted);font-weight:600}.embhead b{font-size:22px;color:var(--accent);font-weight:800}
+.rng{width:100%;margin:8px 0 2px;accent-color:var(--accent);height:28px}
+.embrule{margin-top:6px;padding:8px 10px;border-radius:9px;background:var(--surface2)}.embrule b{color:var(--ink)}
+.embline{font-size:11px;color:var(--muted);margin:-4px 0 11px}.embline b{color:var(--accent2)}
+.pos{margin-top:12px;padding:11px 12px;border-radius:10px;background:var(--surface2)}
+.pos .t{font-size:10px;letter-spacing:.1em;color:var(--accent2);font-weight:800;margin-bottom:8px}
+.pos .l{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:12px}.pos .l span{color:var(--muted)}.pos .l b{color:var(--ink);text-align:right}
+.pos .n{font-size:10.5px;color:#969087;margin-top:6px;line-height:1.4}.pos .no{color:var(--red)}
+.btn-sel{width:100%;margin-top:12px;border:1px solid var(--accent);background:#fff;color:var(--accent2);border-radius:12px;padding:11px;font-size:11.5px;font-weight:800;letter-spacing:.03em}
+.btn-sel.on{background:var(--accent);color:#fff}
+.simcli{padding:17px;margin-top:14px}
+.simcli label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin:0 0 6px}
+.simcli select{width:100%;border:1px solid var(--line);background:var(--surface2);border-radius:12px;padding:12px;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:12px;-webkit-appearance:none;appearance:none}
+.simcli textarea{width:100%;min-height:330px;border:1px solid var(--line);background:var(--surface2);border-radius:12px;padding:13px;font-family:inherit;font-size:13.5px;line-height:1.5;font-weight:500;color:var(--ink);resize:vertical;margin-top:10px}
+.simcli .act{margin-top:12px}.simcli .act>*{flex:1;text-align:center;text-decoration:none}
+.btn-ghost.btn-wa{background:#25D366;color:#fff;border-color:#25D366;display:flex;align-items:center;justify-content:center}
 .switch{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:var(--surface2);cursor:pointer}.switch .box{width:20px;height:20px;border-radius:6px;border:1.5px solid #C9C1B6;display:grid;place-items:center;flex:0 0 auto;background:#fff}.switch.on .box{background:var(--accent);border-color:var(--accent)}.switch svg{width:12px;height:12px;opacity:0;stroke:#fff}.switch.on svg{opacity:1}.switch span{font-size:11.5px;font-weight:600;line-height:1.3}
 .btn{width:100%;border:0;border-radius:13px;background:var(--accent);color:#fff;padding:15px;font-size:13px;font-weight:800;letter-spacing:.04em;box-shadow:0 7px 18px rgba(217,119,87,.28);transition:.15s}.btn:hover{background:var(--accent2)}.btn:active{transform:scale(.985)}
 .btn-ghost{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:12px;font-size:11px;font-weight:800;letter-spacing:.03em}.btn-ghost:hover{background:var(--surface2)}
@@ -61,7 +77,7 @@ details{border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer
 .histtitle{font-size:9px;letter-spacing:.06em;color:var(--muted);font-weight:800;margin:14px 0 7px}.hist{display:flex;flex-wrap:wrap;gap:5px}.hchip{font-size:10px;font-weight:700;padding:4px 7px;border-radius:6px;background:var(--surface2);color:var(--muted)}.hchip.win{background:var(--greenSoft);color:var(--green)}.histnote{font-size:10px;color:#969087;margin-top:7px}
 .after{margin-top:13px;padding:12px;border-radius:12px;background:var(--surface2)}.aftertitle{font-size:9px;letter-spacing:.08em;color:var(--accent2);font-weight:800;margin-bottom:8px}.afterrow{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:11px}.afterrow span{color:var(--muted)}.afterrow b{text-align:right}
 .sectitle{display:flex;align-items:center;gap:10px;margin:26px 0 11px}.sectitle h2{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:13px;margin:0}.sectitle .ln{height:1px;background:var(--line);flex:1}
-.tblwrap{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:15px;background:#fff}table{border-collapse:collapse;width:100%;min-width:700px;font-size:11px}th{text-align:right;padding:11px;background:var(--surface2);color:var(--muted);font-size:8.5px;letter-spacing:.05em;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}td{text-align:right;padding:10px 11px;border-bottom:1px solid #F1EDE6}tr:last-child td{border-bottom:0}td.g{font-weight:800}td.pc{font-weight:800;color:var(--accent2)}
+.tblwrap{overflow-x:auto;overflow-y:hidden;max-width:100%;min-width:0;border:1px solid var(--line);border-radius:15px;background:#fff}table{border-collapse:collapse;width:100%;min-width:620px;font-size:11px}th{text-align:right;padding:11px;background:var(--surface2);color:var(--muted);font-size:8.5px;letter-spacing:.05em;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}td{text-align:right;padding:10px 11px;border-bottom:1px solid #F1EDE6}tr:last-child td{border-bottom:0}td.g{font-weight:800}td.pc{font-weight:800;color:var(--accent2)}
 .act{display:flex;gap:8px;margin-top:14px}.act button{flex:1}
 footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:10px;color:#8D867C;line-height:1.6}footer b{color:#655F57}
 .bottomnav{display:none}
@@ -74,7 +90,7 @@ footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-si
  .bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:9px 18px calc(9px + env(safe-area-inset-bottom));justify-content:space-around}
  .navitem{border:0;background:transparent;color:#9A938A;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;font-weight:700;padding:3px 16px}.navitem svg{width:20px;height:20px}.navitem.on{color:var(--accent)}
 }
-@media print{body{background:#fff;padding:0}.top,.form,.act,.bottomnav,footer{display:none!important}.layout{grid-template-columns:1fr}.card,.prop,.sm{box-shadow:none}.prop{break-inside:avoid}.hero{padding-top:0}}
+@media print{body{background:#fff;padding:0}.top,.form,.act,.bottomnav,footer,.simcli,.btn-sel{display:none!important}.layout{grid-template-columns:1fr}.card,.prop,.sm{box-shadow:none}.prop{break-inside:avoid}.hero{padding-top:0}}
 </style>
 </head>
 <body>
@@ -93,19 +109,34 @@ footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-si
   <section class="card form" id="simulacao">
    <div class="formtitle"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h5M8 16h3"/></svg>Nova simulação</div>
    <div class="fld"><label>Bem / veículo</label><input class="inp" id="bem" placeholder="Ex.: Jeep Compass Longitude" autocomplete="off"></div>
-   <div class="fld"><label>Crédito desejado</label><div class="money"><span>R$</span><input class="inp" id="credito" inputmode="numeric" value="120.000"></div>
+   <div class="fld"><label>Valor do bem (crédito livre)</label><div class="money"><span>R$</span><input class="inp" id="credito" inputmode="numeric" value="120.000"></div>
     <div class="chips" id="chipsCred"><button class="chip" data-c="80000">80 mil</button><button class="chip" data-c="120000">120 mil</button><button class="chip" data-c="160000">160 mil</button><button class="chip" data-c="200000">200 mil</button></div>
+    <div class="hint">É o valor que o cliente recebe livre. Com lance embutido, a carta aumenta para esse valor não mudar.</div>
    </div>
    <div class="fld"><label>Prazo que você aceita</label><div class="chips" id="chipsPrazo"><button class="chip" data-p="24">até 24m</button><button class="chip" data-p="36">36m</button><button class="chip" data-p="60">60m</button><button class="chip on" data-p="120">qualquer</button></div></div>
+   <div class="fld"><label>Junção de cotas</label><div class="chips" id="chipsCotas"><button class="chip on" data-n="1">1 cota</button><button class="chip" data-n="2">2 cotas</button><button class="chip" data-n="3">3 cotas</button><button class="chip" data-n="4">4 cotas</button></div>
+    <div class="hint">Cotas do mesmo grupo: o crédito informado é o <b>total</b> e será dividido entre elas. Cada cota tem a sua parcela, e o valor final é a soma.</div></div>
    <div class="fld"><label>Lance do seu bolso</label><div class="money"><span>R$</span><input class="inp" id="lance" inputmode="numeric" value="60.000"></div><div class="hint">Percentual calculado sobre o preço do bem: crédito + taxa.</div></div>
    <div class="fld"><div class="switch" id="swEmb"><div class="box"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></div><span>Usar parte do crédito como lance embutido</span></div>
-    <div id="wrapEmb" style="display:none;margin-top:9px"><div class="money"><span>R$</span><input class="inp" id="embutido" inputmode="numeric" value="0"></div><div class="hint">Soma ao lance e reduz o crédito líquido recebido.</div></div>
+    <div id="wrapEmb" style="display:none;margin-top:10px">
+     <div class="chips" id="embModo" style="margin:0 0 10px"><button class="chip on" data-m="pct">Em %</button><button class="chip" data-m="val">Em R$</button></div>
+     <div id="embPctBox">
+      <div class="embhead"><span>Lance embutido</span><b id="embPct">25%</b></div>
+      <input type="range" class="rng" id="embutido" min="0" max="25" step="1" value="25" aria-label="Percentual do lance embutido">
+      <div class="chips" id="chipsEmb"><button class="chip" data-e="0">0%</button><button class="chip" data-e="5">5%</button><button class="chip" data-e="10">10%</button><button class="chip" data-e="15">15%</button><button class="chip" data-e="20">20%</button><button class="chip on" data-e="25">25%</button></div>
+     </div>
+     <div id="embValBox" style="display:none">
+      <div class="money"><span>R$</span><input class="inp" id="embValor" inputmode="numeric" value="0" aria-label="Valor do lance embutido"></div>
+     </div>
+     <div class="hint" id="embHint"></div>
+     <div class="hint embrule"><b>Regra:</b> grupos 3301 em diante, até 25%. Grupos até 3300 (mais antigos), até 10%. Sempre sobre carta + taxa. O embutido soma ao lance e a carta aumenta, para o cliente receber o valor do bem livre.</div>
+    </div>
    </div>
    <button class="btn" id="simular">ANALISAR GRUPOS</button>
   </section>
   <section class="res" id="res"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 4-6"/></svg><b>Preencha e clique em Analisar grupos</b>O cruzamento leva menos de um segundo.</div></section>
  </div>
- <footer><b>Fonte:</b> 743 assembleias reais em 38 grupos. 743 assembleias reais em 38 grupos. 743 assembleias reais em 38 grupos. 743 assembleias reais em 38 grupos. 743 assembleias reais de 38 grupos em andamento. A chance mostra em quantas dessas assembleias o seu lance teria vencido. Histórico não é garantia de contemplação: o resultado depende dos lances dos demais participantes e das regras da administradora. Valores simulados; confirme o boletim vigente antes de fechar.</footer>
+ <footer><b>Fonte:</b> parcela real do ClickVenda para cada grupo (conferida 3×) + histórico de 1035 assembleias do NewCon. A chance mostra em quantas dessas assembleias o seu lance teria vencido. Histórico não é garantia de contemplação: o resultado depende dos lances dos demais participantes e das regras da administradora. Valores simulados; confirme o boletim vigente antes de fechar.</footer>
 </main>
 <nav class="bottomnav">
  <button class="navitem on" data-go="simulacao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h5M8 16h3"/></svg>Simular</button>
@@ -113,8 +144,28 @@ footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-si
  <button class="navitem" id="navCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg>Copiar</button>
 </nav>
 <script>
-const BASE_RAW=[["003232",19,84,15.0,24.21,2415.37,176000,"066",[37.29,28.96,46.29,39.82,45.11,43.78,44.72,45.51,44.11,19.61,39.91,15.6,27.51,23.51,46.43,25.0,33.25,20.0,38.13,25.0,3.12]],["003247",20,84,15.0,13.89,2296.97,168000,"065",[42.84,49.13,46.61,47.34,45.22,27.46,24.25,37.84,40.28,32.86,43.1,32.95,34.0,38.46,38.05,34.34,17.3,20.0,3.0,5.0,15.82]],["003250",20,84,15.0,18.96,2296.97,168000,"065",[46.43,45.24,44.05,42.86,41.67,31.22,39.29,9.86,36.91,35.72,34.52,33.33,27.46,29.76,28.57,27.38,15.0,25.0,23.81,7.87]],["003251",20,84,15.0,19.28,2296.97,168000,"065",[42.98,45.24,44.05,42.86,41.67,40.48,39.29,38.1,36.91,35.72,34.52,33.33,32.14,30.95,29.76,28.57,10.0,25.0,25.0,10.0,16.11]],["003248",20,84,15.0,23.01,2296.97,168000,"065",[47.22,25.93,11.46,25.01,30.21,8.21,47.02,43.68,47.02,51.79,46.92,34.48,35.81,7.32,44.9,28.57,21.78,30.0,10.0,30.0,17.53]],["003258",21,84,15.0,22.08,2189.82,160000,"064",[31.34,40.2,41.02,44.5,43.1,51.72,51.54,54.47,28.45,36.06,33.25,40.71,43.54,44.0,27.4,33.05,22.58,10.0,25.5,27.75,26.0]],["003253",21,84,15.0,23.38,2189.82,160000,"064",[40.53,46.43,45.24,44.05,42.86,41.67,40.48,39.29,38.1,36.91,35.72,30.95,33.33,27.77,30.95,29.76,28.57,27.38,26.0,25.0,18.07]],["003256",21,84,15.0,25.19,2189.82,160000,"064",[47.62,46.43,36.1,37.93,42.86,41.67,40.48,39.29,38.1,36.91,35.72,34.52,18.21,30.79,30.95,28.0,27.0,27.38,26.0,22.2,9.44]],["003259",22,84,15.0,14.11,2092.42,153000,"063",[39.15,47.22,40.01,32.27,46.6,45.32,49.7,44.96,43.1,44.01,26.65,17.9,34.48,35.01,38.68,39.0,43.0,10.0,5.0,44.64,25.0]],["003262",22,84,15.0,21.71,2092.42,153000,"063",[23.45,47.62,46.43,45.24,29.37,42.86,41.67,40.48,39.29,38.1,36.91,35.72,34.09,33.33,32.14,30.95,29.76,28.57,27.38,5.57,22.5]],["003260",22,84,15.0,22.71,2092.42,153000,"063",[48.81,47.62,46.43,38.02,44.05,42.86,41.67,40.48,39.29,38.1,36.91,35.72,34.52,33.33,32.14,25.0,28.0,28.57,27.38,26.19,25.0]],["003265",23,84,15.0,19.07,2003.52,146000,"062",[33.46,15.77,25.01,33.01,40.8,44.05,36.56,41.67,40.48,39.29,21.96,36.91,35.72,34.52,33.33,32.14,19.0,15.0,27.38,23.0]],["003263",23,84,15.0,21.26,2003.52,146000,"062",[50.0,48.81,43.74,31.35,33.33,44.05,42.86,40.48,39.29,38.1,36.91,35.72,34.52,33.33,32.14,30.0,29.76,10.0,21.0]],["003266",23,84,15.0,23.46,2003.52,146000,"062",[19.81,41.59,43.7,46.43,45.24,44.05,39.42,41.67,40.48,39.29,38.1,36.91,35.72,18.83,33.33,30.0,30.95,29.76,28.57,18.5,12.83]],["003267",23,84,15.0,24.7,2003.52,146000,"062",[50.0,41.71,47.62,41.6,45.24,44.05,42.86,41.67,40.48,39.29,38.1,36.91,3.77,30.17,29.56,32.14,30.95,29.76,10.0,16.0,26.19]],["003268",24,84,15.0,24.91,1921.97,140000,"061",[39.09,50.0,48.81,47.62,46.43,45.24,44.05,42.86,25.12,40.48,39.29,38.1,36.91,35.72,34.52,20.0,25.0,30.95,29.76,28.57,26.0]],["003257",24,87,15.0,25.75,1921.97,145000,"064",[38.28,39.06,45.24,44.05,34.92,33.18,40.48,39.29,38.1,36.91,35.72,34.52,33.33,32.14,30.95,29.76,28.57,27.38,26.19,25.0,23.81]],["003272",24,84,16.0,25.89,1943.17,141000,"061",[44.22,45.41,48.81,47.62,46.43,40.9,44.05,42.86,41.67,40.48,39.29,38.1,30.07,33.0,34.52,33.33,26.0,20.0,29.76,28.57,27.38]],["003269",24,84,15.0,28.79,1921.97,140000,"061",[21.21,41.01,48.81,47.62,46.43,45.24,44.05,42.86,41.67,40.48,39.29,32.14,33.05,35.72,34.52,18.97,15.0,30.95,29.76,28.57,18.0]],["003270",24,84,15.0,31.77,1921.97,140000,"061",[38.08,43.5,48.61,45.41,45.55,31.64,27.81,42.58,47.72,45.01,45.11,44.5,47.0,35.7,35.52,34.0,19.0,35.0,35.0,46.43,40.0]],["003275",25,84,16.0,24.0,1867.37,135000,"060",[44.01,41.09,41.53,44.31,47.62,46.43,45.24,44.05,42.86,41.67,40.48,39.29,33.77,36.91,35.72,34.52,33.33,10.0,30.95,25.0,28.57]],["003276",25,84,16.0,26.43,1867.37,135000,"060",[47.28,31.59,37.17,48.81,47.62,46.43,45.24,44.05,42.86,41.67,40.48,39.29,38.1,36.91,30.42,34.52,33.33,32.14,30.0,29.76,28.57]],["003277",25,84,16.0,26.89,1867.37,135000,"060",[35.54,33.23,39.03,43.05,47.62,46.43,45.24,44.05,42.86,41.67,40.48,39.29,38.1,36.91,35.72,34.52,33.33,32.14,30.0,29.76,28.57]],["003274",25,84,16.0,29.1,1867.37,135000,"060",[43.11,43.52,46.0,48.81,47.62,46.43,45.24,44.05,42.86,41.67,40.48,39.29,38.1,36.91,35.72,34.52,33.33,32.14,30.95,29.76,28.57]],["003279",26,84,16.0,29.71,1797.37,130000,"059",[32.78,42.93,45.44,50.0,48.81,47.62,46.43,31.48,44.05,42.86,41.67,40.48,39.29,15.56,36.91,35.72,34.52,33.33,32.14,30.95,29.76]],["003281",26,84,16.0,32.14,1797.37,130000,"059",[39.41,42.37,42.37,46.21,38.82,47.62,42.99,45.24,44.05,42.86,41.67,40.48,39.29,36.13,29.79,35.72,34.52,33.33,32.14,30.95,29.76]],["003280",26,84,16.0,32.28,1797.37,130000,"059",[45.71,41.23,39.36,46.5,48.02,48.22,49.0,43.1,45.57,39.87,46.93,46.0,46.35,15.19,40.0,34.0,32.65,34.1,40.0,45.0,32.0]],["003282",27,84,16.0,31.72,1732.52,125000,"058",[49.18,45.7,47.43,45.64,47.22,46.21,25.04,39.55,47.46,48.67,48.11,13.16,43.31,44.43,42.25,42.0,38.1,34.66,40.0,40.0,34.2]],["003283",27,84,16.0,33.28,1732.52,125000,"058",[44.4,45.41,52.38,51.19,50.0,48.81,21.7,46.43,45.24,44.05,21.4,41.67,40.48,39.29,38.1,36.91,35.72,34.52,33.33,32.14,30.95]],["003291",29,84,16.0,31.98,1616.32,117000,"056",[34.56,46.94,54.76,48.94,52.38,51.19,50.0,32.99,43.79,46.43,45.24,32.41,40.0,35.02,40.48,39.29,20.0,36.91,35.72,34.52,33.33]],["003293",29,84,16.0,37.3,1616.32,117000,"056",[46.12,46.25,51.41,46.79,27.63,46.23,52.54,51.01,50.37,55.08,45.01,43.87,56.25,27.29,38.9,42.0,44.0,37.8,45.9,41.0]],["003294",30,84,16.0,38.64,1564.07,113000,"055",[43.77,43.93,44.44,49.13,46.0,45.41,46.02,50.0,42.71,42.98,42.98,30.82,16.95,42.86,41.67,40.48,39.29,38.1,36.91,35.72,34.52]],["003298",31,84,16.0,43.07,1515.12,110000,"054",[45.99,40.09,48.43,50.85,51.23,47.78,54.24,51.55,62.5,51.01,29.2,52.15,49.0,49.0,47.0,48.0,47.7,41.0,41.02,40.68,41.0]],["003322",72,108,17.0,61.16,1648.04,152000,"037",[67.0,67.0,67.0,68.0,69.0,70.0,65.0,68.0,65.0,67.0,65.0,60.0,60.0,60.0,60.08,61.0,62.0,62.0,60.0,60.0,60.0]],["003331",84,85,17.0,65.0,1428.68,104000,"002",[65.0,67.0]],["003327",84,96,17.0,69.53,1428.68,117000,"013",[67.0,66.5,67.05,65.0,66.09,67.16,65.0,70.5,72.0,65.0,69.02,68.0]],["003329",84,92,17.0,70.65,1428.68,112000,"009",[62.07,63.22,65.0,71.59,72.48,69.0,70.0,69.46]],["003328",84,95,17.0,71.22,1428.68,116000,"012",[68.0,68.12,69.4,65.48,68.11,69.82,70.0,70.0,71.0,69.6,70.0,65.0]]];
-const BASE=BASE_RAW.map(a=>({g:a[0],r:a[1],t:a[2],ta:a[3],m:a[4],pc:a[5],c:a[6],a:a[7],hist:a[8]}));
+const BASE_RAW=[["003232",18,24,15.0,19.8,2546.97,50000.0,"067",0,[37.29,28.96,46.29,39.82,45.11,43.78,44.72,45.51,44.11,19.61,39.91,15.6,27.51,23.51,46.43,25.0,33.25,20.0,38.13,25.0,3.12],"PLANO 75% LIGHT 24M TX 15%",50000,70000,50.9394],["003247",19,24,15.0,16.09,2415.37,50000.0,"066",0,[42.84,49.13,46.61,47.34,45.22,27.46,24.25,37.84,40.28,32.86,43.1,32.95,34.0,38.46,38.05,34.34,17.3,20.0,3.0,5.0,15.82],"PLANO 75% LIGHT 24M TX 15%",50000,70000,48.3074],["003248",19,24,15.0,20.15,2415.37,50000.0,"066",0,[47.22,25.93,11.46,25.01,30.21,8.21,47.02,43.68,47.02,51.79,46.92,34.48,35.81,7.32,44.9,28.57,21.78,30.0,10.0,30.0,17.53],"PLANO 75% LIGHT 24M TX 15%",50000,70000,48.3074],["003250",19,24,15.0,15.5,2415.37,50000.0,"066",0,[46.43,45.24,44.05,42.86,41.67,31.22,39.29,9.86,36.91,35.72,34.52,33.33,27.46,29.76,28.57,27.38,15.0,25.0,23.81,7.87],"PLANO 75% LIGHT 24M TX 15%",50000,70000,48.3074],["003251",19,24,15.0,18.98,2415.37,50000.0,"066",0,[42.98,45.24,44.05,42.86,41.67,40.48,39.29,38.1,36.91,35.72,34.52,33.33,32.14,30.95,29.76,28.57,10.0,25.0,25.0,10.0,16.11],"PLANO 75% LIGHT 24M TX 15%",50000,70000,48.3074],["003253",20,24,15.0,20.56,2296.97,50000.0,"065",0,[40.53,46.43,45.24,44.05,42.86,41.67,40.48,39.29,38.1,36.91,35.72,30.95,33.33,27.77,30.95,29.76,28.57,27.38,26.0,25.0,18.07],"PLANO 75% LIGHT 24M TX 15%",50000,70000,45.9394],["003256",20,24,15.0,21.74,2296.97,50000.0,"065",0,[47.62,46.43,36.1,37.93,42.86,41.67,40.48,39.29,38.1,36.91,35.72,34.52,18.21,30.79,30.95,28.0,27.0,27.38,26.0,22.2,9.44],"PLANO 75% LIGHT 24M TX 15%",50000,70000,45.9394],["003257",24,24,15.0,25.26,1921.97,50000.0,"065",4,[38.28,39.06,45.24,44.05,34.92,33.18,40.48,39.29,38.1,36.91,35.72,34.52,33.33,32.14,30.95,29.76,28.57,27.38,26.19,25.0,23.81],"PLANO 75% LIGHT 24M TX 15%",50000,70000,38.4394],["003258",20,24,15.0,21.11,2296.97,50000.0,"065",0,[31.34,40.2,41.02,44.5,43.1,51.72,51.54,54.47,28.45,36.06,33.25,40.71,43.54,44.0,27.4,33.05,22.58,10.0,25.5,27.75,26.0],"PLANO 75% LIGHT 24M TX 15%",50000,70000,45.9394],["003259",21,24,15.0,16.36,2189.82,50000.0,"064",0,[39.15,47.22,40.01,32.27,46.6,45.32,49.7,44.96,43.1,44.01,26.65,17.9,34.48,35.01,38.68,39.0,43.0,10.0,5.0,44.64,25.0],"PLANO 75% LIGHT 24M TX 15%",50000,70000,43.7964],["003260",21,24,15.0,23.15,2189.82,50000.0,"064",0,[48.81,47.62,46.43,38.02,44.05,42.86,41.67,40.48,39.29,38.1,36.91,35.72,34.52,33.33,32.14,25.0,28.0,28.57,27.38,26.19,25.0],"PLANO 75% LIGHT 24M TX 15%",50000,70000,43.7964],["003262",21,24,15.0,22.21,2189.82,50000.0,"064",0,[23.45,47.62,46.43,45.24,29.37,42.86,41.67,40.48,39.29,38.1,36.91,35.72,34.09,33.33,32.14,30.95,29.76,28.57,27.38,5.57,22.5],"PLANO 75% LIGHT 24M TX 15%",50000,70000,43.7964],["003263",22,24,15.0,20.87,2092.42,50000.0,"063",0,[50.0,48.81,43.74,31.35,33.33,44.05,42.86,40.48,39.29,38.1,36.91,35.72,34.52,33.33,32.14,30.0,29.76,10.0,21.0],"PLANO 75% LIGHT 24M TX 15%",50000,70000,41.8484],["003265",22,24,15.0,20.45,2092.42,50000.0,"063",0,[33.46,15.77,25.01,33.01,40.8,44.05,36.56,41.67,40.48,39.29,21.96,36.91,35.72,34.52,33.33,32.14,19.0,15.0,27.38,23.0],"PLANO 75% LIGHT 24M TX 15%",50000,70000,41.8484],["003266",22,24,15.0,21.27,2092.42,50000.0,"063",0,[19.81,41.59,43.7,46.43,45.24,44.05,39.42,41.67,40.48,39.29,38.1,36.91,35.72,18.83,33.33,30.0,30.95,29.76,28.57,18.5,12.83],"PLANO 75% LIGHT 24M TX 15%",50000,70000,41.8484],["003267",22,24,15.0,22.55,2092.42,50000.0,"063",0,[50.0,41.71,47.62,41.6,45.24,44.05,42.86,41.67,40.48,39.29,38.1,36.91,3.77,30.17,29.56,32.14,30.95,29.76,10.0,16.0,26.19],"PLANO 75% LIGHT 24M TX 15%",50000,70000,41.8484],["003268",23,24,15.0,25.15,2003.52,50000.0,"062",0,[39.09,50.0,48.81,47.62,46.43,45.24,44.05,42.86,25.12,40.48,39.29,38.1,36.91,35.72,34.52,20.0,25.0,30.95,29.76,28.57,26.0],"PLANO 75% LIGHT 24M TX 15%",50000,70000,40.0704],["003269",23,24,15.0,27.37,2003.52,50000.0,"062",0,[21.21,41.01,48.81,47.62,46.43,45.24,44.05,42.86,41.67,40.48,39.29,32.14,33.05,35.72,34.52,18.97,15.0,30.95,29.76,28.57,18.0],"PLANO 75% LIGHT 24M TX 15%",50000,70000,40.0704],["003270",23,24,15.0,30.6,2003.52,50000.0,"062",0,[38.08,43.5,48.61,45.41,45.55,31.64,27.81,42.58,47.72,45.01,45.11,44.5,47.0,35.7,35.52,34.0,19.0,35.0,35.0,46.43,40.0],"PLANO 75% LIGHT 24M TX 15%",50000,70000,40.0704],["003272",23,24,15.0,25.79,2003.52,50000.0,"062",0,[44.22,45.41,48.81,47.62,46.43,40.9,44.05,42.86,41.67,40.48,39.29,38.1,30.07,33.0,34.52,33.33,26.0,20.0,29.76,28.57,27.38],"PLANO 75% LIGHT 24M TX 15%",50000,70000,40.0704],["003274",24,24,15.0,26.68,1921.97,50000.0,"061",0,[43.11,43.52,46.0,48.81,47.62,46.43,45.24,44.05,42.86,41.67,40.48,39.29,38.1,36.91,35.72,34.52,33.33,32.14,30.95,29.76,28.57],"PLANO 75% LIGHT 24M TX 15%",50000,70000,38.4394],["003275",24,24,15.0,25.14,1921.97,50000.0,"061",0,[44.01,41.09,41.53,44.31,47.62,46.43,45.24,44.05,42.86,41.67,40.48,39.29,33.77,36.91,35.72,34.52,33.33,10.0,30.95,25.0,28.57],"PLANO 75% LIGHT 24M TX 15%",50000,70000,38.4394],["003276",24,24,15.0,26.74,1921.97,50000.0,"061",0,[47.28,31.59,37.17,48.81,47.62,46.43,45.24,44.05,42.86,41.67,40.48,39.29,38.1,36.91,30.42,34.52,33.33,32.14,30.0,29.76,28.57],"PLANO 75% LIGHT 24M TX 15%",50000,70000,38.4394],["003277",24,24,15.0,25.67,1921.97,50000.0,"061",0,[35.54,33.23,39.03,43.05,47.62,46.43,45.24,44.05,42.86,41.67,40.48,39.29,38.1,36.91,35.72,34.52,33.33,32.14,30.0,29.76,28.57],"PLANO 75% LIGHT 24M TX 15%",50000,70000,38.4394],["003279",24,24,15.0,29.72,1921.97,50000.0,"060",0,[32.78,42.93,45.44,50.0,48.81,47.62,46.43,31.48,44.05,42.86,41.67,40.48,39.29,15.56,36.91,35.72,34.52,33.33,32.14,30.95,29.76],"PLANO 75% LIGHT 24M TX 15%",50000,70000,38.4394],["003280",24,24,15.0,31.62,1921.97,50000.0,"060",0,[45.71,41.23,39.36,46.5,48.02,48.22,49.0,43.1,45.57,39.87,46.93,46.0,46.35,15.19,40.0,34.0,32.65,34.1,40.0,45.0,32.0],"PLANO 75% LIGHT 24M TX 15%",50000,70000,38.4394],["003281",24,24,15.0,31.28,1921.97,50000.0,"060",0,[39.41,42.37,42.37,46.21,38.82,47.62,42.99,45.24,44.05,42.86,41.67,40.48,39.29,36.13,29.79,35.72,34.52,33.33,32.14,30.95,29.76],"PLANO 75% LIGHT 24M TX 15%",50000,70000,38.4394],["003282",24,24,15.0,30.38,1921.97,50000.0,"059",0,[49.18,45.7,47.43,45.64,47.22,46.21,25.04,39.55,47.46,48.67,48.11,13.16,43.31,44.43,42.25,42.0,38.1,34.66,40.0,40.0,34.2],"PLANO 75% LIGHT 24M TX 15%",50000,70000,38.4394],["003283",24,24,15.0,32.57,1921.97,50000.0,"059",0,[44.4,45.41,52.38,51.19,50.0,48.81,21.7,46.43,45.24,44.05,21.4,41.67,40.48,39.29,38.1,36.91,35.72,34.52,33.33,32.14,30.95],"PLANO 75% LIGHT 24M TX 15%",50000,70000,38.4394],["003291",28,36,16.0,32.05,1672.37,50000.0,"057",0,[34.56,46.94,54.76,48.94,52.38,51.19,50.0,32.99,43.79,46.43,45.24,32.41,40.0,35.02,40.48,39.29,20.0,36.91,35.72,34.52,33.33],"PLANO 75% 36M TX 16% FXI",50000,70000,33.4474],["003293",28,36,16.0,38.69,1672.37,50000.0,"057",0,[46.12,46.25,51.41,46.79,27.63,46.23,52.54,51.01,50.37,55.08,45.01,43.87,56.25,27.29,38.9,42.0,44.0,37.8,45.9,41.0],"PLANO 75% 36M TX 16% FXI",50000,70000,33.4474],["003294",29,36,16.0,37.61,1616.32,50000.0,"056",0,[43.77,43.93,44.44,49.13,46.0,45.41,46.02,50.0,42.71,42.98,42.98,30.82,16.95,42.86,41.67,40.48,39.29,38.1,36.91,35.72,34.52],"PLANO 75% 36M TX 16% FXI",50000,70000,32.3264],["003298",30,36,16.0,43.12,1564.07,50000.0,"055",0,[45.99,40.09,48.43,50.85,51.23,47.78,54.24,51.55,62.5,51.01,29.2,52.15,49.0,49.0,47.0,48.0,47.7,41.0,41.02,40.68,41.0],"PLANO 75% 36M TX 16% FXI",50000,70000,31.2814],["003299",36,36,16.0,40.62,1311.27,50000.0,"055",0,[46.08,49.54,50.26,49.91,51.0,52.47,55.55,48.8,53.33,52.22,51.11,50.0,45.01,47.78,46.67,45.56,44.44,43.33,42.22,41.11,40.0],"PLANO 75% 36M TX 16% FXI",50000,70000,26.2254],["003300",37,48,18.0,47.18,1304.99,50000.0,"054",0,[50.57,47.41,47.51,50.0,49.15,48.08,50.0,55.0,52.24,52.5,56.78,61.45,48.08,46.23,50.85,48.0,48.0,50.0,50.0,45.0,48.0],"PLANO 75% LIGHT 48M 18% FXI",50000,80000,26.0998],["003301",37,48,18.0,43.44,1304.99,50000.0,"054",0,[43.14,54.69,55.41,56.11,58.89,57.78,56.67,55.55,54.44,53.33,52.22,51.11,50.0,48.89,47.78,46.67,45.56,44.44,43.33,42.22,41.11],"PLANO 75% LIGHT 48M 18% FXI",50000,80000,26.0998],["003303",38,48,18.0,54.35,1271.89,50000.0,"053",0,[54.31,54.94,54.8,54.91,55.06,55.6,52.89,54.9,55.01,56.01,56.33,56.51,55.0,56.01,56.51,55.0,60.0,50.0,55.0,57.0,56.67],"PLANO 75% LIGHT 48M 18% FXI",50000,80000,25.4378],["003308",40,48,18.0,46.11,1210.69,50000.0,"051",0,[58.52,59.29,57.91,58.91,57.63,57.3,60.0,58.89,57.78,56.67,55.55,54.44,53.33,52.22,51.11,50.0,48.89,47.78,46.67,45.56,44.44],"PLANO 75% LIGHT 48M 18% FXI",50000,80000,24.2138],["003309",41,48,18.0,54.63,1182.34,50000.0,"050",0,[40.54,54.0,55.31,55.51,57.71,57.7,58.33,59.24,59.9,60.0,60.01,66.67,60.39,53.0,53.57,55.0,55.0,50.0,53.0,59.0,59.17],"PLANO 75% LIGHT 48M 18% FXI",50000,80000,23.6468],["003310",43,48,18.0,51.92,1129.59,50000.0,"048",0,[59.04,59.24,54.67,55.11,59.96,57.2,60.0,58.81,58.9,59.5,59.51,60.0,43.26,55.0,55.51,56.0,56.5,54.0,57.0,36.0,47.08],"PLANO 75% LIGHT 48M 18% FXI",50000,80000,22.5918],["003314",47,60,20.0,55.71,1059.66,50000.0,"044",0,[54.31,55.03,56.0,57.31,57.89,57.41,58.21,58.21,58.52,59.0,59.0,60.0,60.0,46.88,50.88,53.0,53.0,62.2,55.0,50.0,55.0],"PLANO 75% LIGHT 60M TX 20% FXI",50000,80000,21.1932],["003317",50,60,20.0,52.73,999.01,50000.0,"041",0,[55.57,54.36,58.06,58.68,58.2,57.5,55.08,56.61,56.55,55.78,54.12,57.0,58.0,57.38,58.02,56.0,57.0,57.0,57.78,56.67,55.55],"PLANO 75% LIGHT 60M TX 20% FXI",50000,80000,19.9802],["003320",72,72,17.0,60.49,1648.04,120000.0,"039",0,[66.0,67.0,66.4,64.66,63.0,65.0,65.0,65.22,65.0,65.0,60.0,60.23,61.0,64.0,61.0,61.0,60.0,60.0,60.0,59.0,60.0],"",90000,180000,13.7337],["003321",72,72,22.0,57.43,723.43,50000.0,"038",0,[54.2,55.0,55.0,54.0,54.56,58.0,56.5,57.0,58.0,56.5,55.0,55.0,58.5,55.0,57.02,56.0,56.0,57.0,59.5,60.0,57.0],"PLANO 75% LIGHT 72M TX 22% FXI",50000,78000,14.4686],["003322",72,72,17.0,60.99,1648.04,120000.0,"037",0,[67.0,67.0,67.0,68.0,69.0,70.0,65.0,68.0,65.0,67.0,65.0,60.0,60.0,60.0,60.08,61.0,62.0,62.0,60.0,60.0,60.0],"",90000,180000,13.7337],["003323",72,72,22.0,58.29,723.43,50000.0,"037",0,[55.0,55.0,60.33,56.0,57.0,58.01,58.0,57.89,59.0,58.0,49.55,55.0,51.0,52.0,55.01,55.0,55.0,57.0,59.5,58.5,59.5],"PLANO 75% LIGHT 72M TX 22% FXI",50000,78000,14.4686],["003313",84,84,14.5,63.05,2202.15,190000.0,"043",6,[58.68,59.3,62.01,65.0,65.0,62.34,52.0,65.0,63.0,61.0,62.15,56.51,58.95,65.5,61.84,65.56,65.2,65.0,65.0,65.0],"75% LIGHT - PESADOS",190000,350000,11.5903],["003327",84,84,12.0,67.05,867.9,104630,"014",8,[67.0,66.5,67.05,65.0,66.09,67.16,65.0,70.5,72.0,65.0,69.02,68.0],"003277 ESP. OURO 50% 84M TX12% F",104630,104630,8.2949],["003328",84,84,16.0,69.6,1408.72,160000,"013",12,[68.0,68.12,69.4,65.48,68.11,69.82,70.0,70.0,71.0,69.6,70.0,65.0],"003213 BFNATAL 50% 84M TX16% FX2",160000,160000,8.8045],["003329",84,84,12.0,69.46,746.53,90000,"009",8,[62.07,63.22,65.0,71.59,72.48,69.0,70.0,69.46],"003210 ESPECIAL 50% 84M TX12% FX",90000,90000,8.2948],["003331",84,84,15.0,67.0,1344.98,155000,"003",1,[65.0,67.0],"003436 PL SUPER BLACK AUTO FXII ",155000,155000,8.6773],["003333",84,84,24.0,58.36,639.94,50000.0,"002",1,[59.43],"NOVO PL PADR\u00c3O AUTO 75% FX I",50000,80000,12.7988],["003324",100,100,14.5,67.95,2353.2,190000.0,"031",10,[72.91,67.57,66.47,68.95,70.16,68.0,69.0,73.0,75.0,77.0,75.0,68.56,72.0,70.0,70.0,70.0,71.0,67.0,68.0],"100% INTEGRAL - P.A.C FX.III",190000,380000,12.3853]];
+const BASE=BASE_RAW.map(a=>({g:a[0],r:a[1],t:a[2],ta:a[3],m:a[4],pc:a[5],c:a[6],a:a[7],pg:a[8],hist:a[9],plano:a[10],cmin:a[11],cmax:a[12],porMil:a[13]}));
+/* ============ REGRA DA PARCELA — VALIDADA NO CLICKVENDA ============
+   Cada grupo da BASE guarda:
+     pc = VALOR 1º PARCELA que o ClickVenda mostra para a carta de referência c
+     c  = carta (crédito referenciado) daquela parcela
+   A parcela é PROPORCIONAL à carta. Conferido no portal:
+     grupo 003247 · carta 50.000 -> R$ 2.415,37 · carta 54.000 -> R$ 2.608,59 (×1,08 exato)
+     grupo 003322 · carta 90.000 -> R$ 1.548,51 · carta 95.000 -> R$ 1.634,54 (×1,0556 exato)
+   Então, para qualquer carta: parcela = pc × (carta / c)
+   A parcela do portal já inclui o seguro de vida (campo Seguros 000100 na ficha).
+   O portal NÃO separa a parcela com e sem seguro: publica um único "VALOR 1º PARCELA".
+============================================================================== */
+function parcelaReal(g,carta){
+  // régua medida no ClickVenda: quanto custa cada R$ 1.000 de carta neste grupo
+  if(!g.porMil)return carta*(1+g.ta/100)/g.r;
+  return carta/1000*g.porMil;
+}
+/* seguro de vida estimado: o portal não detalha; usamos a taxa da ficha (Seguros 000100).
+   Serve só para mostrar quanto do valor é seguro, nunca para alterar a parcela. */
+function seguroEstimado(carta){return carta*0.0001;}
+
 /* ============ HELPERS ============ */
 const $=s=>document.querySelector(s);
 const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
@@ -125,9 +176,10 @@ const fmtInput=(el)=>{const v=parseBR(el.value);el.value=v?v.toLocaleString('pt-
 
 /* ============ ESTADO ============ */
 let prazoMax=120;
+let numCotas=1;
 
 /* máscara nos campos de dinheiro */
-['#credito','#lance','#embutido'].forEach(sel=>{
+['#credito','#lance','#embValor'].forEach(sel=>{
   const el=$(sel);
   el.addEventListener('input',()=>fmtInput(el));
   el.addEventListener('blur',()=>fmtInput(el));
@@ -149,51 +201,134 @@ $('#chipsPrazo').addEventListener('click',e=>{
   prazoMax=Number(b.dataset.p);
   simular();
 });
+/* chips de cotas (junção) */
+$('#chipsCotas').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  document.querySelectorAll('#chipsCotas .chip').forEach(c=>c.classList.remove('on'));
+  b.classList.add('on');
+  numCotas=Number(b.dataset.n);
+  simular();
+});
 /* switch embutido */
 $('#swEmb').addEventListener('click',()=>{
   const sw=$('#swEmb');sw.classList.toggle('on');
   $('#wrapEmb').style.display=sw.classList.contains('on')?'block':'none';
-  if(sw.classList.contains('on')&&parseBR($('#embutido').value)===0){
-    $('#embutido').value=(parseBR($('#lance').value)?Math.round(parseBR($('#lance').value)):0).toLocaleString('pt-BR');
-  }
   simular();
 });
+/* embutido sobre crédito + taxa — regra: grupo 3301 em diante até 25%; grupo até 3300 até 10% */
+let embModo='pct';
+const capEmb=g=>Number(g.g)>=3301?25:10;
+const G_NOVOS=BASE.filter(g=>capEmb(g)===25), G_ANTIGOS=BASE.filter(g=>capEmb(g)===10);
+/* O valor do bem (crédito livre) não muda: com embutido a CARTA aumenta.
+   % : embutido = carta x (1+taxa) x %  e  carta - embutido = valor do bem  ->  carta = bem / (1 - (1+taxa) x %)
+   R$: carta = bem + valor do embutido, travado no limite do grupo */
+function cartaPara(bemLivre,g,modo,e,v){
+  const cap=capEmb(g), k=1+g.ta/100;
+  if(modo==='pct'){
+    const ef=Math.min(e,cap)/100;
+    const carta=bemLivre/(1-ef*k);
+    return {carta,embutido:carta*k*ef,limitado:e>cap};
+  }
+  const kc=cap/100*k, vmax=kc*bemLivre/(1-kc), vv=Math.min(v,vmax);
+  return {carta:bemLivre+vv,embutido:vv,limitado:v>vmax+0.5};
+}
+function faixa(grupos,fn){
+  if(!grupos.length)return '';
+  const vs=grupos.map(fn), a=Math.min(...vs), b=Math.max(...vs);
+  return Math.round(a)===Math.round(b)?brl(a):brl(a)+' a '+brl(b);
+}
+function atualizaEmb(){
+  const bemLivre=parseBR($('#credito').value);
+  $('#embPctBox').style.display=embModo==='pct'?'block':'none';
+  $('#embValBox').style.display=embModo==='val'?'block':'none';
+  document.querySelectorAll('#embModo .chip').forEach(c=>c.classList.toggle('on',c.dataset.m===embModo));
+  const linhas=[];
+  if(embModo==='pct'){
+    const e=Number($('#embutido').value)||0;
+    $('#embPct').textContent=e+'%';
+    document.querySelectorAll('#chipsEmb .chip').forEach(c=>c.classList.toggle('on',Number(c.dataset.e)===e));
+    if(!e){$('#embHint').innerHTML='Sem embutido: o lance sai todo do seu bolso.';return;}
+    const linha=(gr,rot,ee)=>{
+      if(!gr.length)return;
+      linhas.push(`${rot} (${ee}%${ee<e?', limite desses grupos':''}): embutido <b>${faixa(gr,g=>cartaPara(bemLivre,g,'pct',ee,0).embutido)}</b> · carta de <b>${faixa(gr,g=>cartaPara(bemLivre,g,'pct',ee,0).carta)}</b>`);
+    };
+    linha(G_NOVOS,'Grupos 3301 em diante',Math.min(e,25));
+    linha(G_ANTIGOS,'Grupos até 3300',Math.min(e,10));
+  }else{
+    const v=parseBR($('#embValor').value);
+    if(G_NOVOS.length)linhas.push(`Máximo nos grupos 3301 em diante (25%): <b>${faixa(G_NOVOS,g=>cartaPara(bemLivre,g,'val',1e12,1e12).embutido)}</b>`);
+    if(G_ANTIGOS.length)linhas.push(`Máximo nos grupos até 3300 (10%): <b>${faixa(G_ANTIGOS,g=>cartaPara(bemLivre,g,'val',1e12,1e12).embutido)}</b>`);
+    if(v)linhas.push(`Carta de <b>${brl(bemLivre+v)}</b> para o cliente receber <b>${brl(bemLivre)}</b> livre. Se passar do máximo de um grupo, o simulador usa o máximo daquele grupo.`);
+  }
+  linhas.push(`O cliente recebe sempre <b>${brl(bemLivre)}</b> livre.`);
+  $('#embHint').innerHTML=linhas.join('<br>');
+}
+$('#embutido').addEventListener('input',()=>{atualizaEmb();simular();});
+$('#chipsEmb').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  $('#embutido').value=b.dataset.e;atualizaEmb();simular();
+});
+$('#embModo').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b||b.dataset.m===embModo)return;
+  embModo=b.dataset.m;
+  if(embModo==='val'&&!parseBR($('#embValor').value)&&G_NOVOS.length){
+    // começa com o equivalente ao % escolhido num grupo novo, arredondado
+    const bemLivre=parseBR($('#credito').value), e=Number($('#embutido').value)||0;
+    const v=Math.round(cartaPara(bemLivre,G_NOVOS[0],'pct',e,0).embutido/100)*100;
+    $('#embValor').value=v?v.toLocaleString('pt-BR'):'0';
+  }
+  atualizaEmb();simular();
+});
+$('#embValor').addEventListener('input',()=>{atualizaEmb();simular();});
+$('#credito').addEventListener('input',atualizaEmb);
 
 /* ============ MOTOR ============ */
 function simular(){
   const credito=parseBR($('#credito').value);
   const lanceProprio=parseBR($('#lance').value);
   const usaEmb=$('#swEmb').classList.contains('on');
-  const embutido=usaEmb?parseBR($('#embutido').value):0;
+  const embPctSel=usaEmb&&embModo==='pct'?Math.max(0,Math.min(25,Number($('#embutido').value)||0)):0;
+  const embValSel=usaEmb&&embModo==='val'?parseBR($('#embValor').value):0;
+  const temEmb=usaEmb&&(embPctSel>0||embValSel>0);
   const bem=$('#bem').value.trim();
 
   if(!credito||credito<20000){
     $('#res').innerHTML='<div class="empty"><b>Informe o crédito desejado</b>Acima de R$ 20.000 para simular.</div>';
     return;
   }
-  if(embutido>credito*0.5){
-    $('#res').innerHTML='<div class="empty"><b>Embutido acima do limite</b>O lance embutido não pode passar de 50% do crédito.</div>';
-    return;
-  }
 
-  const lanceTotal=lanceProprio+embutido;
-  const creditoLiq=credito-embutido;
+  /* ===== JUNÇÃO DE COTAS =====
+     O crédito digitado é o TOTAL do cliente. Ele é dividido entre N cotas do mesmo grupo.
+     Cada cota tem a sua carta, a sua parcela e o seu lance; o cliente recebe e paga N vezes.
+     Como parcela, lance % e chance são proporcionais, o resultado por cota é idêntico —
+     então calculamos por cota e multiplicamos por N na hora de mostrar. */
+  const N=Math.max(1,Math.min(6,numCotas||1));
+  const creditoCota=credito/N;
+  const lanceCota=lanceProprio/N;
 
   const props=BASE.map(g=>{
-    // preço do bem = crédito x (1 + taxa de administração)
-    const precoBem=credito*(1+g.ta/100);
-    const parcCheia=precoBem/g.t;                            // parcela cheia
-    const lancePct=precoBem>0?(lanceTotal/precoBem*100):0;   // lance sobre o PREÇO DO BEM
-    const ratio=g.m>0?(lancePct/g.m):0;                      // seu lance / média do grupo
+    // faixa de crédito do grupo: fora dela a parcela não existe no portal
+    const fora=creditoCota<g.cmin-1||creditoCota>g.cmax+1;
+    const cap=capEmb(g);
+    // embutido é calculado por cota (a regra é % sobre carta+taxa da cota)
+    const cc=temEmb?cartaPara(creditoCota,g,embModo,embPctSel,embValSel):{carta:creditoCota,embutido:0,limitado:false};
+    const carta=cc.carta, embutido=cc.embutido, embLimitado=cc.limitado;
+    const precoBem=carta*(1+g.ta/100);                 // preço do bem por cota
+    const embPctReal=precoBem>0?embutido/precoBem*100:0;
+    const lanceTotalCot=lanceCota+embutido;            // lance por cota
+    const creditoLiq=carta-embutido;                   // livre por cota
 
-    // chance por assembleia — saturação calibrada na média do grupo
-    // ===== chance EMPÍRICA: quantas das assembleias reais do grupo esse lance teria vencido =====
+    // PARCELA REAL do grupo para a carta da cota (regra validada no ClickVenda)
+    const parcCota=parcelaReal(g,carta);
+
+    const lancePct=precoBem>0?(lanceTotalCot/precoBem*100):0;   // % do preço do bem (igual na cota e no total)
+    const ratio=g.m>0?(lancePct/g.m):0;
+
+    // chance empírica: quantas assembleias reais do grupo esse % teria vencido
     const hist=g.hist||[];
     const nA=hist.length;
     const venceu=hist.filter(h=>h<=lancePct).length;
-    // suavização Beta(0.5,0.5) para não dar 0% nem 100% com amostra pequena
     let p=(venceu+0.5)/(nA+1);
-    // amostra pequena puxa para a média geral dos grupos
     if(nA<6){
       const mediaGeral=mediaGeralLance();
       const w=nA/6;
@@ -201,35 +336,50 @@ function simular(){
     }
     p=Math.max(0.01,Math.min(0.95,p));
 
-    const saldo=Math.max(0,precoBem-lanceTotal);
+    /* ===== DEPOIS DE CONTEMPLAR (com a parcela REAL) =====
+       O que o cliente ainda deve são as parcelas que faltam: parcela real × (meses - 1),
+       porque ele paga uma parcela no mês da contemplação.
+       O lance abate esse saldo. Assim, diluir e reduzir meses fecham com a mesma conta. */
+    const restantes=Math.max(0,g.r-1);
+    const saldoCota=Math.max(0,parcCota*restantes-lanceTotalCot);  // parcelas que faltam - lance
 
-    // pós-contemplação: as duas opções reais
-    const posReduzValor=g.r>0?saldo/g.r:0;                   // mantém prazo, cai a parcela
-    const mesesSeReduzirPrazo=parcCheia>0?saldo/parcCheia:0; // mantém parcela, cai o prazo
+    const posReduzValorCota=restantes>0?saldoCota/restantes:saldoCota;   // dilui: parcela menor
+    const mesesSeReduzirPrazo=parcCota>0?Math.ceil(saldoCota/parcCota-1e-9):0; // abate meses
+    const podeReduzirMeses=mesesSeReduzirPrazo<=restantes;
 
-    const alavancado=creditoLiq-lanceProprio;
-    const desembolso=lanceProprio+parcCheia;
+    const desembolsoCota=lanceCota+parcCota;
 
-    return {...g,precoBem,parcCheia,lancePct,ratio,p,saldo,venceu,nA,
-            posReduzValor,mesesSeReduzirPrazo,alavancado,desembolso,creditoLiq};
+    return {...g,
+      // valores por cota
+      carta,precoBem,parcCota,creditoLiq,embutido,lanceTotalCot,lancePct,ratio,p,saldoCota,
+      posReduzValorCota,mesesSeReduzirPrazo,podeReduzirMeses,desembolsoCota,venceu,nA,restantes,
+      cap,embLimitado,embPctReal,fora,
+      // junção
+      n:N,parcCheia:parcCota*N,cartaTotal:carta*N,creditoLiqTotal:creditoLiq*N,
+      saldo:saldoCota*N,lanceTotal:lanceTotalCot*N,embutidoTotal:embutido*N,
+      desembolso:lanceCota*N+parcCota*N,posReduzValor:posReduzValorCota*N,
+      precoBemTotal:precoBem*N};
   })
   .filter(x=>prazoMax>=120||x.r<=prazoMax)
-  .filter(x=>x.saldo>0);
+  .filter(x=>x.lanceTotalCot<x.parcCota*x.restantes)
+  .filter(x=>!x.fora);   // só grupos que aceitam a carta pedida
 
   if(!props.length){
-    $('#res').innerHTML='<div class="empty"><b>Nenhum grupo atende esse prazo</b>Aumente o prazo aceito ou reduza o lance.</div>';
+    const foraTodas=BASE.filter(g=>creditoCota<g.cmin-1||creditoCota>g.cmax+1).length;
+    $('#res').innerHTML='<div class="empty"><b>Nenhum grupo atende essa combinação</b>'+
+      (foraTodas&&foraTodas===BASE.length
+        ?`A carta de ${brl(creditoCota)} por cota não existe nos grupos abertos hoje. Use a junção de cotas para chegar em ${brl(credito)}.`
+        :'Aumente o prazo aceito ou ajuste o crédito.')+'</div>';
     return;
   }
 
   props.forEach(x=>{
-    // confiança da amostra: 2 assembleias não valem o mesmo que 20
     const conf=Math.min(1,x.nA/12);
-    // 45% chance (já descontada pela amostra) · 25% parcela leve · 20% prazo curto · 10% tamanho da amostra
-    x.score=x.p*0.45*conf + x.p*0.10 + Math.max(0,1-x.parcCheia/4000)*0.25 + Math.max(0,1-x.r/96)*0.20 + conf*0.10;
+    x.score=x.p*0.45*conf + x.p*0.10 + Math.max(0,1-x.parcCota/4000)*0.25 + Math.max(0,1-x.r/96)*0.20 + conf*0.10;
   });
   props.sort((a,b)=>b.score-a.score);
 
-  render(props,{credito,lanceProprio,embutido,usaEmb,lanceTotal,creditoLiq,bem});
+  render(props,{credito,lanceProprio,usaEmb:temEmb,bem,N,creditoCota,lanceCota});
 }
 
 
@@ -265,13 +415,14 @@ function render(props,ctx){
         <div class="rank">${i+1}</div>
         <div class="pname">
           <b>Grupo ${x.g}</b>
-          <small>${x.r} parcelas restantes · assembleia ${x.a} · taxa ${pct(x.ta)}</small>
+          <small>${x.r} parcelas restantes · assembleia ${x.a} · taxa ${pct(x.ta)}${x.n>1?` · <b style="color:var(--accent2)">${x.n} cotas</b>`:''}</small>
         </div>
         <div class="badge ${n.c}">${n.t} ${Math.round(x.p*100)}%</div>
       </div>
 
       <div class="mlbl"><span>Seu lance vs média do grupo</span><b>${pct(x.lancePct)} · média ${pct(x.m)}</b></div>
       <div class="meter"><i style="width:${barra}%"></i></div>
+      ${ctx.usaEmb?`<div class="embline">Embutido <b>${brl(x.embutido)}</b> (${pct(x.embPctReal)}) · carta de <b>${brl(x.carta)}</b> para liberar ${brl(x.creditoLiq)} livre${x.embLimitado?` · <b>limitado a ${x.cap}% neste grupo</b>`:` · limite do grupo ${x.cap}%`}</div>`:''}
 
       <div style="display:flex;gap:6px;align-items:center;padding:8px 10px;border-radius:9px;background:var(--surface2);border:1px solid var(--line);margin-bottom:12px">
         <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" style="width:14px;height:14px;flex:0 0 auto"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 2 4-5"/></svg>
@@ -282,19 +433,23 @@ function render(props,ctx){
 
       <div class="kpis">
         <div class="kpi"><div class="k">DESEMBOLSO NO 1º MÊS</div><div class="v">${brl(x.desembolso)}</div></div>
-        <div class="kpi"><div class="k">PARCELA ATÉ CONTEMPLAR</div><div class="v">${brl2(x.parcCheia)}</div></div>
+        <div class="kpi"><div class="k">PARCELA ATÉ CONTEMPLAR${x.n>1?' ('+x.n+' cotas)':''}</div><div class="v">${brl2(x.parcCheia)}</div>${x.n>1?`<div style="font-size:9.5px;color:var(--muted);margin-top:2px">${x.n} × ${brl2(x.parcCota)}</div>`:''}</div>
         <div class="kpi"><div class="k">SEU LANCE SOBRE O BEM</div><div class="v">${pct(x.lancePct)}</div></div>
       </div>
 
       <details>
-        <summary>Ver o que acontece depois de contemplar</summary>
+        <summary>Ver detalhes do grupo</summary>
         <div class="dgrid">
-          <div><span>Preço do bem</span><b>${brl(x.precoBem)}</b></div>
-          <div><span>Lance total</span><b>${brl(ctx.lanceTotal)}</b></div>
-          <div><span>Lance sobre o bem</span><b>${pct(x.lancePct)}</b></div>
+          <div><span>Crédito livre (valor do bem)</span><b>${brl(x.creditoLiqTotal)}</b></div>
+          ${x.n>1?`<div><span>Por cota</span><b>${x.n} × ${brl(x.creditoLiq)}</b></div>`:''}
+          ${ctx.usaEmb?`<div><span>Carta contratada</span><b>${brl(x.carta)}</b></div>
+          <div><span>Embutido (${pct(x.embPctReal)})</span><b>${brl(x.embutidoTotal)}</b></div>`:''}
+          <div><span>Carta + taxa</span><b>${brl(x.precoBemTotal)}</b></div>
+          <div><span>Lance total</span><b>${brl(x.lanceTotal)}</b>${x.n>1?`<b style="font-weight:600;color:var(--muted)"> (${x.n} × ${brl(x.lanceTotalCot)})</b>`:''}</div>
+          <div><span>Lance sobre carta + taxa</span><b>${pct(x.lancePct)}</b></div>
           <div><span>Média real do grupo</span><b>${pct(x.m)}</b></div>
-          <div><span>Saldo após o lance</span><b>${brl(x.saldo)}</b></div>
-          <div><span>Prazo restante</span><b>${x.r} meses</b></div>
+          <div><span>Saldo após contemplar</span><b>${brl(x.saldo)}</b></div>
+          <div><span>Prazo do grupo hoje</span><b>${x.r} meses</b></div>
         </div>
         ${x.hist.length?`
         <div style="margin-top:12px">
@@ -304,18 +459,9 @@ function render(props,ctx){
           </div>
           <div style="font-size:10.5px;color:#969087;margin-top:7px">Verde = seu lance teria vencido naquela assembleia.</div>
         </div>`:''}
-        <div style="margin-top:12px;padding:11px 12px;border-radius:10px;background:var(--surface2)">
-          <div style="font-size:10px;letter-spacing:.1em;color:var(--accent2);font-weight:800;margin-bottom:8px">DEPOIS DE CONTEMPLAR</div>
-          <div style="display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:12px">
-            <span style="color:var(--muted)">Mantém a parcela e encurta</span>
-            <b style="color:var(--ink)">${brl2(x.parcCheia)} · quita em ${Math.ceil(x.mesesSeReduzirPrazo)} meses</b>
-          </div>
-          <div style="display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:12px">
-            <span style="color:var(--muted)">Mantém o prazo e reduz</span>
-            <b style="color:var(--ink)">${brl2(x.posReduzValor)} · em ${x.r} meses</b>
-          </div>
-        </div>
       </details>
+      ${blocoPos(x)}
+      <button class="btn-sel" data-plano="${x.g}">ESCOLHER ESTE PLANO</button>
     </div>`;
   }).join('');
 
@@ -360,38 +506,101 @@ function render(props,ctx){
       </table>
     </div>
 
-    <div class="act">
-      <button class="btn-ghost" id="copiar">COPIAR RESUMO</button>
-      <button class="btn-ghost" id="pdf">SALVAR PDF</button>
-    </div>
+    <section class="card simcli" id="simcli">
+      <div class="sectitle" style="margin:0 0 12px"><h2>SIMULAÇÃO PARA O CLIENTE</h2><div class="ln"></div></div>
+      <label for="selPlano">Plano escolhido</label>
+      <select id="selPlano">${props.map(x=>`<option value="${x.g}">${x.g} · ${x.r}m · ${brl2(x.parcCheia)} · ${Math.round(x.p*100)}%</option>`).join('')}</select>
+      <label>Depois de contemplar, mostrar</label>
+      <div class="chips" id="chipsPos" style="margin:0"><button class="chip" data-o="ambas">As duas opções</button><button class="chip" data-o="diluir">Diluir nas parcelas</button><button class="chip" data-o="meses">Reduzir meses</button></div>
+      <div class="act">
+        <button class="btn-ghost" id="copiar">COPIAR SIMULAÇÃO</button>
+        <a class="btn-ghost btn-wa" id="waSim" target="_blank" rel="noopener">ENVIAR NO WHATSAPP</a>
+      </div>
+      <textarea id="txtSim" aria-label="Texto da simulação para o cliente" spellcheck="false"></textarea>
+      <div class="hint">Pode editar o texto antes de copiar ou enviar.</div>
+      <div class="act"><button class="btn-ghost" id="pdf">SALVAR PDF</button></div>
+    </section>
   `;
 
-  $('#copiar').addEventListener('click',()=>copiar(props,ctx));
+  SIM.props=props;SIM.ctx=ctx;
+  if(!props.some(x=>x.g===SIM.plano))SIM.plano=best.g;
+  $('#selPlano').addEventListener('change',e=>escolherPlano(e.target.value,false));
+  $('#chipsPos').addEventListener('click',e=>{
+    const b=e.target.closest('.chip');if(!b)return;
+    SIM.pos=b.dataset.o;montarSimulacao();
+  });
+  document.querySelectorAll('.btn-sel').forEach(b=>b.addEventListener('click',()=>escolherPlano(b.dataset.plano,true)));
+  $('#txtSim').addEventListener('input',atualizaWa);
+  $('#copiar').addEventListener('click',copiar);
   $('#pdf').addEventListener('click',()=>window.print());
+  escolherPlano(SIM.plano,false);
 }
 
-function copiar(props,ctx){
-  const x=props[0];
-  const n=nivel(x.p);
-  const alternativas=props.slice(1,3).map((y,i)=>
-    `${i+2}ª opção: Grupo ${y.g} — ${y.r} parcelas · ${brl2(y.parcCheia)}/mês`
-  ).join('\n');
+/* bloco "depois de contemplar" — o prazo do grupo não muda */
+function blocoPos(x){
+  return `<div class="pos">
+    <div class="t">DEPOIS DE CONTEMPLAR · ${x.restantes} PARCELAS RESTANTES${x.n>1?' · '+x.n+' COTAS':''}</div>
+    <div class="l"><span>Diluir o lance nas ${x.restantes} parcelas</span><b>${brl2(x.posReduzValor)}/mês</b></div>
+    <div class="l"><span>Reduzir a quantidade de meses</span>${x.podeReduzirMeses
+      ?`<b>${brl2(x.parcCheia)} por ${x.mesesSeReduzirPrazo} meses</b>`
+      :`<b class="no">não cabe neste grupo</b>`}</div>
+    <div class="n">O prazo não muda depois da contemplação: o grupo tem ${x.r} meses hoje, então sobram ${x.restantes} parcelas.${
+      x.podeReduzirMeses?` Reduzindo meses, o lance abate ${x.restantes-x.mesesSeReduzirPrazo} parcelas.`
+      :` O saldo de ${brl(x.saldo)} só cabe nas ${x.restantes} parcelas que faltam.`}${
+      x.posReduzValor>x.parcCheia+0.5?` A parcela sobe porque o saldo precisa ser quitado até o fim do grupo.`:''}</div>
+  </div>`;
+}
 
-  const txt=`*CONSÓRCIO ${ctx.bem?ctx.bem.toUpperCase():'DE VEÍCULO'}*
+/* ============ SIMULAÇÃO PARA O CLIENTE ============ */
+const SIM={props:[],ctx:{},plano:null,pos:'ambas'};
+function escolherPlano(g,rolar){
+  SIM.plano=g;
+  const sel=$('#selPlano');if(sel)sel.value=g;
+  document.querySelectorAll('.btn-sel').forEach(b=>{
+    const on=b.dataset.plano===g;b.classList.toggle('on',on);
+    b.textContent=on?'✓ PLANO ESCOLHIDO':'ESCOLHER ESTE PLANO';
+  });
+  montarSimulacao();
+  if(rolar)$('#simcli').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function textoSimulacao(x,ctx,pos){
+  const L=[];
+  L.push(`*SIMULAÇÃO DE CONSÓRCIO${ctx.bem?' · '+ctx.bem.toUpperCase():''}*`,'');
+  L.push(`Crédito livre para o bem: *${brl(x.creditoLiqTotal)}*`);
+  if(x.n>1)L.push(`Junção de *${x.n} cotas* do grupo ${x.g} (${brl(x.creditoLiq)} por cota)`);
+  if(ctx.usaEmb)L.push(`Carta contratada: ${brl(x.cartaTotal)} (${brl(x.embutidoTotal)} viram lance embutido)`);
+  L.push(`Grupo *${x.g}* · ${x.r} meses de prazo · taxa de administração ${pct(x.ta)}, sem juros`,'');
+  L.push('*Até a contemplação*');
+  L.push(`Parcela: *${brl2(x.parcCheia)}*${x.n>1?` (${x.n} × ${brl2(x.parcCota)})`:''}`);
+  L.push(`Lance: *${brl(x.lanceTotal)}* (${pct(x.lancePct)} da carta + taxa)`);
+  if(ctx.usaEmb)L.push(`• Do seu bolso: ${brl(ctx.lanceProprio)}`,`• Embutido na carta: ${brl(x.embutidoTotal)}`);
+  L.push(`Investimento no mês do lance: *${brl(x.desembolso)}* (lance do bolso + 1ª parcela)`,'');
+  L.push(`*Depois de contemplado* (${x.restantes} parcelas restantes)`);
+  const dil=`Diluindo o lance nas parcelas: *${brl2(x.posReduzValor)}* por mês, em ${x.restantes} meses`;
+  const mes=x.podeReduzirMeses
+    ?`Reduzindo os meses: *${brl2(x.parcCheia)}* por mês, em ${x.mesesSeReduzirPrazo} meses`
+    :`Reduzir os meses não cabe neste grupo: o saldo precisa ser pago nas ${x.restantes} parcelas que faltam`;
+  if(pos==='diluir')L.push(dil);
+  else if(pos==='meses')L.push(x.podeReduzirMeses?mes:dil+'\n('+mes.charAt(0).toLowerCase()+mes.slice(1)+')');
+  else L.push('▸ '+dil,'▸ '+mes);
+  L.push('',`Crédito liberado para você usar: *${brl(x.creditoLiqTotal)}*`,'');
+  L.push(textoChance(x,nivel(x.p)),'');
+  L.push(`_Simulação baseada no histórico real de ${x.nA} assembleias do grupo ${x.g}. Não é promessa de contemplação: depende dos lances dos demais participantes. Valores sujeitos ao boletim vigente._`);
+  return L.join('\n');
+}
+function montarSimulacao(){
+  const x=SIM.props.find(y=>y.g===SIM.plano)||SIM.props[0];if(!x)return;
+  document.querySelectorAll('#chipsPos .chip').forEach(c=>c.classList.toggle('on',c.dataset.o===SIM.pos));
+  $('#txtSim').value=textoSimulacao(x,SIM.ctx,SIM.pos);
+  atualizaWa();
+}
+function atualizaWa(){
+  const a=$('#waSim');if(a)a.href='https://wa.me/?text='+encodeURIComponent($('#txtSim').value);
+}
 
-Crédito: *${brl(ctx.credito)}*
-Lance: *${brl(ctx.lanceTotal)}*${ctx.usaEmb?` (sendo ${brl(ctx.embutido)} embutido no crédito)`:''}
-Parcela até a contemplação: *${brl2(x.parcCheia)}*
-Investimento no 1º mês: *${brl(x.desembolso)}*
-
-*Grupo ${x.g}* — ${x.r} meses de prazo, assembleia ${x.a}
-
-Seu lance representa *${pct(x.lancePct)}* do valor do bem. ${textoChance(x,n)}
-
-${alternativas?`*Outras opções:*\n${alternativas}\n\n`:''}${ctx.usaEmb?`Você recebe *${brl(ctx.creditoLiq)}* líquido, porque ${brl(ctx.embutido)} do crédito vira lance.\n\n`:''}Depois de contemplado, você escolhe: manter a parcela e encurtar o prazo, ou manter o prazo e reduzir a parcela.
-
-_Comparação feita com o histórico real de ${x.nA} assembleias do grupo ${x.g}. Não é promessa de contemplação — o resultado depende dos lances dos demais participantes._`;
-
+function copiar(){
+  const ta=$('#txtSim');if(!ta)return;
+  const txt=ta.value;
   const ok=()=>{
     const b=$('#copiar');const o=b.textContent;
     b.textContent='✓ COPIADO';b.style.color='var(--green)';
@@ -400,12 +609,7 @@ _Comparação feita com o histórico real de ${x.nA} assembleias do grupo ${x.g}
   if(navigator.clipboard&&window.isSecureContext){
     navigator.clipboard.writeText(txt).then(ok).catch(()=>fb());
   } else fb();
-  function fb(){
-    const ta=document.createElement('textarea');ta.value=txt;
-    ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);
-    ta.select();try{document.execCommand('copy');ok();}catch(e){}
-    ta.remove();
-  }
+  function fb(){ta.select();try{document.execCommand('copy');ok();}catch(e){}}
 }
 
 function textoChance(x,n){
@@ -422,6 +626,7 @@ function totalAssembleias(){
 
 /* ============ INIT ============ */
 $('#simular').addEventListener('click',simular);
+atualizaEmb();
 $('#bem').addEventListener('keydown',e=>{if(e.key==='Enter')simular();});
 simular();
 
@@ -430,7 +635,7 @@ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=
  document.querySelectorAll('.navitem').forEach(x=>x.classList.remove('on'));b.classList.add('on');
  const el=document.getElementById(b.dataset.go);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
 }));
-document.getElementById('navCopy').addEventListener('click',()=>{const b=document.getElementById('copiar');if(b)b.click();else window.scrollTo({top:0,behavior:'smooth'});});
+document.getElementById('navCopy').addEventListener('click',()=>{const el=document.getElementById('simcli');if(el){el.scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('copiar').click();}else window.scrollTo({top:0,behavior:'smooth'});});
 if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
