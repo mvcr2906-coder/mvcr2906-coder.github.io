@@ -1,5 +1,5 @@
 {
- "atualizado": "16/12/2026 07:53",
+ "atualizado": "17/12/2026 07:52",
  "inicio": "28/11/2026",
  "vendas": 5,
  "veiculando": true,
@@ -137,60 +137,67 @@
   ],
   [
    "14/12",
-   158.82,
+   158.85,
    140,
    261,
    52
   ],
   [
    "15/12",
-   162.29,
-   155,
-   300,
+   162.63,
+   156,
+   301,
    72
   ],
   [
    "16/12",
-   8.53,
-   14,
-   27,
-   3
+   94.32,
+   113,
+   212,
+   41
+  ],
+  [
+   "17/12",
+   0.25,
+   0,
+   0,
+   0
   ]
  ],
  "total": {
-  "gasto": 1890.11,
-  "impressoes": 147351,
-  "alcance": 64467,
-  "cliquesLink": 2039,
-  "cliques": 3876,
-  "conversas": 872
+  "gasto": 1976.52,
+  "impressoes": 153573,
+  "alcance": 66193,
+  "cliquesLink": 2139,
+  "cliques": 4062,
+  "conversas": 910
  },
  "anuncios": [
   [
    "AD26 · Reels 31/07",
-   348.61,
-   223,
+   380.88,
+   241,
    "conversas",
    1
   ],
   [
    "AD00 · Reels (mais visto)",
-   242.29,
-   149,
+   258.32,
+   157,
    "conversas",
    1
   ],
   [
    "AD23 · Reels 08/06",
-   1130.94,
-   498,
+   1161.97,
+   510,
    "conversas",
    0
   ],
   [
    "Perfil do Instagram (AD01 e AD02)",
-   168.27,
-   390,
+   175.35,
+   409,
    "visitas ao perfil",
    0
   ]
