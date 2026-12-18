@@ -156,7 +156,7 @@ const pct=rec?Math.min(100,saldo/rec*100):0;
 const arc=document.getElementById('arc');arc.setAttribute('stroke-dasharray',pct.toFixed(1)+' 100');
 arc.setAttribute('stroke',dias>=4?'var(--ok)':dias>=2?'var(--amber)':'var(--red)');
 const st=document.getElementById('status');
-if(!D.veiculando){st.className='status st-off';st.lastElementChild.textContent='Anúncios parados: '+D.motivoParado+'. Faça uma recarga para voltar a rodar.'}
+if(!D.veiculando){st.className='status st-off';const lim=/limite de gastos/i.test(D.motivoParado||''),sem=/saldo|fundos/i.test(D.motivoParado||'');st.lastElementChild.textContent=lim?'Anúncios parados pelo Facebook: a conta atingiu o limite de gastos configurado. O saldo continua na conta; é só aumentar ou tirar esse limite para voltar a rodar.':'Anúncios parados: '+(D.motivoParado||'motivo não informado')+'.'+(sem?' Faça uma recarga para voltar a rodar.':'')}
 else if(dias<2){st.className='status st-low';st.lastElementChild.textContent='Anúncios rodando, mas o saldo acaba em menos de 2 dias. Recarregue para não parar.'}
 else{st.className='status st-on';st.lastElementChild.textContent='Anúncios rodando normalmente.'}
 const kp=nv=>{const k=[['Motos vendidas',int(nv),1],['Investido desde '+D.inicio.slice(0,5),brl(T.gasto)],['Conversas no WhatsApp',int(T.conversas)],['Custo por conversa',brl(T.gasto/T.conversas)],['Custo por moto vendida',nv?brl(T.gasto/nv):'—'],['Cliques no link',int(T.cliquesLink)],['Pessoas alcançadas',int(T.alcance)],['Vezes que apareceu',int(T.impressoes)]];
