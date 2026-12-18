@@ -76,6 +76,37 @@ h2{font-size:clamp(24px,3.6vw,32px);margin-bottom:12px}
 </div></section>
 
 <style>
+.vhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.vhead h2{margin:0}
+.btn{appearance:none;border:0;border-radius:10px;background:var(--red);color:#fff;font:700 15px/1.2 Inter,system-ui,sans-serif;padding:12px 18px;min-height:44px;cursor:pointer}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.6;cursor:wait}
+.vform{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;padding:16px;border:1px solid var(--line);border-radius:12px;margin-bottom:14px;background:color-mix(in srgb,var(--red) 5%,var(--panel))}
+#vendas [hidden]{display:none!important}
+.vform label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+.vform input{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
+.vform .acts{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{font-size:14px;font-weight:600}.msg.err{color:var(--red)}.msg.ok{color:var(--ok)}
+.vlist{list-style:none;margin:0;padding:0}
+.vlist li{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto auto;gap:2px 14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.vlist li.vazio{display:block;color:var(--mut)}
+.vlist .d{color:var(--mut);font-size:14px}.vlist .m{font-weight:600}.vlist .q{font-size:12px;font-weight:700;color:var(--red);margin-left:6px;white-space:nowrap}
+.del{appearance:none;background:none;border:0;color:var(--mut);font:13px Inter,system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:10px 4px;min-height:44px}
+.vtot{margin:12px 0 0;font-size:14px;color:var(--mut)}
+@media(max-width:600px){.vlist li{grid-template-columns:minmax(0,1fr) auto auto}.vlist .d{grid-column:1/-1}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap card" id="vendas">
+<div class="vhead"><h2>Motos vendidas</h2><button class="btn" id="vnova" type="button">+ Lançar venda</button></div>
+<form class="vform" id="vform" hidden>
+<label>Data da venda<input type="date" name="data" required></label>
+<label>Moto vendida<input name="moto" required minlength="2" maxlength="60" placeholder="Ex.: Honda CG 160 Fan 2022" autocomplete="off"></label>
+<label>Valor da venda (opcional)<input name="valor" inputmode="decimal" placeholder="Ex.: 15.990" autocomplete="off"></label>
+<label id="vpinl">Senha da loja<input name="pin" type="password" inputmode="numeric" maxlength="4" placeholder="4 números" autocomplete="off"></label>
+<div class="acts"><button class="btn" type="submit">Salvar venda</button><button class="btn sec" type="button" id="vcancel">Cancelar</button><span class="msg" id="vmsg" role="status"></span></div>
+</form>
+<ul class="vlist" id="vlist"><li class="vazio">Carregando vendas…</li></ul>
+<p class="vtot" id="vtot"></p>
+</div></section>
+
+<style>
 .fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-bottom:8px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
@@ -128,8 +159,9 @@ const st=document.getElementById('status');
 if(!D.veiculando){st.className='status st-off';st.lastElementChild.textContent='Anúncios parados: '+D.motivoParado+'. Faça uma recarga para voltar a rodar.'}
 else if(dias<2){st.className='status st-low';st.lastElementChild.textContent='Anúncios rodando, mas o saldo acaba em menos de 2 dias. Recarregue para não parar.'}
 else{st.className='status st-on';st.lastElementChild.textContent='Anúncios rodando normalmente.'}
-const k=[['Motos vendidas',int(D.vendas),1],['Investido desde '+D.inicio.slice(0,5),brl(T.gasto)],['Conversas no WhatsApp',int(T.conversas)],['Custo por conversa',brl(T.gasto/T.conversas)],['Custo por moto vendida',D.vendas?brl(T.gasto/D.vendas):'—'],['Cliques no link',int(T.cliquesLink)],['Pessoas alcançadas',int(T.alcance)],['Vezes que apareceu',int(T.impressoes)]];
-document.getElementById('kpis').innerHTML=k.map(([l,v,h])=>`<div class="kpi${h?' hl':''}"><b class="num">${v}</b><span>${l}</span></div>`).join('');
+const kp=nv=>{const k=[['Motos vendidas',int(nv),1],['Investido desde '+D.inicio.slice(0,5),brl(T.gasto)],['Conversas no WhatsApp',int(T.conversas)],['Custo por conversa',brl(T.gasto/T.conversas)],['Custo por moto vendida',nv?brl(T.gasto/nv):'—'],['Cliques no link',int(T.cliquesLink)],['Pessoas alcançadas',int(T.alcance)],['Vezes que apareceu',int(T.impressoes)]];
+document.getElementById('kpis').innerHTML=k.map(([l,v,h])=>`<div class="kpi${h?' hl':''}"><b class="num">${v}</b><span>${l}</span></div>`).join('')};
+kp(window.rsVendas!=null?window.rsVendas:D.vendas);window.rsSetVendas=kp;
 const ads=D.anuncios.slice().sort((a,b)=>(a[3]===b[3]?0:a[3]==='conversas'?-1:1)||a[1]/a[2]-b[1]/b[2]);
 document.getElementById('ads').innerHTML=ads.map(([n,v,r,t,b])=>`<tr class="${b?'best':''}"><td data-l="Anúncio">${esc(n)}${b?' <span class="pill">mais barato</span>':''}</td><td class="r num" data-l="Investido">${brl(v)}</td><td class="r num" data-l="Resultado">${int(r)} ${esc(t)}</td><td class="r num" data-l="Custo cada">${brl(v/r)}</td></tr>`).join('');
 const ext=D.recargas.map(([d,v])=>`<tr><td class="num" data-l="Data">${esc(d)}</td><td data-l="Movimento">Recarga via Pix</td><td class="r num" data-l="Valor" style="color:var(--ok)">+ ${brl(v)}</td></tr>`).join('')+
@@ -147,6 +179,53 @@ const ro=new ResizeObserver(draw);ro.observe(s);
 const showTip=e=>{const t=e.target.closest('[data-i]');if(!t){tip.style.opacity=0;return}const d=D.dias[+t.dataset.i];tip.innerHTML=`<b>${esc(d[0])}</b><br>${brl(d[1])} investido<br>${int(d[4])} conversas · ${int(d[2])} cliques no link`;const r=fig.getBoundingClientRect(),tr=t.getBoundingClientRect();let x=tr.left-r.left+tr.width/2-tip.offsetWidth/2;x=Math.max(0,Math.min(x,r.width-tip.offsetWidth));tip.style.left=x+'px';tip.style.top='4px';tip.style.opacity=1};
 s.addEventListener('pointermove',showTip);s.addEventListener('pointerdown',showTip);s.addEventListener('pointerleave',()=>tip.style.opacity=0);
 }).catch(()=>{document.getElementById('status').lastElementChild.textContent='Não foi possível carregar os dados. Puxe a tela para atualizar.'});
+}
+</script>
+<script>
+{
+const API='https://n8n-er1i.srv2124444.hstgr.cloud/webhook/';
+const $=id=>document.getElementById(id);
+const form=$('vform'),list=$('vlist'),msg=$('vmsg'),nova=$('vnova');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const hoje=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date());
+const br=d=>/^\d{4}-\d\d-\d\d$/.test(d||'')?d.slice(8)+'/'+d.slice(5,7)+'/'+d.slice(0,4):esc(d||'');
+const pinGet=()=>{try{return localStorage.getItem('rs-pin')||''}catch(e){return ''}};
+const pinSet=p=>{try{p?localStorage.setItem('rs-pin',p):localStorage.removeItem('rs-pin')}catch(e){}};
+const setMsg=(t,c)=>{msg.textContent=t;msg.className='msg'+(c?' '+c:'')};
+const valorNum=s=>{s=String(s||'').replace(/[R$\s]/g,'');if(!s)return '';if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');const n=Number(s);return n>0?n:''};
+const mostrar=r=>{
+  window.rsVendas=r.vendas;if(window.rsSetVendas)window.rsSetVendas(r.vendas);
+  list.innerHTML=r.lista.length?r.lista.map(v=>`<li><span class="d num">${br(v.data)}</span><span class="m">${esc(v.moto)}${v.qtd>1?`<span class="q">${v.qtd} motos</span>`:''}</span><span class="num">${v.valor?brl(v.valor):''}</span><button class="del" type="button" data-id="${v.id}" data-moto="${esc(v.moto)}">Apagar</button></li>`).join(''):'<li class="vazio">Nenhuma venda lançada ainda.</li>';
+  $('vtot').textContent=r.vendas?'Total: '+r.vendas+(r.vendas>1?' motos vendidas':' moto vendida')+' desde que os anúncios começaram.':'';
+};
+const enviar=b=>fetch(API+'rs-vendas-salvar',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(b)}).then(r=>r.json());
+const carregar=()=>fetch(API+'rs-vendas',{cache:'no-store'}).then(r=>r.json()).then(r=>{if(r&&r.ok)mostrar(r);else throw 0}).catch(()=>{list.innerHTML='<li class="vazio">Não foi possível carregar as vendas agora. Puxe a tela para atualizar.</li>'});
+const abrir=()=>{form.hidden=false;nova.hidden=true;form.data.value=hoje();form.data.max=hoje();$('vpinl').hidden=!!pinGet();setMsg('');form.moto.focus()};
+const fechar=()=>{form.hidden=true;nova.hidden=false;form.reset()};
+nova.addEventListener('click',abrir);
+$('vcancel').addEventListener('click',fechar);
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const pin=pinGet()||form.pin.value.trim();
+  if(!/^\d{4}$/.test(pin)){$('vpinl').hidden=false;setMsg('Digite a senha da loja (4 números).','err');form.pin.focus();return}
+  const bt=form.querySelector('[type=submit]');bt.disabled=true;setMsg('Salvando…');
+  enviar({acao:'lancar',pin,data:form.data.value,moto:form.moto.value.trim(),valor:valorNum(form.valor.value),qtd:1}).then(r=>{
+    if(r&&r.ok){pinSet(pin);mostrar(r);fechar();setMsg('');list.firstElementChild&&list.firstElementChild.scrollIntoView({block:'nearest'})}
+    else{if(/senha/i.test(r&&r.erro||'')){pinSet('');$('vpinl').hidden=false}setMsg((r&&r.erro)||'Não deu para salvar. Tente de novo.','err')}
+  }).catch(()=>setMsg('Sem conexão. Tente de novo.','err')).finally(()=>bt.disabled=false);
+});
+list.addEventListener('click',e=>{
+  const b=e.target.closest('.del');if(!b)return;
+  if(!confirm('Apagar a venda "'+b.dataset.moto+'"?'))return;
+  let pin=pinGet();if(!pin){pin=(prompt('Senha da loja (4 números):')||'').trim();if(!pin)return}
+  b.disabled=true;b.textContent='Apagando…';
+  enviar({acao:'apagar',pin,id:+b.dataset.id}).then(r=>{
+    if(r&&r.ok){pinSet(pin);mostrar(r)}
+    else{if(/senha/i.test(r&&r.erro||''))pinSet('');alert((r&&r.erro)||'Não deu para apagar.');b.disabled=false;b.textContent='Apagar'}
+  }).catch(()=>{alert('Sem conexão. Tente de novo.');b.disabled=false;b.textContent='Apagar'});
+});
+carregar();
 }
 </script>
 </body>
