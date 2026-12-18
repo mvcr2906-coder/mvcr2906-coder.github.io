@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Central do Marcos</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Central">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#073a3e">
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Central em formato de aplicativo que reúne tudo o que foi criado: artefatos e apps do servidor, em nove áreas como consórcio, kit do gestor, Drive, igreja, obra e vídeo. No topo, uma vitrine passa sozinha com prévias reais dos mais usados; abaixo, busca, áreas e a lista com link, QR code e passo a passo para instalar no celular. Visual de loja de apps em verde-petróleo e branco.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e8eeee);--mut:light-dark(#5a6066,#9aa8aa);--line:light-dark(#e2e5e7,#22302f);--teal:light-dark(#0b5d63,#5cc4bf);--band:light-dark(#0b5d63,#0a3e42);--deep:light-dark(#073a3e,#061f21);--soft:light-dark(#eef5f5,#132022);--card:light-dark(#fff,#10191b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.band{padding-block:clamp(22px,4vw,48px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+.mut{color:var(--mut);font-size:14px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>#trava{position:fixed;inset:0;z-index:100;background:#073a3e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}#trava[hidden]{display:none}#trava i{width:72px;height:72px;border-radius:18px;background:#fff;color:#0b5d63;display:grid;place-items:center;font:700 36px "Libre Caslon Text",serif;font-style:normal}#pin{width:200px;min-height:52px;font-size:24px;letter-spacing:10px;text-align:center;border:0;border-radius:12px}#entrar{min-height:48px;width:200px;border:0;border-radius:12px;background:#fff;color:#0b5d63;font-weight:700}#pinErr{min-height:20px;color:#fecaca;margin:0}</style>
+<div id="trava"><i>M</i><h2 style="font-size:28px">Central do Marcos</h2><input id="pin" type="password" inputmode="numeric" maxlength="6" aria-label="PIN" autocomplete="off"><button id="entrar" type="button">Entrar</button><p id="pinErr"></p></div>
+<script>{const H='d4dc2a09eb454f650e1781809f686006209ce52d07a2ad3af4f1c1737671abc5',T=document.getElementById('trava'),hx=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('central-marcos:'+s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+let ok=false;try{ok=localStorage.getItem('central-ok')===H}catch(e){}T.hidden=ok;
+const vai=async()=>{const v=document.getElementById('pin').value;if(await hx(v)===H){try{localStorage.setItem('central-ok',H)}catch(e){}T.hidden=true}else document.getElementById('pinErr').textContent='PIN errado.'};
+document.getElementById('entrar').onclick=vai;document.getElementById('pin').onkeydown=e=>{if(e.key==='Enter')vai()};}</script>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) max(5vw,16px) 10px}
+.bar .in{display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;flex:none}
+.logo i{width:36px;height:36px;border-radius:10px;background:#fff;color:#0b5d63;display:grid;place-items:center;font:700 18px "Libre Caslon Text",serif;font-style:normal}
+.logo b{font:400 22px "Libre Caslon Text",Georgia,serif}
+.sb{flex:1;display:flex;gap:8px;max-width:560px;margin-left:auto}
+#q{flex:1;min-height:44px;font:16px Inter,sans-serif;padding:0 14px;border:0;border-radius:12px;background:#ffffff1f;color:#fff}
+#q::placeholder{color:#cfe3e2}
+#limpar{min-height:44px;padding:0 12px;border:1px solid #ffffff55;border-radius:12px;background:transparent;color:#fff;font-weight:600}
+@media(max-width:560px){.logo b{display:none}}
+</style>
+<header class="bar"><div class="in">
+<div class="logo"><i>M</i><b>Central do Marcos</b></div>
+<form class="sb" id="f" role="search"><input id="q" type="search" placeholder="Buscar: Palco, simulador, igreja" aria-label="Buscar em tudo" autocomplete="off"><button id="limpar" type="button">Limpar</button></form>
+</div></header>
+
+<style>
+.vit{background:var(--band);color:#fff;padding:22px 0 26px}
+.vit .top{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;padding-inline:max(5vw,16px);max-width:calc(1240px + 10vw);margin:0 auto 14px}
+.vit h1{font-size:clamp(30px,5vw,46px)}
+.vit p{margin:6px 0 0;color:#d3e6e5;max-width:58ch}
+.nav{display:flex;gap:8px}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff55;background:transparent;color:#fff;font-size:20px;line-height:1}
+#pausa{width:auto;border-radius:22px;padding:0 14px;font-size:14px;font-weight:600}
+#trilho{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,16px);padding:4px max(5vw,16px) 10px;scrollbar-width:none}
+#trilho::-webkit-scrollbar{display:none}
+.slide{flex:none;width:clamp(250px,72vw,290px);scroll-snap-align:start;background:var(--card);color:var(--ink);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px #0003}
+.pv{position:relative;height:clamp(380px,62vh,470px);background:#0c1a1c;overflow:hidden}
+.pv img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.emb{height:100%}
+.poster{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;height:100%;padding:20px;color:#fff;text-decoration:none;background:var(--c,#0b5d63)}
+.poster b{font:400 30px/1.05 "Libre Caslon Text",Georgia,serif}
+.poster span{font-size:14px;opacity:.9}
+.poster svg{width:96px;height:96px;margin-bottom:auto;opacity:.9}
+.vivo{position:absolute;top:10px;left:10px;z-index:2;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:#000a;color:#fff;pointer-events:none}
+.meta{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{font-size:13px;font-weight:600;color:var(--teal)}
+.tag.novo{color:#c2410c}
+.meta h3{font-size:24px}
+.meta p{margin:0;font-size:14px;color:var(--mut);line-height:1.4;flex:1}
+.acts{display:flex;gap:8px;margin-top:6px}
+.pri{flex:1;min-height:46px;border:0;border-radius:12px;background:var(--band);color:#fff;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.pri[aria-disabled=true]{background:var(--soft);color:var(--mut);pointer-events:none}
+.sec{min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--teal);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+#pontos{display:flex;justify-content:center;gap:6px;margin-top:10px;flex-wrap:wrap;padding-inline:16px}
+#pontos button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#ffffff55}
+#pontos button[aria-current=true]{background:#fff;width:22px;border-radius:5px}
+</style>
+<section class="vit" aria-labelledby="vT">
+<div class="top"><div><h1 id="vT">Mais usados</h1><p>Prévias reais do que você usa no dia a dia e do que criou hoje. Passa sozinho; toque para abrir no computador ou no celular.</p></div>
+<div class="nav"><button id="ant" type="button" aria-label="Anterior">‹</button><button id="pausa" type="button">Pausar</button><button id="prox" type="button" aria-label="Próximo">›</button></div></div>
+<div id="trilho" tabindex="0" aria-label="Vitrine dos mais usados"></div>
+<div id="pontos"></div>
+</section>
+
+<style>
+.row{display:flex;gap:10px;padding-bottom:8px}
+.chip{flex:none;width:220px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;background:var(--soft)}
+.chip strong{display:block;font-weight:600;line-height:1.3}
+.chip span{display:block;font-size:13px;color:var(--mut);margin-top:4px}
+.ttl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ttl h2{font-size:28px}
+.lnk{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--teal);font-weight:600}
+.lnk[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+<section class="band"><div class="in">
+<div class="ttl"><h2>Abertos por último</h2><span class="mut">O que você abre por aqui sobe para o começo.</span></div>
+<div class="scroll"><div class="row" id="atalhos"></div></div>
+</div></section>
+
+<style>
+#areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px}
+.tile{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:14px 14px 12px}
+.tile b{display:block;font:400 34px/1 "Libre Caslon Text",Georgia,serif;color:var(--teal)}
+.tile strong{display:block;margin-top:8px;font-weight:600;line-height:1.25}
+.tile span{display:block;font-size:14px;color:var(--mut);line-height:1.35;margin-top:2px}
+.tile i{display:block;height:4px;border-radius:2px;background:var(--soft);margin-top:12px}
+.tile i::after{content:"";display:block;height:100%;width:var(--w);background:var(--teal);border-radius:2px}
+.tile[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
+.tile[aria-pressed=true] b,.tile[aria-pressed=true] span{color:#fff}
+.tile[aria-pressed=true] i{background:#ffffff40}.tile[aria-pressed=true] i::after{background:#fff}
+</style>
+<section class="band" style="padding-top:0"><div class="in">
+<div class="ttl"><h2>Áreas</h2><div class="btns"><button class="lnk" id="pubf" type="button" aria-pressed="false">Só os que o cliente abre</button><button class="lnk" id="tudo" type="button">Ver tudo</button></div></div>
+<div id="areas"></div>
+</div></section>
+
+<style>
+#lista>section{border-top:3px solid var(--ink);padding-top:16px;margin-top:40px}
+#lista>section:first-child{margin-top:8px}
+#lista h2{font-size:clamp(26px,4vw,38px)}
+.pasta{margin:8px 0 0}
+.grps{columns:2 440px;column-gap:48px}
+.grp{break-inside:avoid;padding-top:18px}
+#lista h3{font:600 15px/1.3 Inter,sans-serif;color:var(--teal);margin:0 0 4px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.it a,.it>div{display:block;text-decoration:none}
+.it strong{display:block;font-weight:600;line-height:1.3}
+.it a:hover strong{text-decoration:underline}
+.it span{display:block;font-size:14px;color:var(--mut);line-height:1.35}
+.it small{display:block;font-size:13px;color:var(--mut);margin-top:3px}
+.it small.pub{color:var(--teal);font-weight:600}
+.it small.pend{color:#c2410c;font-weight:600}
+.sh{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--teal);font-weight:600;white-space:nowrap}
+#vazio{font-size:18px;padding:24px 0}
+</style>
+<main class="band" style="padding-top:0"><div class="in">
+<p class="mut" id="conta"></p>
+<div id="lista"></div>
+<p id="vazio" hidden>Nada encontrado. Tente outra palavra, como o nome do cliente.</p>
+</div></main>
+
+<style>
+#sheet{position:fixed;inset:0;z-index:50;background:#000a;display:grid;place-items:end center;padding:12px}
+#sheet[hidden]{display:none}
+@media(min-width:700px){#sheet{place-items:center}}
+.card{position:relative;width:100%;max-width:540px;max-height:92vh;overflow:auto;background:var(--bg);color:var(--ink);border-radius:18px;padding:22px 20px}
+.card h2{font-size:28px;padding-right:48px}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:10px;background:var(--soft);color:var(--ink);font-size:24px;line-height:1}
+#sStatus{margin:10px 0 14px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:15px}
+#sStatus.pub{border-left:4px solid var(--teal)}
+#sStatus.priv{border-left:4px solid #c2410c}
+.lk{display:flex;gap:8px}
+#sLink{flex:1;min-height:48px;padding:0 12px;font:16px Inter,sans-serif;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}
+.card .btns{margin-top:10px}
+.card .pri,.card .sec{flex:none;padding:0 16px}
+.qrbox{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:18px 0 6px}
+#qr{background:#fff;color:#14161a;font-size:14px;padding:10px;border-radius:12px;width:200px;height:200px;flex:none}
+#qr svg{display:block;width:180px;height:180px}
+#qrTxt{flex:1 1 200px;margin:0;font-size:15px}
+.card h3{font:600 16px Inter,sans-serif;margin:18px 0 6px}
+.card ol{margin:0;padding-left:20px;font-size:15px}
+.card li{margin-bottom:6px}
+footer{background:var(--soft)}
+footer h2{font-size:26px;margin-bottom:10px}
+footer p{max-width:70ch;margin:0 0 10px}
+</style>
+<div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sTitle"><div class="card">
+<button class="x" id="fechar" type="button" aria-label="Fechar">×</button>
+<h2 id="sTitle"></h2>
+<p id="sStatus"></p>
+<div class="lk"><input id="sLink" readonly aria-label="Link"><button class="pri" id="copiar" type="button">Copiar</button></div>
+<div class="btns"><a class="sec" id="abrir" target="_blank" rel="noopener">Abrir</a><a class="sec" id="zap" target="_blank" rel="noopener">Mandar no WhatsApp</a></div>
+<div class="qrbox"><div id="qr" aria-label="QR code do link"></div><p id="qrTxt"></p></div>
+<h3>Instalar como app</h3>
+<ol>
+<li><b>iPhone:</b> abra o link no Safari, toque no botão de compartilhar (quadrado com seta) e escolha “Adicionar à Tela de Início”.</li>
+<li><b>Android:</b> abra o link no Chrome, toque nos três pontinhos e escolha “Adicionar à tela inicial” ou “Instalar app”.</li>
+<li><b>Computador:</b> abra o link no Chrome ou no Edge e clique no ícone de instalar, no fim da barra de endereço. Nos artefatos do Claude, use o app do Claude para computador.</li>
+</ol>
+<p class="mut" style="margin:10px 0 0">Fica um ícone igual a um aplicativo, que abre direto nele.</p>
+</div></div>
+
+<footer class="band"><div class="in">
+<h2>Para continuar organizado</h2>
+<p>Criou algo novo? Peça ao Claude: “põe na Central”. Os artefatos ficam nas pastas 1 a 8 da página de Artefatos; os apps do seu servidor (n8n, Hostinger e Cloudflare) aparecem aqui com o selo “no servidor”.</p>
+<p>Os artefatos do Claude abrem no Claude, logado na sua conta. Os apps do servidor abrem direto.</p>
+<p>Item marcado “só você”: para o cliente abrir, abra o artefato e libere o link no botão de compartilhar dele. Situação conferida em 18/12/2026.</p>
+</div></footer>
+
+<script src="qrcode.js"></script>
+<script>
+{
+const U='https://claude.ai/artifact/';
+const N='https://n8n-er1i.srv2124444.hstgr.cloud/webhook/';
+const A=[
+{id:'consorcio',n:'Consórcio — Minhas Vendas',d:'Simuladores, propostas, marca e Saga',p:'1. Consórcio — Minhas Vendas',g:[
+['Simuladores e ferramentas',[
+['4s6TZr8LawBBXqx67a9P9i','DRIVE · Consórcio','App simulador: lance com chance real e parcela DISAL','App'],
+['HotLB3Pdv46n7irLHUCnsU','Simulador DISAL','Simulação de consórcio DISAL','App'],
+['HLU5xtxqchjRK8pbTtTShM','Simulador do Marcos','Resultado na hora com card da Saga para o WhatsApp','App'],
+['ECvRaxAp7Xd61q8QQ9LKRW','Simulação Consórcio DISAL','Arte de simulação para o cliente','Arte'],
+['DwxZqoZWswr3o35HzcFvrm','Meu CRM · Marcos','Meus clientes e negociações','App'],
+['SesozkcQ7wRJsShbFY7DP2','Cockpit do Consórcio','Radar B2B, comparador, cadência e funil','Painel'],
+['5ZxoX3A3LuEyHNrwjCrKSX','Cockpit MR Ecossistema','Metas do dia, radar de frotas, consórcio x financiamento','Painel'],
+['CqGtxZ47QqnqjqQA7DwMVi','Leads Tratados','Leads do MobiGestor (Jeep e RAM) com planilha do WaSpeed','Painel'],
+['Hk6uPCP5416wFfbimPqFgr','Controle de Cobranças','Painel de cobranças','Painel']]],
+['Propostas para clientes',[
+['Do5cYdbMwKLSw56pStWDxZ','Proposta Consórcio — Ramon','Apresentação da proposta','Slides'],
+['6TwC5rXubPMuJkZAMrGciD','Proposta Consórcio — Waleska','Apresentação da proposta','Slides'],
+['UahYWQJBQ4t4RjFyjNj73A','Proposta Consórcio — Adriana','Apresentação da proposta','Slides']]],
+['Marca, Instagram e anúncios',[
+['TPSYDmfr3Cizekypk6TpYt','O Marcos do Consórcio','Meu site','Site'],
+['R5dzoWZKAxuzX6JnEoXXkw','MR Consórcio · Fechamento do mês','Vendas que contam, origem do cliente e conferência','App'],
+['NBHN4YHqZpGCFz2H4ozusU','O Marcos do Consórcio','Identidade visual: cores, fontes e logo','Design system'],
+['9qPBKvLXGNbJBm3uL4Myuf','Marcos do Consórcio','Identidade visual, versão anterior','Design system'],
+['R87A5ZNsp7Ya96eokHyBDK','Agente de Marketing MR','Radar de perfil, nicho, conteúdo e leads','App'],
+['Ef5JwHXB8CiQmpfv6mVvy1','Investigação · Consórcio de veículos','Pesquisa do nicho','Painel'],
+['6a6p5LAowqM7W2enjZvpPD','Calendário de Outubro','Grade de posts do @omarcosdoconsorcio','Doc'],
+['PgHX7nDbV5VD7h63Zk39jf','Story · Seu próximo carro mais perto','Arte de story','Arte'],
+['VQyWSK1iz9GF2tQBi7XJ6g','Enquete Story — O que olha primeiro','Arte de story','Arte'],
+['NyroqyFJARV2Uig9P1mvqf','2º Lugar Regional Goiás','Post de feed e stories','Arte'],
+['RcHzK9PaCfmKRBuVHGPZXD','Plano de Escala ADS MARCOS','Plano de Meta Ads da minha conta','Relatório'],
+['YDM5KCKm4QyUtLj3J5MXLn','Resultados Marcos do Consórcio','Tráfego de junho a setembro: investimento, conversas e vendas','Painel']]],
+['Saga e treinamentos',[
+['SJBUfT7ykxkgAKaG1dejGS','Jeep BR 153 · Setembro 2026','Resultados do mês e pauta de outubro','Relatório'],
+['7JdmraX7pLMzJeiVM6gDKu','Radar da linha RAM · GO e DF','Painel da linha RAM','Painel'],
+['TqdhNVJaFdsXfWAN7ehprh','Saga Artes — telas do app','Telas do app de artes','Arte'],
+['Wtprarjr4U3B36JiXxVHAX','Treinamento: O Marcos do Consórcio','Material de treinamento','Doc'],
+['2tb99SrFpR8kTqYqZZiSia','Tudo Vence','Palestra para o time: IA, as 5 frentes e o simulador','Slides']]]]},
+
+{id:'kit',n:'Kit do Gestor e Vendedores',d:'Kit Gestor, CRM, mentoria e sites de vendedores',p:'2. Kit do Gestor e Vendedores',g:[
+['Kit do Gestor e CRM',[
+['FFvxfvk82eNLKDtHrVMAVT','Kit Gestor Drive: tudo o que foi criado para o Luiz','Resumo de tudo que foi entregue','Doc'],
+['5Hky7aFjeBJ1aC48fAQMGb','Kit Gestor Drive · Apresentação','Apresentação do kit','Slides'],
+['MjJo7yHkNFw4jadELT88uh','Falcão Consórcios · CRM + Kit Gestor','Apresentação para a Falcão','Slides'],
+['GH6udzMc32pNQB4vqomSFp','Falcão CRM','O CRM do escritório','App'],
+['CnufUa1f9VHnLpAE9ync8u','CRM Falcão Consórcios — Proposta','Proposta do CRM','Slides'],
+['XsGcMBWXAdH5jfGQF4fTSy','CRM para escritórios de consórcio','Apresentação do produto','Slides']]],
+['Kit do Vendedor e mentoria',[
+['2B2wJFVZjgsXWkzrVFbtjT','Ferramentas para Vendedor de Consórcio','Apresentação das ferramentas','Slides'],
+['SpC6w3BxMCJd6nRCjMcv2g','Kit do Vendedor de Elite — Lucas Ribeiro','Proposta','Slides'],
+['WEGe7tjcExMMzQJax9KF6B','Mentoria Lucas — Sessão 1','Roteiro da sessão','Doc'],
+['GHSLb5M5cXUYF9BkyMDSXD','Sala de Mentoria','Painel das sessões de mentoria','Painel'],
+['PhHdxU67mBSMN3MaZAa5Pf','Assistente Drive Consórcio','Página de vendas do assistente de IA','Site']]],
+['Vendedores clientes (sites e tráfego)',[
+['UUtdZsQnj1byYWdMbd1U9T','Gabryel Borges Consórcio','Site com simulador','Site'],
+['ENkxLpAsn65yn6f2dudK4t','Site Gabryel Borges','Layout do site','Arte'],
+['QuSwCdN7Y8L9XiuHfn2CVw','Mateus Nogueira Consórcio','Site com simulador','Site'],
+['HtTXPEDUoKCrcF8FKWAMPy','Relatório Mateus Consórcio','Raio-X da conta de anúncios','Relatório'],
+['BM1QZE3QVjxoNaj7Z2Ytar','Call Mateus — Gestão de Tráfego','Pauta do início da gestão','Doc'],
+['Vknrsen9J7YTcSppMoFoVx','Painel dos Sites','Controle dos sites de clientes','Doc'],
+['G11qczeMuutxyfXeoMXm9y','Vendas da Jaiane','Painel de vendas','Painel'],
+['P6WzAb4Lvcrm27igvxJxkL','Radar de Perfil · Jaiane','Análise do perfil do Instagram','Painel']]]]},
+
+{id:'drive-clientes',n:'Drive — Clientes',d:'Propostas, contratos e painéis por cliente',p:'3. Drive — Clientes',g:[
+['Menão & Ricart',[
+['4ujcdF4CVWZDzspLwZk7ju','Proposta Menão & Ricart','Proposta de tráfego','Proposta'],
+['WHxfGVagEDAzZB5N4jyEyp','Contrato de Gestão de Tráfego','Contrato assinado','Contrato'],
+['GqCMhntsiuiovYqL6Qqk28','Diagnóstico Menão & Ricart','Diagnóstico inicial','Painel'],
+['JoSJGXiUQC4dLsmsPiaiFj','Painel Menão & Ricart','Gasto, conversas, visitas e vendas por dia','Painel'],
+['SbsshWVuoEnMQCiGYVAZiP','Resultados 09 a 21/10','Apresentação de resultados','Slides'],
+['2fW4JCuCHVYNoM2Rwuaiwt','Menão & Ricart · Outubro 2026','Resultado do mês e plano de novembro','Relatório'],
+['WjpzdW1t8L6Y9iBMt6u1Qm','Relatório Tráfego Menão & Ricart','Relatório de tráfego','Painel'],
+['5kT8y6r1PVTieT4DrbX6aE','Carros nos Anúncios','Quais carros seguem no estoque','Painel'],
+['55GrYkcqz8cVXhFNhsftwG','Vitrine Menão & Ricart','Vitrine de carros','Site']]],
+['RS Motos',[
+['NummNMUBWL3wPwC9MGVvNw','Drive Ecossistema × RS Motos','Proposta','Doc'],
+['HGgh3qbKX5Vsv4CpKZ2CMv','Contrato de Prestação de Serviços','Contrato RS Motos','Contrato'],
+['JQGHFj6mWr36ib6g558xrc','Ficha do Cliente — RS Motos','Dados do cliente','Doc'],
+['JtmNya6rtgnzzgVx1pkw39','Painel RS Motos','Painel de anúncios','Painel'],
+['NKQNdqcYuMxZsZgCruMrLw','Relatório RS Motos','Relatório de resultados','Relatório'],
+['CiUj2Pp8GB2re2arrDbHV8','Storyboard Painel RS','Rascunho do painel','Arte']]],
+['ELO Imobi',[
+['Q1FSQ8VTg8tPutebw91wEn','ELO Imobi + IA','Proposta de implantação','Slides'],
+['GsK5A1ihT2eQjxE1sE9dXZ','Mapeamento ELO','Mapeamento da operação','Painel'],
+['WxYoSrQJtvcNMwZo8YMvbF','Painel ELO','Painel da imobiliária','Painel'],
+['TbzaUKJeZLn6TiMXwcVFcZ','Drive · Gestor de Tráfego — ELO','Tráfego ao vivo','Painel'],
+['CGk2GGb3QdRM32T2eNgcdt','Diagnóstico de Tráfego · ELO','Semana de 03 a 08/12','Doc'],
+['4U1pdyHeWbfTfD1LSs34pv','Diagnóstico Raio-X ELO','Francisco e Leonardo','Doc'],
+['1DkF2vfsgYTa5tx6mQe8xv','Robô ELO','Roteiro de instalação','Doc'],
+['4jYxJyp1iCczrA6V9xYHLa','ELO Ferramentas','Ferramentas da equipe','App'],
+['D897HCqMcMpDdAw1qWkCnf','Posts para patrocinar','Escolha de Reels para impulsionar','App']]],
+['MD Auto Posto',[
+['ALMomeqHHtmNZHpB5GuBuK','MD Auto Posto · Proposta','Mais carro na pista, mais margem no caixa','Slides'],
+['XXWnXb2DGjoxtuRCUavesQ','Artes MD Auto Posto · Ipiranga','Artes 9:16','Arte']]],
+['Phablo (Harley)',[
+['6CxhX7JRwk5heszR2285cm','Phablo – Tráfego 24h e Projeção','Planilha de projeção','Planilha'],
+['23rsq4anWRet5yifxQR4CV','Relatório Phablo 24h','Resultado das primeiras 24 horas','Relatório']]],
+['Outros clientes',[
+['TSHNFu5oPT3xyzhjkFKq1x','Painel Fontinelly Motos','Conversas no WhatsApp por anúncio','Painel'],
+['NZcXGo2hJL2dMLY1jfKLhD','Proposta Tráfego Pago — Garagem','Proposta','Slides'],
+['FRe4CywHbv3Zaef5QapyLL','Painel da Loja de Veículos','Painel de vendas da loja','Painel'],
+['9vFNrV6WepX78B4vhcVtP9','Resumo da semana das contas','Resumo semanal das contas de anúncio','Doc'],
+['KkvSkCXFc7TY88XHXTaAvC','Outlier Black Friday','4 posts','Arte'],
+['9UjNZbAYkdm9XrjEVvLUgs','Central de Vendas Outlier','Prévia do painel de vendas','App'],
+['MKGD9qVE4GKZjwGzEznNLa','Painel de Vendas ClickVenda','Painel de vendas','Painel'],
+['3DWoA9aLYJSxiTAyXwj77P','A Grande Família — Cardápio 3D','Cardápio da espetaria','Site'],
+['NZiQDqUqRZkKWfonminxGs','Cemaco Energia','Proposta de rebranding','Arte'],
+['8RTr4NWf1qRcCZje6QccHD','Proposta Marketing P&B · Kacau','Proposta','Slides'],
+['SMHPXPKBzRVEAV4XkYfzty','Proposta Loja Virtual P&B · Kacau','Proposta','Slides']]]]},
+
+{id:'drive-sistema',n:'Drive — Sistema e Marca',d:'Central de anúncios, Drive Boost, site e prospecção',p:'4. Drive — Sistema e Marca',g:[
+['Central e anúncios',[
+['WpdQ3dwWEsXAxYW4mWaPT4','Drive Central','As contas Meta ao vivo: ligar, pausar e mudar verba','App'],
+['GPBkB9XGURZyMeiD2iBjC6','DRIVE Ads','Gestão dos anúncios','App'],
+['WpGFKNNxhKZBXS8TaboBDi','Painel Drive clientes','Mensalidades, cobrança pelo WhatsApp e contratos','App'],
+['6vFXqFy4TQ8wzMVgS5wAt5','Painel de Clientes — Ecossistema Drive','Planilha de clientes','Planilha'],
+['2hDfPgjfpy4UYUUHMheLV6','Painel Drive','Painel geral','Painel'],
+['6N9eZvR6rSgmKNMnDWC8Kt','Painel de Resultados MR','Modelo de painel de resultados','Painel'],
+['AGenaKF19tiFXkg6T3Mzpn','Painel de Anúncios MR','Modelo de painel para o cliente','Painel'],
+['J4yx4nCXW7Z9jMSafRh5vH','Relatório de Anúncios MR','Modelo de relatório','Relatório']]],
+['Drive Boost',[
+['LxxvdNwTL4kidM3XCy4SX9','Drive Boost','O app','App'],
+['XDz1WTmPyMjRwigxvLN3jM','Drive Boost Painel','Painel do Boost','Painel'],
+['YLc7MEBmXgvn2oS8wxi9fW','Drive Boost app próprio','Versão própria do app','App'],
+['5BuWkB3bccBg9SNpLvhkpT','Drive Boost código do servidor','Código do servidor','Código'],
+['7JK6nBwpQTRWbxahkHvzCy','Lançamento Contempla + Drive Boost','Plano de lançamento','Doc']]],
+['Marca, vendas e prospecção',[
+['Vpp8bufCyaTaHKXk9ytkUC','Ecossistema Drive','Site do Drive','Site'],
+['Rh6Ekrjbzv8LfZhfx7MYMN','Logo Drive Ecossistema','Logo','Arte'],
+['KdNfZGhpbTPExbJNsxEVvz','Flyers Ecossistema Drive','Flyers','Arte'],
+['MWEZwUKetc1N8Wxz19DYaW','Radar de Lojas Drive','Lojas para prospectar com mensagem pronta','App'],
+['FLVAEoy4Sk8davdCDEpd3m','Calculadora de Vendas Drive','Calculadora para a venda','App'],
+['W3yK9hntg1biYyMbQLyMAQ','Kit do Cofre IA','22 fichas: prompts, playbooks e textos','App'],
+['PD8kLb4MHo4jogR8Dz6Rbf','Engenheiro de Prompt Drive','Monta prompts','App'],
+['HbxVxViSEh8kwTunas2gD8','Editor Drive no Lovable · Plano','Plano do editor de artes','Doc']]]]},
+
+{id:'igreja',n:'Igreja',d:'App do líder, Bíblia IA e Encontro',p:'5. Igreja',g:[
+['App do líder e Bíblia',[
+['FdPaBpPAfFNTVTWe4wWN4g','2027 na igreja: apresentador','Apresentação do app do líder','App'],
+['PDPoHcQErCj2gTFZ2Ns8vh','2027 na igreja: o app do líder','Slides da apresentação','Slides'],
+['VyMMMb7nhqMoSSrGoyMXBb','Bíblia IA','Bíblia com IA no celular','App']]],
+['Encontro e OChurch',[
+['J5sBZg1ZvUMNCR7j4okPgp','Inscrição • Encontro com Deus','Formulário de inscrição','Site'],
+['LZqr5qafqsY2vtNQ4Gy27U','Dashboard • Encontro com Deus','Inscritos e pagamentos','Painel'],
+['QDL6NDQLCR7tG5AebNKkTt','Cantina Encontro','Cantina do evento','App'],
+['QHNeTF2djJaMGT5LP1sns3','OCHURCH Encontro — 3 opções','Opções de design','Arte'],
+['WJMiTgVmhtib1YieaKYdys','Placa Ministério Social','Confraternização','Arte']]]]},
+
+{id:'obra',n:'Obra e Pedreiro',d:'Diário de obra e molduras de parede',p:'6. Obra e Pedreiro',g:[
+['Ferramentas de obra',[
+['NLBQG1bbVaWg9mmpbn8esv','TYPOS Diário de Obra','RDO com link do mestre e do cliente','App'],
+['4HYpksTEYfqvUuzBHg6Gyf','Canto Perfeito','Molduras de parede: medidas e corte em 45°','App']]]]},
+
+{id:'video',n:'Vídeo e Criação',d:'Motion, editores, bibliotecas e fotos',p:'7. Vídeo e Criação',g:[
+['Edição e motion',[
+['P3ctJVo8gbSo9Egs3hEcsf','Painel Motion','Painel de vídeos motion','App'],
+['2Lxc48BZ7pfD9yj3pAjZL9','Criador de Motion','Cria vídeos motion','App'],
+['VSiT4gPWQnh9sE2kDA4igc','Gabarito de Estilos Motion','Catálogo de estilos','App'],
+['H26qHLQybzDA16SceRUKdN','Biblioteca M26','Efeitos com prévia animada','App'],
+['L8SLkjW2AXGzSD2YaxJLSg','Biblioteca do Editor','Peças de edição','App'],
+['6nVcEsCuYau6S9Yfe92H3j','Biblioteca do Editor · Privada','Versão privada','App'],
+['AZhA2Yb9kVPsiqwB24z3wz','Estúdio de Prévia','Mesa de edição 9:16 com sons','App'],
+['82TuqXFqjYukDv5CHaqoqP','Montagem de vídeo','Escolher onde cada take entra','App'],
+['VgwNuo5PubPoFK5LWT9M2H','Fábrica de Vídeos · Marcos','Produção de vídeos','App'],
+['UoAcMK867W9fjyhQCbbx1t','Vertical 9:16 Drone','Recorta vídeo de drone para Reels','App'],
+['P9rMfryGDAHvxiicUsHXBZ','Cofre de Entregas','Vídeos entregues','App']]],
+['Fotos',[
+['9dL3zm5HfpiRZ8F33sKTsD','Vignette — editor de fotos','Editor de fotos no celular','App'],
+['DWg9LjjLYaPUt9RT4Fg35m','MDC Foto Lab','Laboratório de fotos','App']]]]},
+
+{id:'pessoal',n:'Pessoal e Família',d:'Currículo, casa, carro e Pery Cheiros',p:'8. Pessoal e Família',g:[
+['Eu e a casa',[
+['59Rom9EDX2t6naHswQzSJX','Currículo — Marcos Rocha','Currículo atualizado','Doc'],
+['F1DD9qJdrjyaDca7Hr4H7V','Dossiê Marcos Rocha','Contexto para IA','Doc'],
+['XGDrMa1pqFTQ5CgRKd8hV6','Notas Marcos','App de notas com caneta','App'],
+['LTRtHQhUDUzFi9cVS268TZ','Caixa da Casa','Contas da casa','App'],
+['7Nx13fea1wcShXJrJqcwhY','Drive OBD','Leitura e consumo do carro','App'],
+['VHWygjwE1pYzWV572zDT1d','Alavancagem Pessoal','Estudo','Doc'],
+['WFT1pdvvXU7JGVDHdrayHV','Negócio Altamente Lucrativo','Estudo completo','Doc']]],
+['Pery Cheiros (loja da mãe)',[
+['TJbApG382UERje6QbV5aWB','Cultura Pery Cheiros','Cultura da loja','Doc'],
+['9GYNbxinULdAMDjojbHj1e','Reunião Pery Cheiros','Slides da reunião','Slides'],
+['NCXpQkcCxgeAoh6XsY2awm','Reunião Pery Cheiros — 02/10','Pauta e combinados','Doc'],
+['7jPYA1UontCWvaoPk42qwb','Ponto Perycheiros','Ponto da equipe','App'],
+['FFZVTF2a1LQzoG4P2M5F2e','Folha da equipe','Salário, vale e comissão','App'],
+['Q3ws6PAj49uVnahBmKCtNW','Contrato de Trabalho – Nicoly','Contrato','Contrato'],
+['Pbh7WPtr4UwXXgoWXREGDT','Prospecção Natal Corporativo','Empresas contatadas para kits de Natal','App']]]]}
+];
+const PUB=new Set(['R5dzoWZKAxuzX6JnEoXXkw','HotLB3Pdv46n7irLHUCnsU','VyMMMb7nhqMoSSrGoyMXBb','UoAcMK867W9fjyhQCbbx1t','WpdQ3dwWEsXAxYW4mWaPT4','QDL6NDQLCR7tG5AebNKkTt','L8SLkjW2AXGzSD2YaxJLSg','D897HCqMcMpDdAw1qWkCnf','DwxZqoZWswr3o35HzcFvrm','6nVcEsCuYau6S9Yfe92H3j','4jYxJyp1iCczrA6V9xYHLa','J5sBZg1ZvUMNCR7j4okPgp','23rsq4anWRet5yifxQR4CV','5kT8y6r1PVTieT4DrbX6aE','VgwNuo5PubPoFK5LWT9M2H','YLc7MEBmXgvn2oS8wxi9fW','LZqr5qafqsY2vtNQ4Gy27U','7Nx13fea1wcShXJrJqcwhY','SesozkcQ7wRJsShbFY7DP2','PD8kLb4MHo4jogR8Dz6Rbf','UUtdZsQnj1byYWdMbd1U9T','W3yK9hntg1biYyMbQLyMAQ','LTRtHQhUDUzFi9cVS268TZ','Vpp8bufCyaTaHKXk9ytkUC','FFZVTF2a1LQzoG4P2M5F2e','TPSYDmfr3Cizekypk6TpYt','SJBUfT7ykxkgAKaG1dejGS','2tb99SrFpR8kTqYqZZiSia','G11qczeMuutxyfXeoMXm9y','MKGD9qVE4GKZjwGzEznNLa','PDPoHcQErCj2gTFZ2Ns8vh','2B2wJFVZjgsXWkzrVFbtjT','WjpzdW1t8L6Y9iBMt6u1Qm','6CxhX7JRwk5heszR2285cm','7JdmraX7pLMzJeiVM6gDKu','KdNfZGhpbTPExbJNsxEVvz']);
+const SHR=new Set(['Pbh7WPtr4UwXXgoWXREGDT']);
+const PEND=new Set(['kairos']);
+const isExt=k=>k.startsWith('http');
+const url=k=>isExt(k)?k:PEND.has(k)?'':U+k;
+
+/* apps fora do Claude */
+A.unshift({id:'apresentar',n:'Palco, Sala e Telão',d:'Passador de slides, sala de vídeo e telão',ext:true,g:[
+['Palco (passador de slides)',[
+[N+'palco','Palco · controle do celular','Passa os slides com laser, caneta, anotações e Bíblia','App'],
+[N+'palco-plateia','Palco · página da plateia','A plateia acompanha a apresentação','App'],
+[N+'palco-licenca','Palco · licença','Cadastro e chave de licença para quem comprar','Site']]],
+['Sala de Reunião',[
+['https://sala.srv2124444.hstgr.cloud','Sala de Reunião','Vídeo com o time, modo palestra, PDF e chat','App']]],
+['Telão da igreja',[
+['kairos','Kairos','Telão da igreja, controlado pelo celular','App']]]]});
+const EXTRA=[
+['consorcio','Apps no servidor',[
+['https://drive-simulador.pages.dev','DRIVE Simulador','Lance com chance real e parcela DISAL, versão instalável','App'],
+[N+'marcos-crm','Meu CRM (robô)','Funil da IA, conversas, disparo e cobranças, com PIN','App'],
+['https://mrconsorcio.pages.dev','MR Consórcio (atalho)','Atalho instalável do fechamento do mês','App']]],
+['kit','Projeto do Luiz (no servidor)',[
+['https://reuniao.srv2124444.hstgr.cloud','Reunião de Resultados','Apresentação de resultados do Luiz, com PIN','App'],
+[N+'painel-luiz','Painel do Luiz','Painel do gestor, com PIN','Painel'],
+[N+'trilha-saga','Trilha do vendedor','Formulário dos vendedores','Site']]],
+['kit','CRMs no servidor',[
+['https://falcao-crm.pages.dev','Falcão CRM (app)','Versão instalável do CRM da Falcão','App'],
+[N+'lucas-crm','CRM do Lucas','Leads, conversas e robô, com PIN','App'],
+[N+'bellone-crm','CRM do Bellone','Funil e cobranças, com PIN','App']]],
+['igreja','Apps no servidor',[
+[N+'igreja','Painel da Igreja','Células, relatórios, Encontro e robô, com senha','Painel'],
+[N+'igreja-lider','App do Líder','Relatório da célula e metas da Ação 1000','App'],
+[N+'igreja-celula','Cadastro de célula','Formulário para cadastrar a célula','Site'],
+[N+'cantina','Cantina do Encontro (app)','App instalável da cantina','App']]],
+['drive-clientes','ELO Imobi',[
+[N+'elo-anuncios','ELO · painel de anúncios','Gasto, custo por conversa, parar e ligar anúncios','Painel']]]];
+for(const [aid,gn,its] of EXTRA){const a=A.find(x=>x.id===aid);if(!a)continue;const g=a.g.find(x=>x[0]===gn);if(g)g[1].push(...its);else a.g.unshift([gn,its])}
+
+const NOVO=new Set([N+'palco',N+'palco-plateia',N+'palco-licenca','https://sala.srv2124444.hstgr.cloud','kairos','WpGFKNNxhKZBXS8TaboBDi']);
+const COR={apresentar:'#1f2a30',consorcio:'#b4441b',kit:'#1d4ed8','drive-clientes':'#0f766e','drive-sistema':'#334155',igreja:'#d9580c',obra:'#8a5a12',video:'#b91c1c',pessoal:'#9d174d'};
+/* vitrine: [chave, print ou null (prévia ao vivo), selo] */
+const CAR=[
+['https://sala.srv2124444.hstgr.cloud','shots/sala.jpg','Novo hoje'],
+[N+'palco','shots/palco.jpg','Novo hoje'],
+['kairos',null,'Novo hoje'],
+['WpGFKNNxhKZBXS8TaboBDi',null,'Novo hoje'],
+['FdPaBpPAfFNTVTWe4wWN4g',null,'Aberto hoje'],
+['https://reuniao.srv2124444.hstgr.cloud','shots/reuniao.jpg','Mais usado'],
+['https://drive-simulador.pages.dev','shots/drive.jpg','Mais usado'],
+[N+'marcos-crm','shots/meucrm.jpg','Mais usado'],
+[N+'igreja-lider','shots/lider.jpg','Mais usado'],
+['R5dzoWZKAxuzX6JnEoXXkw',null,'Aberto hoje'],
+['Hk6uPCP5416wFfbimPqFgr',null,'Aberto hoje'],
+[N+'igreja','shots/igreja.jpg','Igreja'],
+['HotLB3Pdv46n7irLHUCnsU',null,'Consórcio'],
+['VyMMMb7nhqMoSSrGoyMXBb',null,'Igreja'],
+[N+'painel-luiz','shots/luiz.jpg','Kit do Gestor']];
+
+const FAV=['https://sala.srv2124444.hstgr.cloud',N+'palco','WpGFKNNxhKZBXS8TaboBDi','FdPaBpPAfFNTVTWe4wWN4g','https://drive-simulador.pages.dev',N+'marcos-crm','WpdQ3dwWEsXAxYW4mWaPT4','P9rMfryGDAHvxiicUsHXBZ'];
+const KEY='central-recentes';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const all=[];
+for(const a of A)for(const [gn,its] of a.g)for(const [k,t,d,y] of its)all.push({a,gn,k,t,d,y,s:norm([t,d,y,gn,a.n].join(' '))});
+const byKey=Object.fromEntries(all.map(x=>[x.k,x]));
+const total=all.length;
+const opens=k=>PUB.has(k)||isExt(k);
+const who=k=>PEND.has(k)?'falta o link':isExt(k)?'no servidor · abre com o link':PUB.has(k)?'aberto para qualquer pessoa':SHR.has(k)?'só pessoas que você escolheu':'só você';
+let area='',q='',pub=false;
+
+const ico='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="4" width="19" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>';
+const poster=(x,extra)=>`<a class="poster" style="--c:${COR[x.a.id]||'#0b5d63'}" ${url(x.k)?`href="${esc(url(x.k))}" target="_blank" rel="noopener" data-k="${esc(x.k)}"`:''}>${ico}<b>${esc(x.t)}</b><span>${esc(extra||x.a.n)}</span></a>`;
+const link=(x,cls)=>{const u=url(x.k);
+  if(cls==='chip')return `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener" data-k="${esc(x.k)}"><strong>${esc(x.t)}</strong><span>${esc(x.a.n)}</span></a>`;
+  const body=`<strong>${esc(x.t)}</strong><span>${esc(x.d)}</span><small class="${PEND.has(x.k)?'pend':opens(x.k)?'pub':''}">${esc(x.y)} · ${who(x.k)}</small>`;
+  return `<div class="it">${u?`<a href="${esc(u)}" target="_blank" rel="noopener" data-k="${esc(x.k)}">${body}</a>`:`<div>${body}</div>`}${u?`<button class="sh" type="button" data-sh="${esc(x.k)}">Link e QR</button>`:''}</div>`};
+
+/* ---------- vitrine ---------- */
+const slides=CAR.map(([k,shot,selo])=>({x:byKey[k],shot,selo})).filter(s=>s.x);
+$('trilho').innerHTML=slides.map((s,i)=>{const x=s.x,u=url(x.k);
+  const pv=s.shot?`<img src="${esc(s.shot)}" alt="Tela do ${esc(x.t)}" loading="${i<3?'eager':'lazy'}">`
+    :PEND.has(x.k)?poster(x,'Falta o link deste app')
+    :`<div class="emb" data-slug="${esc(u)}" data-i="${i}">${poster(x)}</div><span class="vivo" hidden>Ao vivo</span>`;
+  return `<article class="slide" data-i="${i}"><div class="pv">${pv}</div><div class="meta"><span class="tag ${s.selo==='Novo hoje'?'novo':''}">${esc(s.selo)} · ${esc(x.a.n)}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><div class="acts">${u?`<a class="pri" href="${esc(u)}" target="_blank" rel="noopener" data-k="${esc(x.k)}">Abrir</a><button class="sec" type="button" data-sh="${esc(x.k)}">Link e QR</button>`:`<a class="pri" aria-disabled="true">Falta o link</a>`}</div></div></article>`}).join('');
+$('pontos').innerHTML=slides.map((s,i)=>`<button type="button" aria-label="${esc(s.x.t)}" data-p="${i}"></button>`).join('');
+const tr=$('trilho');
+const cards=[...tr.querySelectorAll('.slide')];
+let cur=0;
+const step=()=>cards[0]?cards[0].offsetWidth+14:300;
+function ir(i){cur=(i+cards.length)%cards.length;tr.scrollTo({left:cards[cur].offsetLeft-cards[0].offsetLeft,behavior:'smooth'})}
+function marca(){const i=Math.round(tr.scrollLeft/step());cur=Math.max(0,Math.min(cards.length-1,i));tr.parentElement.querySelectorAll('#pontos button').forEach((b,j)=>b.setAttribute('aria-current',j===cur))}
+let rodando=!matchMedia('(prefers-reduced-motion: reduce)').matches,parado=0;
+const segura=()=>{parado=Date.now()};
+$('pausa').textContent=rodando?'Pausar':'Passar sozinho';
+$('pausa').addEventListener('click',()=>{rodando=!rodando;$('pausa').textContent=rodando?'Pausar':'Passar sozinho'});
+$('ant').addEventListener('click',()=>{segura();ir(cur-1)});
+$('prox').addEventListener('click',()=>{segura();ir(cur+1)});
+$('pontos').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){segura();ir(+b.dataset.p)}});
+tr.addEventListener('scroll',()=>requestAnimationFrame(marca),{passive:true});
+for(const ev of['pointerdown','wheel','focusin','touchstart'])tr.addEventListener(ev,segura,{passive:true});
+let sobre=false;tr.addEventListener('pointerenter',()=>sobre=true);tr.addEventListener('pointerleave',()=>sobre=false);
+tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){segura();ir(cur+1)}if(e.key==='ArrowLeft'){segura();ir(cur-1)}});
+setInterval(()=>{if(!rodando||sobre||document.hidden||!$('sheet').hidden||Date.now()-parado<9000)return;ir(cur+1)},4500);
+marca();
+
+/* prévias ao vivo dos artefatos: só as que estão na tela, no máximo 3 */
+let EMB=null;const vivos=new Map();
+async function liga(el){if(!EMB||vivos.has(el))return;
+  if(vivos.size>=3){const [velho,h]=vivos.entries().next().value;try{h.remove()}catch(e){}vivos.delete(velho);velho.nextElementSibling&&(velho.nextElementSibling.hidden=true)}
+  vivos.set(el,null);
+  try{const h=await EMB.render(el,{server:'Artifacts',tool:'render_artifact',input:{slug:el.dataset.slug},editable:false});
+    if(!h){vivos.delete(el);return}vivos.set(el,h);
+    const tag=el.nextElementSibling;h.onStatus?.(s=>{if(tag)tag.hidden=s.status!=='live'});if(tag)tag.hidden=h.status!=='live';
+  }catch(e){vivos.delete(el)}}
+const io=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting)liga(en.target)},{root:tr,threshold:.55});
+(async()=>{try{EMB=await window.claude?.use?.('embed')}catch(e){EMB=null}if(EMB?.render)tr.querySelectorAll('.emb').forEach(el=>io.observe(el))})();
+
+/* ---------- atalhos, áreas e lista ---------- */
+function recent(){try{return JSON.parse(localStorage.getItem(KEY)||'[]').filter(k=>byKey[k]&&url(k))}catch(e){return []}}
+function remember(k){try{const r=[k,...recent().filter(x=>x!==k)].slice(0,8);localStorage.setItem(KEY,JSON.stringify(r))}catch(e){}}
+function drawAtalhos(){const ks=[...new Set([...recent(),...FAV])].filter(k=>byKey[k]).slice(0,10);$('atalhos').innerHTML=ks.map(k=>link(byKey[k],'chip')).join('')}
+function drawAreas(){
+  const max=Math.max(...A.map(a=>all.filter(x=>x.a===a).length));
+  $('areas').innerHTML=A.map(a=>{const n=all.filter(x=>x.a===a).length;return `<button class="tile" type="button" data-a="${a.id}" aria-pressed="${!q&&area===a.id}"><b>${n}</b><strong>${esc(a.n)}</strong><span>${esc(a.d)}</span><i style="--w:${Math.round(n/max*100)}%"></i></button>`}).join('');
+}
+function drawLista(){
+  const qq=norm(q.trim());
+  const show=all.filter(x=>(!pub||opens(x.k))&&(qq?qq.split(/\s+/).every(w=>x.s.includes(w)):(!area||x.a.id===area)));
+  const out=[];
+  for(const a of A){
+    const mine=show.filter(x=>x.a===a);if(!mine.length)continue;
+    const groups=a.g.map(([gn])=>[gn,mine.filter(x=>x.gn===gn)]).filter(([,l])=>l.length);
+    const onde=a.ext?'Apps do seu servidor, fora da página de Artefatos':`Pasta “${esc(a.p)}” na página de Artefatos, mais os apps do servidor`;
+    out.push(`<section id="sec-${a.id}"><h2>${esc(a.n)}</h2><p class="mut pasta">${onde} · ${mine.length} ${mine.length===1?'item':'itens'}</p><div class="grps">${groups.map(([gn,l])=>`<div class="grp"><h3>${esc(gn)}</h3>${l.map(x=>link(x,'it')).join('')}</div>`).join('')}</div></section>`);
+  }
+  $('lista').innerHTML=out.join('');
+  $('vazio').hidden=show.length>0;
+  $('conta').textContent=(qq?`${show.length} de ${total} itens para “${q.trim()}”`:area||pub?`${show.length} de ${total} itens`:`${total} itens em ${A.length} áreas`)+(pub?' · só os que o cliente abre':'');
+  $('pubf').setAttribute('aria-pressed',pub);
+  $('pubf').textContent=`Só os que o cliente abre (${all.filter(x=>opens(x.k)).length})`;
+}
+function draw(){drawAreas();drawLista()}
+function fromHash(){const h=location.hash.slice(1);area=A.some(a=>a.id===h)?h:'';draw()}
+
+/* ---------- link e QR ---------- */
+let lastFocus=null;
+function openSheet(k){
+  const x=byKey[k];if(!x)return;const u=url(k);if(!u)return;
+  const ok=opens(k);lastFocus=document.activeElement;
+  $('sTitle').textContent=x.t;
+  const st=$('sStatus');st.className=ok?'pub':'priv';
+  st.textContent=isExt(k)?'Este fica no seu servidor e abre para qualquer pessoa com o link. Os que pedem PIN ou senha só entram com ele. É o melhor para instalar como app no celular.'
+    :PUB.has(k)?'Este abre para qualquer pessoa. Pode mandar o link ou mostrar o QR para o cliente escanear.'
+    :SHR.has(k)?'Este abre só para as pessoas que você escolheu. Para outra pessoa abrir, libere no botão de compartilhar do artefato.'
+    :'Este abre só para você, logado no Claude. Serve para instalar no seu celular. Para o cliente abrir, libere o link no botão de compartilhar do artefato.';
+  $('sLink').value=u;$('abrir').href=u;
+  $('zap').href='https://wa.me/?text='+encodeURIComponent(x.t+': '+u);$('zap').hidden=!ok;
+  $('copiar').textContent='Copiar';
+  $('qrTxt').textContent=ok?'Aponte a câmera do celular aqui e ele abre na hora. Depois é só adicionar à tela de início.':'Aponte a câmera do seu celular aqui para abrir e instalar no seu aparelho.';
+  const box=$('qr');box.textContent='';
+  try{if(typeof qrcode==='function'){const qr=qrcode(0,'M');qr.addData(u);qr.make();box.innerHTML=qr.createSvgTag({cellSize:4,margin:0,scalable:true})}else box.textContent='QR indisponível agora. Use o link.'}catch(e){box.textContent='QR indisponível agora. Use o link.'}
+  $('sheet').hidden=false;$('fechar').focus();
+  remember(k);setTimeout(drawAtalhos,50);
+}
+function closeSheet(){$('sheet').hidden=true;if(lastFocus)lastFocus.focus()}
+
+$('areas').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;q='';$('q').value='';location.hash=b.dataset.a;if(area===b.dataset.a)draw();$('lista').scrollIntoView({block:'start'})});
+$('tudo').addEventListener('click',()=>{q='';$('q').value='';location.hash='tudo';area='';draw()});
+$('pubf').addEventListener('click',()=>{pub=!pub;draw()});
+$('q').addEventListener('input',e=>{q=e.target.value;draw()});
+$('f').addEventListener('submit',e=>{e.preventDefault();$('lista').scrollIntoView({block:'start'})});
+$('limpar').addEventListener('click',()=>{q='';$('q').value='';draw();$('q').focus()});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(a){remember(a.dataset.k);setTimeout(drawAtalhos,50);return}const b=e.target.closest('[data-sh]');if(b)openSheet(b.dataset.sh)});
+$('fechar').addEventListener('click',closeSheet);
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)closeSheet()});
+$('copiar').addEventListener('click',()=>{const v=$('sLink').value,b=$('copiar');try{navigator.clipboard.writeText(v).then(()=>{b.textContent='Copiado'},()=>{$('sLink').select();b.textContent='Selecionado'})}catch(e){$('sLink').select();b.textContent='Selecionado'}});
+$('sLink').addEventListener('focus',e=>e.target.select());
+addEventListener('hashchange',fromHash);
+addEventListener('claude:export',e=>e.detail.setRows('#lista',all.map(x=>({'Área':x.a.n,'Grupo':x.gn,'Nome':x.t,'O que é':x.d,'Tipo':x.y,'Quem abre':who(x.k),'Link':url(x.k)}))));
+drawAtalhos();fromHash();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
