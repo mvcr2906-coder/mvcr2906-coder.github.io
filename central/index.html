@@ -91,7 +91,7 @@ document.getElementById('entrar').onclick=vai;document.getElementById('pin').onk
 #pontos button[aria-current=true]{background:#fff;width:22px;border-radius:5px}
 </style>
 <section class="vit" aria-labelledby="vT">
-<div class="top"><div><h1 id="vT">Mais usados</h1><p>Prévias reais do que você usa no dia a dia e do que criou hoje. Passa sozinho; toque para abrir no computador ou no celular.</p></div>
+<div class="top"><div><h1 id="vT">Destaques</h1><p>Prévias reais do que você usa no dia a dia e do que criou hoje. Passa sozinho; toque para abrir no computador ou no celular.</p></div>
 <div class="nav"><button id="ant" type="button" aria-label="Anterior">‹</button><button id="pausa" type="button">Pausar</button><button id="prox" type="button" aria-label="Próximo">›</button></div></div>
 <div id="trilho" tabindex="0" aria-label="Vitrine dos mais usados"></div>
 <div id="pontos"></div>
@@ -135,8 +135,24 @@ document.getElementById('entrar').onclick=vai;document.getElementById('pin').onk
 #lista>section:first-child{margin-top:8px}
 #lista h2{font-size:clamp(26px,4vw,38px)}
 .pasta{margin:8px 0 0}
-.grps{columns:2 440px;column-gap:48px}
-.grp{break-inside:avoid;padding-top:18px}
+.grp{padding-top:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px;margin-top:10px}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.pc{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.cv{position:relative;display:block;aspect-ratio:4/3;background:var(--c,#0b5d63);color:#fff;text-decoration:none;overflow:hidden}
+.cv img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.cv svg{position:absolute;right:-14px;bottom:-14px;width:62%;height:auto;opacity:.22}
+.cv b{position:absolute;left:12px;right:12px;top:12px;font:400 clamp(17px,2.4vw,21px)/1.1 "Libre Caslon Text",Georgia,serif}
+.cv em{position:absolute;left:12px;bottom:10px;font-style:normal;font-size:12px;font-weight:600;background:#0005;padding:2px 8px;border-radius:99px}
+.cv .nv{left:auto;right:10px;bottom:auto;top:10px;background:#c2410c}
+.pb{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pb strong{font-weight:600;line-height:1.25}
+.pb span{font-size:13px;color:var(--mut);line-height:1.35;flex:1}
+.pb small{font-size:12px;color:var(--mut)}
+.pb small.pub{color:var(--teal);font-weight:600}.pb small.pend{color:#c2410c;font-weight:600}
+.pa{display:flex;gap:6px;margin-top:8px}
+.pa .pri,.pa .sec{min-height:40px;font-size:14px;padding:0 10px}
+.pa .sec{flex:none}
 #lista h3{font:600 15px/1.3 Inter,sans-serif;color:var(--teal);margin:0 0 4px}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .it a,.it>div{display:block;text-decoration:none}
@@ -464,6 +480,12 @@ const opens=k=>PUB.has(k)||isExt(k);
 const who=k=>PEND.has(k)?'falta o link':isExt(k)?'no servidor · abre com o link':PUB.has(k)?'aberto para qualquer pessoa':SHR.has(k)?'só pessoas que você escolheu':'só você';
 let area='',q='',pub=false;
 
+const GL={App:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',Painel:'<path d="M3 21h18M6 17V10M11 17V5M16 17v-7M20 17v-4"/>',Slides:'<rect x="2.5" y="4" width="19" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>',Doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>',Arte:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',Site:'<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a14 14 0 0 1 0 19M12 2.5a14 14 0 0 0 0 19"/>',Contrato:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M8 17c2-3 3 1 5-2 1 2 2 2 3 1"/>',Proposta:'<path d="M4 4h16v13H8l-4 4z"/><path d="M8 9h8M8 13h5"/>',Relatório:'<path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/>',Planilha:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',Código:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>','Design system':'<circle cx="8" cy="8" r="4"/><circle cx="16" cy="8" r="4"/><circle cx="12" cy="15" r="4"/>'};
+const SHOT={'https://sala.srv2124444.hstgr.cloud':'shots/sala.jpg',[N+'palco']:'shots/palco.jpg','https://reuniao.srv2124444.hstgr.cloud':'shots/reuniao.jpg','https://drive-simulador.pages.dev':'shots/drive.jpg',[N+'marcos-crm']:'shots/meucrm.jpg',[N+'igreja']:'shots/igreja.jpg',[N+'igreja-lider']:'shots/lider.jpg',[N+'painel-luiz']:'shots/luiz.jpg'};
+const MEIO=new Set([N+'palco',N+'marcos-crm','https://reuniao.srv2124444.hstgr.cloud',N+'painel-luiz']);
+const capa=x=>SHOT[x.k]?`<img src="${SHOT[x.k]}" ${MEIO.has(x.k)?'style="object-position:center"':''} alt="Tela do ${esc(x.t)}" loading="lazy"><em>${esc(x.y)}</em>`:`<b>${esc(x.t)}</b><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${GL[x.y]||GL.App}</svg><em>${esc(x.y)}</em>`;
+const prod=x=>{const u=url(x.k),cls=PEND.has(x.k)?'pend':opens(x.k)?'pub':'';const nv=NOVO.has(x.k)?'<em class="nv">Novo</em>':'';
+  return `<article class="pc">${u?`<a class="cv" style="--c:${COR[x.a.id]}" href="${esc(u)}" target="_blank" rel="noopener" data-k="${esc(x.k)}">`:`<div class="cv" style="--c:${COR[x.a.id]}">`}${capa(x)}${nv}${u?'</a>':'</div>'}<div class="pb"><strong>${esc(x.t)}</strong><span>${esc(x.d)}</span><small class="${cls}">${who(x.k)}</small><div class="pa">${u?`<a class="pri" href="${esc(u)}" target="_blank" rel="noopener" data-k="${esc(x.k)}">Abrir</a><button class="sec" type="button" data-sh="${esc(x.k)}" aria-label="Link e QR de ${esc(x.t)}">QR</button>`:'<a class="pri" aria-disabled="true">Falta o link</a>'}</div></div></article>`};
 const ico='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="4" width="19" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>';
 const poster=(x,extra)=>`<a class="poster" style="--c:${COR[x.a.id]||'#0b5d63'}" ${url(x.k)?`href="${esc(url(x.k))}" target="_blank" rel="noopener" data-k="${esc(x.k)}"`:''}>${ico}<b>${esc(x.t)}</b><span>${esc(extra||x.a.n)}</span></a>`;
 const link=(x,cls)=>{const u=url(x.k);
@@ -527,7 +549,7 @@ function drawLista(){
     const mine=show.filter(x=>x.a===a);if(!mine.length)continue;
     const groups=a.g.map(([gn])=>[gn,mine.filter(x=>x.gn===gn)]).filter(([,l])=>l.length);
     const onde=a.ext?'Apps do seu servidor, fora da página de Artefatos':`Pasta “${esc(a.p)}” na página de Artefatos, mais os apps do servidor`;
-    out.push(`<section id="sec-${a.id}"><h2>${esc(a.n)}</h2><p class="mut pasta">${onde} · ${mine.length} ${mine.length===1?'item':'itens'}</p><div class="grps">${groups.map(([gn,l])=>`<div class="grp"><h3>${esc(gn)}</h3>${l.map(x=>link(x,'it')).join('')}</div>`).join('')}</div></section>`);
+    out.push(`<section id="sec-${a.id}"><h2>${esc(a.n)}</h2><p class="mut pasta">${onde} · ${mine.length} ${mine.length===1?'item':'itens'}</p><div>${groups.map(([gn,l])=>`<div class="grp"><h3>${esc(gn)}</h3><div class="grid">${l.map(prod).join('')}</div></div>`).join('')}</div></section>`);
   }
   $('lista').innerHTML=out.join('');
   $('vazio').hidden=show.length>0;
