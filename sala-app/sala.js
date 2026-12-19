@@ -101,7 +101,7 @@ if(!t){t=document.createElement('div');t.className='tile';t.innerHTML='<div clas
 t.classList.toggle('me',p===room.localParticipant&&facing==='user'&&!(bgSel.mode==='img'||bgSel.mode==='mine'));t.classList.toggle('spk',!!spk);
 t.querySelector('.av span').textContent=ini(p.name);t.querySelector('.nm span').textContent=(p.name||'')+(p===room.localParticipant?' (você)':'');
 t.querySelector('.nm svg').style.display=mic?'none':'';
-const v=t.querySelector('video');if(cam){if(v.dataset.sid!==cam.sid){cam.attach(v);v.dataset.sid=cam.sid;}v.style.display='';}else{v.style.display='none';v.dataset.sid='';}
+const v=t.querySelector('video');if(cam){if(v.dataset.sid!==cam.sid){cam.attach(v);v.dataset.sid=cam.sid;}v.style.display='';}else{v.style.display='none';v.dataset.sid='';}t.querySelector('.av').style.display=cam?'none':'';
 let hd=t.querySelector('.hand');if(hands.has(id)){if(!hd){hd=document.createElement('div');hd.className='hand';hd.innerHTML='<svg><use href="#i-hand"/></svg>';t.appendChild(hd);}}else if(hd)hd.remove();
 let bd=t.querySelector('.badge');if(isHostP(p)){if(!bd){bd=document.createElement('div');bd.className='badge';bd.textContent='GERENTE';t.appendChild(bd);}}else if(bd)bd.remove();
 });
