@@ -293,9 +293,12 @@ A.forEach(it=>{const d=document.createElement('div');d.className='pri';
 const t=document.createElement('b');t.textContent=it.t;const sm=document.createElement('small');sm.textContent=prQuando(it.d)+' · '+(it.s[0]==='w'?'Palestra':'Reunião')+(it.pdf?' · PDF: '+it.pdf:'');
 const r=document.createElement('div');r.className='row';
 const go=document.createElement('button');go.className='big';go.style.padding='11px';go.style.fontSize='15px';go.innerHTML=IC('play')+'Começar';go.onclick=()=>prComecar(it);
-const z=document.createElement('button');z.className='ghost';z.innerHTML=IC('send')+'Link';z.onclick=()=>open('https://wa.me/?text='+encodeURIComponent(prMsg(it)),'_blank');
-const e=document.createElement('button');e.className='ghost';e.innerHTML=IC('edit')+'Editar';e.onclick=()=>prAbrir(it);
-r.append(go,z,e);d.append(t,sm,r);L.appendChild(d);});}
+const cp=document.createElement('button');cp.className='ghost';cp.innerHTML=IC('link')+'Copiar';cp.title='Copiar o link do time';cp.onclick=()=>prCopiar(teamLink(it.s,it.t),cp);
+const z=document.createElement('button');z.className='ghost';z.innerHTML=IC('send')+'Enviar';z.title='Enviar no WhatsApp';z.onclick=()=>open('https://wa.me/?text='+encodeURIComponent(prMsg(it)),'_blank');
+const e=document.createElement('button');e.className='ghost';e.style.flex='0 0 46px';e.innerHTML=IC('edit');e.title='Editar';e.onclick=()=>prAbrir(it);
+r.append(go,cp,z,e);d.append(t,sm,r);L.appendChild(d);});}
+async function prCopiar(t,btn){let ok=false;try{await navigator.clipboard.writeText(t);ok=true;}catch(e){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{ok=document.execCommand('copy');}catch(_){}x.remove();}
+toast(ok?'Link copiado. É só colar no grupo.':'Não consegui copiar: '+t,4000);if(ok&&btn){const h=btn.innerHTML;btn.innerHTML=IC('check')+'Copiado';setTimeout(()=>btn.innerHTML=h,2000);}}
 function prQsUi(){const Q=$('prQs');Q.textContent='';PRE.fim.qs.forEach((q,i)=>{const w=document.createElement('div');w.className='row';const inp=document.createElement('input');inp.className='inp';inp.maxLength=140;inp.placeholder='Pergunta '+(i+1)+' (ex.: Qual a meta da semana?)';inp.value=q.t||'';inp.oninput=()=>q.t=inp.value;
 const x=document.createElement('button');x.className='ghost';x.style.flex='none';x.textContent='Remover';x.onclick=()=>{PRE.fim.qs.splice(i,1);prQsUi();};w.append(inp,x);Q.appendChild(w);});
 $('prQAdd').style.display=PRE.fim.qs.length>=5?'none':'';}
