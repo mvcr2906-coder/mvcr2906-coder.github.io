@@ -134,7 +134,7 @@ td{padding:11px 10px;border-bottom:1px solid var(--line)}
 </div>
 <div class="card"><h2>Extrato do saldo</h2>
 <table class="stack"><thead><tr><th>Data</th><th>Movimento</th><th class="r">Valor</th></tr></thead><tbody id="extrato"></tbody></table>
-<p class="mut" style="font-size:13px;margin:12px 0 0">Saldo = recargas − tudo que os anúncios já gastaram. A conta começou do zero em 28/11/2026.</p>
+<p class="mut" style="font-size:13px;margin:12px 0 0">Saldo = recargas − o que os anúncios gastaram, mais os impostos (cerca de 13,8%) que a Meta desconta do saldo no Brasil. A conta começou do zero em 28/11/2026.</p>
 </div>
 </div></section>
 
@@ -146,9 +146,9 @@ fetch('dados.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(D=>{
 const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const int=v=>v.toLocaleString('pt-BR');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const T=D.total,rec=D.recargas.reduce((a,r)=>a+r[1],0),saldo=Math.max(0,rec-T.gasto);
+const IMP=typeof D.imposto==='number'?D.imposto:0.1383;const T=D.total,rec=D.recargas.reduce((a,r)=>a+r[1],0),gastoImp=T.gasto*(1+IMP),saldo=Math.max(0,rec-gastoImp);
 const ativos=D.dias.filter(d=>d[1]>0),media=ativos.length?ativos.reduce((a,d)=>a+d[1],0)/ativos.length:0;
-const dias=media?saldo/media:0;
+const dias=media?saldo/(media*(1+IMP)):0;
 document.getElementById('upd').textContent='Atualizado em '+D.atualizado;
 document.getElementById('saldo').textContent=brl(saldo);
 document.getElementById('dias').textContent=media?(dias<1?'Dura menos de 1 dia':'Dá para cerca de '+Math.floor(dias)+' dia'+(Math.floor(dias)>1?'s':''))+' · gasto médio '+brl(media)+'/dia':'—';
@@ -165,7 +165,7 @@ kp(window.rsVendas!=null?window.rsVendas:D.vendas);window.rsSetVendas=kp;
 const ads=D.anuncios.slice().sort((a,b)=>(a[3]===b[3]?0:a[3]==='conversas'?-1:1)||a[1]/a[2]-b[1]/b[2]);
 document.getElementById('ads').innerHTML=ads.map(([n,v,r,t,b])=>`<tr class="${b?'best':''}"><td data-l="Anúncio">${esc(n)}${b?' <span class="pill">mais barato</span>':''}</td><td class="r num" data-l="Investido">${brl(v)}</td><td class="r num" data-l="Resultado">${int(r)} ${esc(t)}</td><td class="r num" data-l="Custo cada">${brl(v/r)}</td></tr>`).join('');
 const ext=D.recargas.map(([d,v])=>`<tr><td class="num" data-l="Data">${esc(d)}</td><td data-l="Movimento">Recarga via Pix</td><td class="r num" data-l="Valor" style="color:var(--ok)">+ ${brl(v)}</td></tr>`).join('')+
-`<tr><td data-l="Data">até ${esc(D.atualizado.slice(0,5))}</td><td data-l="Movimento">Gasto dos anúncios</td><td class="r num" data-l="Valor" style="color:var(--red)">− ${brl(T.gasto)}</td></tr><tr><td></td><td data-l="Movimento"><b>Saldo</b></td><td class="r num" data-l="Valor"><b>${brl(saldo)}</b></td></tr>`;
+`<tr><td data-l="Data">até ${esc(D.atualizado.slice(0,5))}</td><td data-l="Movimento">Gasto dos anúncios + impostos</td><td class="r num" data-l="Valor" style="color:var(--red)">− ${brl(gastoImp)}</td></tr><tr><td></td><td data-l="Movimento"><b>Saldo</b></td><td class="r num" data-l="Valor"><b>${brl(saldo)}</b></td></tr>`;
 document.getElementById('extrato').innerHTML=ext;
 const s=document.getElementById('chart'),fig=document.getElementById('fig'),tip=document.getElementById('tip');
 const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const narrow=W<520;const p={l:narrow?34:48,r:narrow?30:44,t:14,b:30};const iw=W-p.l-p.r,ih=H-p.t-p.b;const n=D.dias.length,bw=iw/n;

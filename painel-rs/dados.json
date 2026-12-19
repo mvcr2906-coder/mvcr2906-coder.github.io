@@ -3,7 +3,7 @@
  "inicio": "28/11/2026",
  "vendas": 5,
  "veiculando": false,
- "motivoParado": "limite de gastos da conta atingido",
+ "motivoParado": "saldo insuficiente",
  "recargas": [
   [
    "30/11/2026",
