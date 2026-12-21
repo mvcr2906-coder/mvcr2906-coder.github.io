@@ -1,9 +1,9 @@
 {
- "atualizado": "21/12/2026 07:53",
+ "atualizado": "21/12/2026 10:34",
  "inicio": "28/11/2026",
  "vendas": 5,
- "veiculando": false,
- "motivoParado": "saldo insuficiente",
+ "veiculando": true,
+ "motivoParado": "",
  "recargas": [
   [
    "30/11/2026",
@@ -19,6 +19,10 @@
   ],
   [
    "10/12/2026",
+   1000.0
+  ],
+  [
+   "21/12/2026",
    1000.0
   ]
  ],
