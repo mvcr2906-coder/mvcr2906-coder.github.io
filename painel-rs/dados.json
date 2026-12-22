@@ -1,5 +1,5 @@
 {
- "atualizado": "21/12/2026 10:34",
+ "atualizado": "22/12/2026 07:51",
  "inicio": "28/11/2026",
  "vendas": 5,
  "veiculando": true,
@@ -190,32 +190,39 @@
   ],
   [
    "21/12",
-   0,
-   0,
-   0,
-   0
+   145.31,
+   125,
+   216,
+   72
+  ],
+  [
+   "22/12",
+   59.79,
+   32,
+   67,
+   17
   ]
  ],
  "total": {
-  "gasto": 1976.63,
-  "impressoes": 153591,
-  "alcance": 66193,
-  "cliquesLink": 2139,
-  "cliques": 4062,
-  "conversas": 911
+  "gasto": 2181.73,
+  "impressoes": 162175,
+  "alcance": 68412,
+  "cliquesLink": 2296,
+  "cliques": 4345,
+  "conversas": 1000
  },
  "anuncios": [
   [
    "AD26 · Reels 31/07",
-   380.89,
-   241,
+   439.42,
+   270,
    "conversas",
    1
   ],
   [
    "AD00 · Reels (mais visto)",
-   258.38,
-   157,
+   404.95,
+   217,
    "conversas",
    1
   ],
