@@ -80,7 +80,7 @@ h1,h2,h3,p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:poi
 @media(max-width:560px){.c{flex-basis:100%}}
 </style>
 <main class="w" id="main">
-<div class="av" id="av"><h2>Quem merece a coroa?</h2><p>Toque em votar no seu casal favorito. Cada celular vota uma vez.</p></div>
+<div class="av" id="av"><h2>Quem merece a coroa?</h2><p>Toque em votar no seu casal favorito. Cada celular vota uma vez, com verificação contra robôs.</p></div>
 <section class="meu" id="meu" hidden aria-live="polite"><div><span>Seu voto foi para</span><b id="meuN"></b></div><a class="b" id="zap" href="#">Chamar no WhatsApp</a></section>
 <section class="lista" id="lista" aria-label="Casais"></section>
 </main>
@@ -98,6 +98,18 @@ dialog img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 dialog .d{padding:8px 20px 24px;text-align:center}
 dialog h2{font-size:25px;font-weight:900;line-height:1.15;text-wrap:balance}
 dialog p{color:var(--mute);margin:8px 0 18px}
+dialog{max-height:100dvh;overflow:auto}
+dialog #dF{aspect-ratio:16/9;object-position:50% 22%}
+dialog p{margin:6px 0 14px}
+.cap{position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(60% 90% at 50% 45%,#ffa42e,#ff7a0a 45%,#e65300);aspect-ratio:2/1;user-select:none;-webkit-user-select:none}
+.cap .f{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:fill}
+.cap .k{position:absolute;left:0;width:23.125%;height:auto;aspect-ratio:900/486;filter:drop-shadow(0 4px 5px #6a1c00aa);z-index:1;pointer-events:none}
+.cap .esp{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:#fff;background:#0f080499}.cap .esp[hidden]{display:none}
+#cS{-webkit-appearance:none;appearance:none;width:100%;height:56px;margin:10px 0 14px;border-radius:16px;background:#2d180c;display:block;cursor:grab;touch-action:pan-y;padding:4px}
+#cS:active{cursor:grabbing}
+#cS::-webkit-slider-thumb{-webkit-appearance:none;width:70px;height:48px;border-radius:13px;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a0a02' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E") center/26px no-repeat}
+#cS::-moz-range-thumb{width:70px;height:48px;border:0;border-radius:13px;background:var(--gold)}
+dialog .b[disabled]{opacity:.45;cursor:not-allowed}
 dialog .b{width:100%}dialog .b+.b{margin-top:10px}
 @media(min-width:560px){dialog{border-radius:26px;margin:auto}}
 .t{position:fixed;left:18px;right:18px;bottom:20px;margin:auto;width:fit-content;max-width:calc(100% - 36px);background:#fff6ec;color:var(--dk);font-weight:700;padding:13px 18px;border-radius:14px;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;z-index:9}
@@ -113,7 +125,7 @@ dialog .b{width:100%}dialog .b+.b{margin-top:10px}
 <p class="pe">Para contar um voto por celular, guardamos só o seu voto e um código do aparelho e da rede. Não pedimos nome nem telefone.</p>
 </div></footer>
 
-<dialog id="dlg" aria-labelledby="dN"><img id="dF" alt=""><div class="d"><h2 id="dN"></h2><p>Depois de confirmar, o voto não pode ser trocado.</p><button class="b" id="dS">Confirmar voto</button><button class="b g" id="dV">Voltar</button></div></dialog>
+<dialog id="dlg" aria-labelledby="dN"><img id="dF" alt=""><div class="d"><h2 id="dN"></h2><p>Arraste a coroa até o encaixe para confirmar. O voto não pode ser trocado.</p><div class="cap"><img class="f" id="cF" alt=""><img class="k" id="cK" src="img/coroa.webp" alt=""><span class="esp" id="cE">Carregando verificação</span></div><input type="range" id="cS" min="0" max="246" step="1" value="0" aria-label="Arraste a coroa até o encaixe"><button class="b" id="dS" disabled>Confirmar voto</button><button class="b g" id="dV">Voltar</button></div></dialog>
 <div class="t" id="t" role="status"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
@@ -143,22 +155,34 @@ const pinta=(meu,aberta=true)=>{
  const [h,p]=$('av').children;
  if(meu){$('meuN').textContent=nome(meu);$('zap').href='https://wa.me/?text='+encodeURIComponent('Votei em *'+nome(meu)+'* para Rei e Rainha da Virada da OChurch! Vote também: '+LINK);h.textContent='Voto confirmado';p.textContent=aberta?'Agora chame mais gente para votar.':'A votação foi encerrada. Obrigado por participar.'}
  else if(!aberta){h.textContent='Votação encerrada';p.textContent='Obrigado a todos que participaram.'}
- else{h.textContent='Quem merece a coroa?';p.textContent='Toque em votar no seu casal favorito. Cada celular vota uma vez.'}
+ else{h.textContent='Quem merece a coroa?';p.textContent='Toque em votar no seu casal favorito. Cada celular vota uma vez, com verificação contra robôs.'}
 };
 pinta(mem.get('virada_voto'));
 api({acao:'status'}).then(r=>{if(r&&r.ok){mem.set('virada_voto',r.meu);pinta(r.meu,r.aberta)}}).catch(()=>{});
 
+// captcha: o servidor sorteia o encaixe e confere; o aparelho resolve uma conta enquanto a pessoa arrasta
+const fp=(()=>{let s=[screen.width,screen.height,devicePixelRatio,navigator.hardwareConcurrency,navigator.language,new Date().getTimezoneOffset()].join('|');try{const c=document.createElement('canvas'),x=c.getContext('2d');x.font='18px Montserrat,Arial';x.fillText('OChurch 2027 \u{1F451}',2,20);s+=c.toDataURL()}catch(e){}let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return h.toString(36)})();
+const trab=`onmessage=e=>{const{id,bits}=e.data,K=[],H=[],q={};let n=2,c=0;while(c<64){if(!q[n]){for(let i=n*n;i<312;i+=n)q[i]=1;if(c<8)H[c]=Math.pow(n,.5)*4294967296|0;K[c++]=Math.pow(n,1/3)*4294967296|0}n++}const r=(x,n)=>x>>>n|x<<32-n,w=new Int32Array(64);const sha=s=>{const L=s.length,b=new Uint8Array(L+9+63&~63);for(let i=0;i<L;i++)b[i]=s.charCodeAt(i);b[L]=128;const t=L*8,B=b.length;b[B-1]=t;b[B-2]=t>>>8;let h=H.slice();for(let o=0;o<B;o+=64){let[a,x,y,d,e,f,g,k]=h;for(let i=0;i<64;i++){w[i]=i<16?b[o+i*4]<<24|b[o+i*4+1]<<16|b[o+i*4+2]<<8|b[o+i*4+3]:(r(w[i-2],17)^r(w[i-2],19)^w[i-2]>>>10)+w[i-7]+(r(w[i-15],7)^r(w[i-15],18)^w[i-15]>>>3)+w[i-16]|0;const t=k+(r(e,6)^r(e,11)^r(e,25))+(e&f^~e&g)+K[i]+w[i]|0,u=(r(a,2)^r(a,13)^r(a,22))+(a&x^a&y^x&y)|0;k=g;g=f;f=e;e=d+t|0;d=y;y=x;x=a;a=t+u|0}h=[a,x,y,d,e,f,g,k].map((v,i)=>v+h[i]|0)}return h[0]>>>0};let i=0;while(sha(id+':'+i)>>>32-bits)i++;postMessage(i)}`;
+let cap=null,wk=null;
+const novo=async()=>{cap=null;$('dS').disabled=true;$('cS').value=0;$('cS').disabled=true;$('cK').style.left='0';$('cE').hidden=false;$('cE').textContent='Carregando verificação';if(wk)wk.terminate();
+ try{const r=await api({acao:'desafio'});
+  if(!r.ok){if(r.erro==='ja_votou'){mem.set('virada_voto',r.meu);$('dlg').close();pinta(r.meu);toast('Este celular já votou em '+nome(r.meu)+'.')}else if(r.erro==='fechada'){$('dlg').close();pinta(null,false);toast('A votação já foi encerrada.')}else $('cE').textContent=r.erro==='limite'?'Muitas tentativas nesta rede. Espere 10 minutos ou use os dados do celular':'Não carregou. Feche e tente de novo';return}
+  $('cF').src='data:image/png;base64,'+r.img;$('cK').style.top=r.y/160*100+'%';$('cE').hidden=true;$('cS').disabled=false;cap={id:r.id};
+  cap.n=new Promise((ok,no)=>{wk=new Worker(URL.createObjectURL(new Blob([trab],{type:'text/javascript'})));wk.onmessage=e=>ok(e.data);wk.onerror=no;wk.postMessage({id:r.id,bits:r.bits})})}
+ catch(e){$('cE').textContent='Sem conexão. Feche e tente de novo'}};
+$('cS').oninput=()=>{$('cK').style.left=$('cS').value/320*100+'%';$('dS').disabled=!cap||+$('cS').value<20};
+
 let sel=null;
-$('lista').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;sel=b.dataset.v;$('dF').src=`img/${sel}.jpg`;$('dN').textContent='Votar em '+nome(sel)+'?';$('dlg').showModal()};
+$('lista').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;sel=b.dataset.v;$('dF').src=`img/${sel}.jpg`;$('dN').textContent='Votar em '+nome(sel)+'?';$('dlg').showModal();$('dlg').scrollTop=0;novo()};
 $('dV').onclick=()=>$('dlg').close();
 $('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 $('dS').onclick=async()=>{const b=$('dS');b.disabled=true;b.textContent='Enviando voto';
- try{const r=await api({acao:'votar',casal:sel});
+ try{const r=await api({acao:'votar',casal:sel,fp,c:{id:cap.id,x:+$('cS').value,n:await cap.n}});
   if(r.ok||r.erro==='ja_votou'){mem.set('virada_voto',r.meu);$('dlg').close();pinta(r.meu);$('av').scrollIntoView({block:'start'});if(r.ok)confete();else toast('Este celular já votou em '+nome(r.meu)+'.')}
   else if(r.erro==='fechada'){$('dlg').close();pinta(null,false);toast('A votação já foi encerrada.')}
-  else toast('Não deu para registrar. Tente de novo.')}
- catch(e){toast('Sem conexão com a votação. Tente de novo.')}
- b.disabled=false;b.textContent='Confirmar voto'};
+  else{toast(r.erro==='captcha'?'A coroa não encaixou. Tente de novo.':'Não deu para registrar. Tente de novo.');b.textContent='Confirmar voto';await novo();return}}
+ catch(e){toast('Sem conexão com a votação. Tente de novo.');b.disabled=false}
+ b.textContent='Confirmar voto'};
 
 function confete(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=$('fx'),x=c.getContext('2d'),k=Math.min(2,devicePixelRatio||1),W=c.width=innerWidth*k,H=c.height=innerHeight*k,cor=['#ff7a0a','#ffce6e','#ffffff','#e65300','#ffa42e'];
  const p=Array.from({length:130},(_,i)=>({x:W/2+(Math.random()-.5)*W*.5,y:H*.42,vx:(Math.random()-.5)*15*k,vy:(-8-Math.random()*13)*k,r:(4+Math.random()*6)*k,a:Math.random()*6,s:(Math.random()-.5)*.3,c:cor[i%5]}));let n=0;

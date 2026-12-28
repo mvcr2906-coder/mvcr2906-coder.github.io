@@ -22,6 +22,7 @@ header{background:linear-gradient(100deg,#d94600,#ff7a0a);padding:18px 0;color:#
 .r img{width:84px;height:63px;object-fit:cover;border-radius:10px;display:block}.r b{font-weight:800;font-size:17px;line-height:1.2;display:block}
 .bar{height:10px;border-radius:9px;background:#3a2010;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--or);transition:width .5s}.r:first-child .bar i{background:var(--gold)}
 .n{text-align:end;font-size:24px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}.n small{display:block;font-size:14px;font-weight:600;color:var(--mute)}
+.cf{background:#26140a;border-radius:14px;padding:14px 16px;font-size:15px;margin-top:16px}
 .ac{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:22px 0 12px}.no{color:var(--mute);font-size:15px;padding-bottom:50px}
 #rev{position:fixed;inset:0;background:radial-gradient(80% 80% at 50% 40%,#ff8a14,#e65300 55%,#8f2700);display:grid;place-items:center;text-align:center;color:#fff;overflow:auto;padding:24px;z-index:5}
 #rev .num{font-size:min(46vw,46vh);font-weight:900;line-height:1}#rev img{width:min(860px,88vw,82vh);border-radius:28px;display:block;margin:18px auto;box-shadow:0 30px 80px #4a1200}#rev h2{font-size:clamp(38px,8vw,96px);font-weight:900;line-height:1;letter-spacing:-.02em}#rev p{font-size:clamp(18px,2.6vw,30px);font-weight:700}
@@ -36,6 +37,7 @@ header{background:linear-gradient(100deg,#d94600,#ff7a0a);padding:18px 0;color:#
 <div id="pn" hidden>
 <div class="tot"><p><strong id="tt">0</strong><span id="tl">votos</span></p><span class="st" id="st"></span></div>
 <div id="ls"></div>
+<p class="cf" id="cf"></p>
 <div class="ac"><button class="b" id="bR">Revelar vencedores na tela</button><button class="b g" id="bA"></button><button class="b g" id="bZ">Zerar votos</button></div>
 <p class="no">Atualiza sozinho a cada 5 segundos. O público não vê a contagem.</p>
 </div>
@@ -49,7 +51,7 @@ let pin='';try{pin=sessionStorage.getItem('virada_pin')||''}catch(e){}
 let D=null,h=null;
 const api=o=>fetch(API,{method:'POST',body:new URLSearchParams({d:JSON.stringify({...o,pin})})}).then(r=>r.json());
 const ver=async()=>{const r=await api({acao:'resultado'});if(!r.ok)return r;D=r;$('lg').hidden=true;$('pn').hidden=false;$('tt').textContent=r.total;$('tl').textContent=r.total===1?'voto':'votos';$('st').textContent=r.aberta?'Votação aberta':'Votação encerrada';$('bA').textContent=r.aberta?'Encerrar votação':'Reabrir votação';
- $('ls').innerHTML=r.lista.map(c=>{const p=r.total?Math.round(c.votos/r.total*100):0;return`<div class="r"><img src="../img/${esc(c.id)}.jpg" alt=""><div><b>${esc(c.nome)}</b><div class="bar"><i style="width:${p}%"></i></div></div><div class="n">${Number(c.votos)}<small>${p}%</small></div></div>`}).join('');return r};
+ $('ls').innerHTML=r.lista.map(c=>{const p=r.total?Math.round(c.votos/r.total*100):0;return`<div class="r"><img src="../img/${esc(c.id)}.jpg" alt=""><div><b>${esc(c.nome)}</b><div class="bar"><i style="width:${p}%"></i></div></div><div class="n">${Number(c.votos)}<small>${p}%</small></div></div>`}).join('');$('cf').textContent='Todos os votos acima passaram pelo captcha. '+(r.repetidos?r.repetidos+(r.repetidos>1?' votos vieram':' voto veio')+' de aparelho igual na mesma rede: pode ser alguém repetindo ou só dois celulares do mesmo modelo.':'Nenhum voto parece repetido.')+(r.barrados?' Tentativas barradas nos últimos minutos: '+r.barrados+'.':'');return r};
 const roda=()=>{clearInterval(h);h=setInterval(()=>{if(!document.hidden)ver().catch(()=>{})},5000)};
 $('lg').onsubmit=async e=>{e.preventDefault();pin=$('pin').value.trim();$('er').textContent='';try{const r=await ver();if(r.ok){try{sessionStorage.setItem('virada_pin',pin)}catch(e){}roda()}else $('er').textContent='Código errado. Confira e tente de novo.'}catch(e){$('er').textContent='Sem conexão. Tente de novo.'}};
 if(pin)ver().then(r=>r.ok&&roda()).catch(()=>{});
