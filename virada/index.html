@@ -158,7 +158,7 @@ $('raios').innerHTML=Array.from({length:20},(_,i)=>{const a=i*Math.PI/10,c=Math.
 const alvo=new Date('2027-01-01T00:00:00-03:00').getTime();
 const tic=()=>{const s=Math.floor((alvo-Date.now())/1000);if(s<=0){$('conta').textContent='Feliz 2027!';return}const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),z=n=>String(n).padStart(2,'0');$('conta').innerHTML=`Faltam <b>${d?d+(d>1?' dias ':' dia '):''}${z(h)}h ${z(m)}min ${z(s%60)}s</b>`};tic();setInterval(tic,1000);
 
-const card=([id,n],i)=>`<button class="p" role="radio" aria-checked="false" data-id="${id}"><img class="f" src="img/${id}.jpg" width="720" height="960" alt=""${i>3?' loading="lazy"':''}><span class="s">Escolhido</span><b>${n}</b></button>`;
+const card=([id,n],i)=>`<button class="p" role="radio" aria-checked="false" data-id="${id}"><img class="f" src="img/${id}.jpg" width="720" height="960" alt=""${i>3?' loading="lazy"':''}><span class="s" aria-hidden="true">Escolhido</span><b>${n}</b></button>`;
 $('gR').innerHTML=REIS.map(card).join('');$('gQ').innerHTML=RAINHAS.map(card).join('').replaceAll('Escolhido','Escolhida');
 const E={R:null,Q:null},LI={R:REIS,Q:RAINHAS};
 const vulto=q=>`<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="400" fill="#c94700"/><circle cx="150" cy="150" r="150" fill="#ff8a1e" opacity=".55"/><g fill="#1b0b04">${q==='R'?'<ellipse cx="150" cy="160" rx="58" ry="68"/><path d="M20 400c0-100 50-140 105-150v-40h50v40c55 10 105 50 105 150z"/>':'<path d="M75 235c22-10 17-50 17-88 0-48 26-74 58-74s58 26 58 74c0 38-5 78 17 88-12 12-32 12-46 4v12c50 14 92 50 96 149H25c4-99 46-135 96-149v-12c-14 8-34 8-46-4z"/>'}</g></svg>`;
