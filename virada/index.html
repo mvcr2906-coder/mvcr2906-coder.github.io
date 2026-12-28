@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rei e Rainha da Virada | OChurch</title>
+<meta name="description" content="Vote no casal que vai ser coroado na virada de 2026 para 2027 da OChurch.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rei e Rainha da Virada | OChurch">
+<meta property="og:description" content="Escolha o casal que vai ser coroado na virada de 2026 para 2027. Toque e vote.">
+<meta property="og:image" content="https://mvcr2906-coder.github.io/virada/img/capa.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://mvcr2906-coder.github.io/virada/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f36a00">
+<link rel="icon" href="img/icone.png"><link rel="apple-touch-icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b0d05;--card:#0f0804;--ink:#fff6ec;--mute:#d8bfa8;--or:#ff7a0a;--or2:#d94600;--gold:#ffce6e;--dk:#1a0a02}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+.w{max-width:1120px;margin:0 auto;padding:0 18px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.b{min-height:50px;padding:0 24px;border:0;border-radius:14px;background:var(--or);color:var(--dk);font-weight:800;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;transition:transform .15s,background .15s}
+.b:hover{background:#ff8d2b}.b:active{transform:scale(.97)}.b[disabled]{opacity:.6;cursor:wait}
+.b.g{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px #5a3a24}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:relative;overflow:hidden;background:radial-gradient(70% 62% at 50% 34%,#ffa42e 0%,#ff7a0a 38%,#e65300 68%,#bf3a00 100%);text-align:center;padding:20px 0 74px}
+.top::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-62px;height:100px;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0}
+.sol{position:absolute;left:50%;top:-52px;width:560px;height:560px;margin-left:-280px;opacity:.5;animation:g 90s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+.top>.w{position:relative;z-index:1}
+.logo{font-size:23px;letter-spacing:.02em;font-weight:400;color:#fff;line-height:1}.logo b{font-weight:900}
+.coroa{display:block;width:min(272px,68vw);height:auto;margin:26px auto 14px;filter:drop-shadow(0 20px 22px #6a1c00aa);animation:f 5s ease-in-out infinite}
+@keyframes f{50%{transform:translateY(-7px)}}
+.top h1,.top .de,.conta{position:relative;z-index:1}
+.top h1{font-weight:900;font-size:clamp(38px,11vw,68px);line-height:.98;letter-spacing:-.025em;color:#fff;text-wrap:balance;text-shadow:0 2px 18px #8a2a0066}
+.top .de{font-weight:700;font-size:18px;color:#fff;margin-top:12px}
+.conta{display:inline-block;margin-top:16px;background:var(--dk);color:#fff;border-radius:99px;padding:10px 18px;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.conta b{color:var(--gold);font-weight:800}
+@media(min-width:760px){.top{padding-bottom:92px}.coroa{width:330px}.sol{width:760px;height:760px;margin-left:-380px;top:-110px}}
+</style>
+<header class="top">
+<svg class="sol" viewBox="-100 -100 200 200" aria-hidden="true"><g id="raios" stroke="#ffd59a" stroke-width="4.6" stroke-linecap="round"></g><circle r="41" fill="#ffc67a" opacity=".75"/></svg>
+<div class="w">
+<p class="logo" aria-label="OChurch"><b>OC</b>HURCH</p>
+<img class="coroa" src="img/coroa.webp" width="900" height="486" alt="">
+<h1>Rei e Rainha da Virada</h1>
+<p class="de">2026 para 2027</p>
+<p class="conta" id="conta">Vem aí 2027</p>
+</div>
+</header>
+
+<style>
+.av{padding:4px 0 22px;text-align:center}
+.av h2{font-size:26px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+.av p{color:var(--mute);margin-top:8px}
+.meu{margin:0 auto 26px;max-width:640px;background:linear-gradient(120deg,#e65300,#ff7a0a);color:#fff;border-radius:20px;padding:20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.meu[hidden]{display:none}
+.meu div{flex:1 1 230px}.meu b{display:block;font-size:22px;font-weight:900;line-height:1.15}.meu span{font-weight:600}
+.meu .b{background:var(--dk);color:#fff;flex:1 0 220px}
+.lista{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
+.c{flex:0 1 346px;background:var(--card);border-radius:22px;overflow:hidden;position:relative;box-shadow:0 16px 34px -18px #000}
+.c img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.c .p{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:8px 18px 18px;min-height:76px}
+.c h3{font-size:21px;font-weight:800;line-height:1.15;text-wrap:balance}
+.c .b{flex:none}
+.c.eu{box-shadow:0 0 0 3px var(--gold),0 20px 50px -14px #ff7a0a88}
+.selo{display:none;position:absolute;top:14px;left:14px;background:var(--gold);color:var(--dk);font-weight:800;font-size:14px;padding:6px 13px;border-radius:99px}
+.c.eu .selo{display:block}
+.fim .c .b{display:none}
+@media(max-width:560px){.c{flex-basis:100%}}
+</style>
+<main class="w" id="main">
+<div class="av" id="av"><h2>Quem merece a coroa?</h2><p>Toque em votar no seu casal favorito. Cada celular vota uma vez.</p></div>
+<section class="meu" id="meu" hidden aria-live="polite"><div><span>Seu voto foi para</span><b id="meuN"></b></div><a class="b" id="zap" href="#">Chamar no WhatsApp</a></section>
+<section class="lista" id="lista" aria-label="Casais"></section>
+</main>
+
+<style>
+.mais{margin-top:54px;padding:44px 0 34px;background:var(--card)}
+.mais h2{font-size:24px;font-weight:800;margin-bottom:16px}
+.l{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#26140a;border-radius:16px;padding:17px 18px;text-decoration:none;margin-bottom:12px;transition:background .15s}
+.l:hover{background:#3a1f0e}.l b{display:block;font-weight:800;font-size:17px}.l span{color:var(--mute);font-size:15px}.l svg{flex:none;width:22px;color:var(--or)}
+.pe{color:#b99c84;font-size:14px;margin-top:26px}
+@media(min-width:760px){.ls{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(440px,100%);max-width:100%;border-radius:26px 26px 0 0;margin:auto auto 0;overflow:hidden}
+dialog::backdrop{background:#0a0401cc}
+dialog img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+dialog .d{padding:8px 20px 24px;text-align:center}
+dialog h2{font-size:25px;font-weight:900;line-height:1.15;text-wrap:balance}
+dialog p{color:var(--mute);margin:8px 0 18px}
+dialog .b{width:100%}dialog .b+.b{margin-top:10px}
+@media(min-width:560px){dialog{border-radius:26px;margin:auto}}
+.t{position:fixed;left:18px;right:18px;bottom:20px;margin:auto;width:fit-content;max-width:calc(100% - 36px);background:#fff6ec;color:var(--dk);font-weight:700;padding:13px 18px;border-radius:14px;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;z-index:9}
+.t.on{opacity:1;transform:none}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+</style>
+<footer class="mais"><div class="w">
+<h2>Mais da OChurch</h2>
+<div class="ls">
+<a class="l" href="https://encontro.ochurch.com.br"><span><b>Encontro com Deus</b>22 a 24 de janeiro. Faça sua inscrição</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="l" href="https://ochurch.com.br"><span><b>Site da OChurch</b>Cultos, eventos e como chegar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+<p class="pe">Para contar um voto por celular, guardamos só o seu voto e um código do aparelho e da rede. Não pedimos nome nem telefone.</p>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dN"><img id="dF" alt=""><div class="d"><h2 id="dN"></h2><p>Depois de confirmar, o voto não pode ser trocado.</p><button class="b" id="dS">Confirmar voto</button><button class="b g" id="dV">Voltar</button></div></dialog>
+<div class="t" id="t" role="status"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+{
+const API='https://n8n-er1i.srv2124444.hstgr.cloud/webhook/virada-api',LINK='https://mvcr2906-coder.github.io/virada/';
+const CASAIS=[['c1','Aly e Davi'],['c2','Hellen e Natanael'],['c3','Hellen e Kauan'],['c4','Danyara e Airton'],['c5','Thiago e Sara'],['c6','Vanessa e Davi'],['c7','Lana e Diego'],['c8','Kauan e Endy']];
+const $=i=>document.getElementById(i),nome=id=>(CASAIS.find(c=>c[0]===id)||[])[1];
+const mem={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const ck=()=>(document.cookie.match(/(?:^|; )virada=([\w-]+)/)||[])[1];
+let disp=mem.get('virada_id')||ck();
+if(!disp)disp='v'+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)+Math.random().toString(36).slice(2,12));
+mem.set('virada_id',disp);document.cookie='virada='+disp+';max-age=7776000;path=/;samesite=lax';
+const api=async o=>{const a=new AbortController(),h=setTimeout(()=>a.abort(),15000);try{const r=await fetch(API,{method:'POST',body:new URLSearchParams({d:JSON.stringify({...o,disp})}),signal:a.signal});return await r.json()}finally{clearTimeout(h)}};
+const toast=m=>{$('t').textContent=m;$('t').classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>$('t').classList.remove('on'),3600)};
+
+$('raios').innerHTML=Array.from({length:20},(_,i)=>{const a=i*Math.PI/10,c=Math.cos(a),s=Math.sin(a),f=i%2?84:96;return`<line x1="${c*52}" y1="${s*52}" x2="${c*f}" y2="${s*f}"/>`}).join('');
+$('lista').innerHTML=CASAIS.map(([id,n],i)=>`<article class="c" id="${id}"><img src="img/${id}.jpg" width="1080" height="810" alt="${n}"${i>1?' loading="lazy"':''}><span class="selo">Seu voto</span><div class="p"><h3>${n}</h3><button class="b" data-v="${id}" aria-label="Votar em ${n}">Votar</button></div></article>`).join('');
+
+const alvo=new Date('2027-01-01T00:00:00-03:00').getTime();
+const tic=()=>{const s=Math.floor((alvo-Date.now())/1000);if(s<=0){$('conta').textContent='Feliz 2027!';return}const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),z=n=>String(n).padStart(2,'0');$('conta').innerHTML=`Faltam <b>${d?d+(d>1?' dias ':' dia '):''}${z(h)}h ${z(m)}min ${z(s%60)}s</b>`};
+tic();setInterval(tic,1000);
+
+const pinta=(meu,aberta=true)=>{
+ document.querySelectorAll('.c').forEach(c=>c.classList.toggle('eu',c.id===meu));
+ $('main').classList.toggle('fim',!!meu||!aberta);$('meu').hidden=!meu;
+ const [h,p]=$('av').children;
+ if(meu){$('meuN').textContent=nome(meu);$('zap').href='https://wa.me/?text='+encodeURIComponent('Votei em *'+nome(meu)+'* para Rei e Rainha da Virada da OChurch! Vote também: '+LINK);h.textContent='Voto confirmado';p.textContent=aberta?'Agora chame mais gente para votar.':'A votação foi encerrada. Obrigado por participar.'}
+ else if(!aberta){h.textContent='Votação encerrada';p.textContent='Obrigado a todos que participaram.'}
+ else{h.textContent='Quem merece a coroa?';p.textContent='Toque em votar no seu casal favorito. Cada celular vota uma vez.'}
+};
+pinta(mem.get('virada_voto'));
+api({acao:'status'}).then(r=>{if(r&&r.ok){mem.set('virada_voto',r.meu);pinta(r.meu,r.aberta)}}).catch(()=>{});
+
+let sel=null;
+$('lista').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;sel=b.dataset.v;$('dF').src=`img/${sel}.jpg`;$('dN').textContent='Votar em '+nome(sel)+'?';$('dlg').showModal()};
+$('dV').onclick=()=>$('dlg').close();
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+$('dS').onclick=async()=>{const b=$('dS');b.disabled=true;b.textContent='Enviando voto';
+ try{const r=await api({acao:'votar',casal:sel});
+  if(r.ok||r.erro==='ja_votou'){mem.set('virada_voto',r.meu);$('dlg').close();pinta(r.meu);$('av').scrollIntoView({block:'start'});if(r.ok)confete();else toast('Este celular já votou em '+nome(r.meu)+'.')}
+  else if(r.erro==='fechada'){$('dlg').close();pinta(null,false);toast('A votação já foi encerrada.')}
+  else toast('Não deu para registrar. Tente de novo.')}
+ catch(e){toast('Sem conexão com a votação. Tente de novo.')}
+ b.disabled=false;b.textContent='Confirmar voto'};
+
+function confete(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=$('fx'),x=c.getContext('2d'),k=Math.min(2,devicePixelRatio||1),W=c.width=innerWidth*k,H=c.height=innerHeight*k,cor=['#ff7a0a','#ffce6e','#ffffff','#e65300','#ffa42e'];
+ const p=Array.from({length:130},(_,i)=>({x:W/2+(Math.random()-.5)*W*.5,y:H*.42,vx:(Math.random()-.5)*15*k,vy:(-8-Math.random()*13)*k,r:(4+Math.random()*6)*k,a:Math.random()*6,s:(Math.random()-.5)*.3,c:cor[i%5]}));let n=0;
+ (function f(){x.clearRect(0,0,W,H);p.forEach(q=>{q.vy+=.36*k;q.vx*=.99;q.x+=q.vx;q.y+=q.vy;q.a+=q.s;x.save();x.translate(q.x,q.y);x.rotate(q.a);x.scale(1,Math.cos(q.a*1.7));x.fillStyle=q.c;x.fillRect(-q.r,-q.r/2,q.r*2,q.r);x.restore()});if(++n<190)requestAnimationFrame(f);else x.clearRect(0,0,W,H)})()}
+}
+</script>
+</body>
+</html>

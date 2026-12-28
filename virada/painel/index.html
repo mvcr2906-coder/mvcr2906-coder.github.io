@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel da votação | OChurch</title>
+<link rel="icon" href="../img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b0d05;--card:#0f0804;--ink:#fff6ec;--mute:#d8bfa8;--or:#ff7a0a;--gold:#ffce6e;--dk:#1a0a02}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Montserrat,system-ui,sans-serif}
+h1,h2,p{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.w{max-width:820px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(100deg,#d94600,#ff7a0a);padding:18px 0;color:#fff}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:21px;line-height:1}.logo b{font-weight:900}header h1{font-size:16px;font-weight:700}
+.b{min-height:50px;padding:0 20px;border:0;border-radius:14px;background:var(--or);color:var(--dk);font-weight:800}.b.g{background:#2d180c;color:var(--ink)}.b.r{background:#5c140b;color:#fff}
+.lg{max-width:380px;margin:60px auto;text-align:center}.lg h2{font-size:26px;font-weight:900}.lg p{color:var(--mute);margin:8px 0 18px}.lg input{width:100%;min-height:54px;border-radius:14px;border:2px solid #5a3a24;background:var(--card);padding:0 16px;font-size:18px;text-align:center;font-weight:700;letter-spacing:.06em}.lg .b{width:100%;margin-top:12px}
+.tot{display:flex;justify-content:space-between;align-items:end;gap:14px;padding:28px 0 20px}.tot strong{display:block;font-size:64px;font-weight:900;line-height:.95;font-variant-numeric:tabular-nums}.tot span{color:var(--mute);font-weight:600}.st{font-weight:800!important;color:var(--gold)!important;text-align:end}
+.r{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:10px 16px 10px 10px;margin-bottom:10px}
+.r img{width:84px;height:63px;object-fit:cover;border-radius:10px;display:block}.r b{font-weight:800;font-size:17px;line-height:1.2;display:block}
+.bar{height:10px;border-radius:9px;background:#3a2010;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--or);transition:width .5s}.r:first-child .bar i{background:var(--gold)}
+.n{text-align:end;font-size:24px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}.n small{display:block;font-size:14px;font-weight:600;color:var(--mute)}
+.ac{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:22px 0 12px}.no{color:var(--mute);font-size:15px;padding-bottom:50px}
+#rev{position:fixed;inset:0;background:radial-gradient(80% 80% at 50% 40%,#ff8a14,#e65300 55%,#8f2700);display:grid;place-items:center;text-align:center;color:#fff;overflow:auto;padding:24px;z-index:5}
+#rev .num{font-size:min(46vw,46vh);font-weight:900;line-height:1}#rev img{width:min(860px,88vw,82vh);border-radius:28px;display:block;margin:18px auto;box-shadow:0 30px 80px #4a1200}#rev h2{font-size:clamp(38px,8vw,96px);font-weight:900;line-height:1;letter-spacing:-.02em}#rev p{font-size:clamp(18px,2.6vw,30px);font-weight:700}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w"><p class="logo" aria-label="OChurch"><b>OC</b>HURCH</p><h1>Painel da votação</h1></div></header>
+<main class="w">
+<form class="lg" id="lg"><h2>Entrar no painel</h2><p>Digite o código da organização.</p><input id="pin" aria-label="Código" autocomplete="off" autocapitalize="characters"><button class="b">Entrar</button><p id="er" role="alert"></p></form>
+<div id="pn" hidden>
+<div class="tot"><p><strong id="tt">0</strong><span id="tl">votos</span></p><span class="st" id="st"></span></div>
+<div id="ls"></div>
+<div class="ac"><button class="b" id="bR">Revelar vencedores na tela</button><button class="b g" id="bA"></button><button class="b g" id="bZ">Zerar votos</button></div>
+<p class="no">Atualiza sozinho a cada 5 segundos. O público não vê a contagem.</p>
+</div>
+</main>
+<div id="rev" hidden></div><canvas id="fx" aria-hidden="true"></canvas>
+<script>
+{
+const API='https://n8n-er1i.srv2124444.hstgr.cloud/webhook/virada-api',$=i=>document.getElementById(i);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let pin='';try{pin=sessionStorage.getItem('virada_pin')||''}catch(e){}
+let D=null,h=null;
+const api=o=>fetch(API,{method:'POST',body:new URLSearchParams({d:JSON.stringify({...o,pin})})}).then(r=>r.json());
+const ver=async()=>{const r=await api({acao:'resultado'});if(!r.ok)return r;D=r;$('lg').hidden=true;$('pn').hidden=false;$('tt').textContent=r.total;$('tl').textContent=r.total===1?'voto':'votos';$('st').textContent=r.aberta?'Votação aberta':'Votação encerrada';$('bA').textContent=r.aberta?'Encerrar votação':'Reabrir votação';
+ $('ls').innerHTML=r.lista.map(c=>{const p=r.total?Math.round(c.votos/r.total*100):0;return`<div class="r"><img src="../img/${esc(c.id)}.jpg" alt=""><div><b>${esc(c.nome)}</b><div class="bar"><i style="width:${p}%"></i></div></div><div class="n">${Number(c.votos)}<small>${p}%</small></div></div>`}).join('');return r};
+const roda=()=>{clearInterval(h);h=setInterval(()=>{if(!document.hidden)ver().catch(()=>{})},5000)};
+$('lg').onsubmit=async e=>{e.preventDefault();pin=$('pin').value.trim();$('er').textContent='';try{const r=await ver();if(r.ok){try{sessionStorage.setItem('virada_pin',pin)}catch(e){}roda()}else $('er').textContent='Código errado. Confira e tente de novo.'}catch(e){$('er').textContent='Sem conexão. Tente de novo.'}};
+if(pin)ver().then(r=>r.ok&&roda()).catch(()=>{});
+$('bA').onclick=async()=>{await api({acao:'config',aberta:!D.aberta});ver()};
+let z=0;$('bZ').onclick=async()=>{const b=$('bZ');if(!z){z=1;b.className='b r';b.textContent='Toque de novo para apagar tudo';setTimeout(()=>{z=0;b.className='b g';b.textContent='Zerar votos'},4000);return}z=0;await api({acao:'zerar'});b.className='b g';b.textContent='Zerar votos';ver()};
+$('bR').onclick=async()=>{await ver();const R=$('rev');if(!D.total){$('st').textContent='Ainda não há votos';return}const top=D.lista.filter(c=>c.votos===D.lista[0].votos);R.hidden=false;try{await document.documentElement.requestFullscreen()}catch(e){}
+ for(const n of[3,2,1]){R.innerHTML=`<div class="num">${n}</div>`;await new Promise(r=>setTimeout(r,1000))}
+ R.innerHTML='<div>'+(top.length>1?'<p>Deu empate</p>':'<p>Rei e Rainha da Virada 2027</p>')+top.map(c=>`<img src="../img/${esc(c.id)}.jpg" alt=""><h2>${esc(c.nome)}</h2>`).join('')+'</div>';conf()};
+$('rev').onclick=()=>{$('rev').hidden=true;if(document.fullscreenElement)document.exitFullscreen()};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('rev').hidden=true});
+function conf(){const c=$('fx'),x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,cor=['#ffce6e','#fff','#ff9a2e','#1a0a02'];const p=Array.from({length:260},(_,i)=>({x:Math.random()*W,y:-Math.random()*H,v:2+Math.random()*4,r:5+Math.random()*7,a:Math.random()*6,s:.05+Math.random()*.1,c:cor[i%4]}));let n=0;(function f(){x.clearRect(0,0,W,H);p.forEach(q=>{q.y+=q.v;q.a+=q.s;if(q.y>H&&n<600)q.y=-20;x.save();x.translate(q.x+Math.sin(q.a)*18,q.y);x.rotate(q.a);x.fillStyle=q.c;x.fillRect(-q.r,-q.r/2,q.r*2,q.r);x.restore()});if(++n<900&&!$('rev').hidden)requestAnimationFrame(f);else x.clearRect(0,0,W,H)})()}
+}
+</script>
+</body>
+</html>
