@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rei e Rainha da Virada | OChurch</title>
-<meta name="description" content="Vote no casal que vai ser coroado na virada de 2026 para 2027 da OChurch.">
+<meta name="description" content="Escolha o rei e a rainha que vão ser coroados na virada de 2026 para 2027 da OChurch.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rei e Rainha da Virada | OChurch">
-<meta property="og:description" content="Escolha o casal que vai ser coroado na virada de 2026 para 2027. Toque e vote.">
+<meta property="og:description" content="Escolha o rei e a rainha que vão ser coroados na virada de 2026 para 2027. Toque e vote.">
 <meta property="og:image" content="https://mvcr2906-coder.github.io/virada/img/capa.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://mvcr2906-coder.github.io/virada/">
@@ -60,29 +60,63 @@ h1,h2,h3,p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:poi
 </header>
 
 <style>
-.av{padding:4px 0 22px;text-align:center}
-.av h2{font-size:26px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
-.av p{color:var(--mute);margin-top:8px}
-.meu{margin:0 auto 26px;max-width:640px;background:linear-gradient(120deg,#e65300,#ff7a0a);color:#fff;border-radius:20px;padding:20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
-.meu[hidden]{display:none}
-.meu div{flex:1 1 230px}.meu b{display:block;font-size:22px;font-weight:900;line-height:1.15}.meu span{font-weight:600}
-.meu .b{background:var(--dk);color:#fff;flex:1 0 220px}
-.lista{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
-.c{flex:0 1 346px;background:var(--card);border-radius:22px;overflow:hidden;position:relative;box-shadow:0 16px 34px -18px #000}
-.c img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.c .p{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:8px 18px 18px;min-height:76px}
-.c h3{font-size:21px;font-weight:800;line-height:1.15;text-wrap:balance}
-.c .b{flex:none}
-.c.eu{box-shadow:0 0 0 3px var(--gold),0 20px 50px -14px #ff7a0a88}
-.selo{display:none;position:absolute;top:14px;left:14px;background:var(--gold);color:var(--dk);font-weight:800;font-size:14px;padding:6px 13px;border-radius:99px}
-.c.eu .selo{display:block}
-.fim .c .b{display:none}
-@media(max-width:560px){.c{flex-basis:100%}}
+.passo{padding:2px 0 40px;scroll-margin-top:22px}.passo[hidden]{display:none}
+.passo>h2{font-size:clamp(27px,7.4vw,36px);font-weight:900;line-height:1.08;letter-spacing:-.02em;text-align:center;text-wrap:balance}
+.passo>p{color:var(--mute);text-align:center;margin:8px auto 20px;max-width:46ch}
+.gr{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.p{flex:0 0 calc(50% - 6px);max-width:230px;position:relative;padding:0;border:0;border-radius:20px;overflow:hidden;background:var(--card);box-shadow:0 14px 28px -16px #000;transition:transform .18s,opacity .25s;text-align:center}
+.p img.f{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.p b{position:absolute;left:8px;right:8px;bottom:12px;font-weight:800;font-size:20px;line-height:1.1;text-shadow:0 2px 8px #000}
+.p::after{content:"";position:absolute;inset:0;border-radius:20px;box-shadow:inset 0 0 0 0 var(--gold);transition:box-shadow .18s;pointer-events:none}
+.p[aria-checked=true]::after,.ou[aria-checked=true]{box-shadow:inset 0 0 0 4px var(--gold)}
+.gr.tem .p:not([aria-checked=true]){opacity:.5}
+.p .s{position:absolute;top:10px;left:50%;transform:translateX(-50%) scale(.4);opacity:0;background:var(--gold);color:var(--dk);font-weight:800;font-size:14px;border-radius:99px;padding:5px 14px;transition:.25s cubic-bezier(.3,1.7,.5,1)}
+.p[aria-checked=true] .s{opacity:1;transform:translateX(-50%)}.p:active{transform:scale(.97)}
+.ou{width:100%;max-width:472px;margin:14px auto 0;display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 18px;border:0;border-radius:18px;background:#2d180c;text-align:start;font-weight:700;line-height:1.25}
+.ou svg{flex:none;width:26px;color:var(--or)}.ou small{display:block;color:var(--mute);font-weight:500;font-size:15px}
+.esc{max-width:472px;margin:10px auto 0;display:flex;gap:10px;flex-wrap:wrap}.esc[hidden]{display:none}.esc label{width:100%}
+label{font-weight:700;font-size:15px;display:block;margin-bottom:6px}
+input[type=text],input[type=tel]{width:100%;min-height:54px;border-radius:14px;border:2px solid #5a3a24;background:var(--card);color:var(--ink);padding:0 16px;font:600 17px Montserrat,sans-serif}
+input::placeholder{color:#a58a74;font-weight:500}input:focus{outline:none;border-color:var(--gold)}input[aria-invalid=true]{border-color:#ff6b57}
+.esc input{flex:1 1 180px}.esc .b{flex:0 0 auto}
+.par{position:relative;max-width:472px;margin:0 auto;border-radius:24px;overflow:hidden;background:var(--card);box-shadow:0 0 0 3px var(--gold),0 26px 60px -18px #ff7a0a99}
+.par .d{display:grid;grid-template-columns:1fr 1fr;position:relative}.par .d::after{content:"";position:absolute;left:50%;top:0;bottom:14%;width:3px;margin-left:-1.5px;background:linear-gradient(var(--gold) 70%,transparent)}
+.par .d>div{overflow:hidden;aspect-ratio:3/4}.par .d>div>*{display:block;width:100%;height:100%;object-fit:cover}
+.par .co{position:absolute;left:50%;bottom:3%;width:41%;height:auto;transform:translateX(-50%);filter:drop-shadow(0 10px 12px #000a);z-index:1}
+.par .n{display:grid;grid-template-columns:1fr 1fr;text-align:center;padding:2px 10px 18px}.par .n b{display:block;font-weight:900;font-size:22px;line-height:1.15;overflow-wrap:anywhere}.par .n span{color:var(--gold);font-weight:700;font-size:15px}
+.par.vai .d>div:first-child{animation:e1 .55s cubic-bezier(.2,.9,.3,1) both}.par.vai .d>div:last-child{animation:e2 .55s cubic-bezier(.2,.9,.3,1) both}.par.vai .co{animation:e3 .6s .4s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes e1{from{transform:translateX(-100%)}}@keyframes e2{from{transform:translateX(100%)}}@keyframes e3{from{transform:translate(-50%,-260%) rotate(-14deg);opacity:0}}
+.tr{display:flex;justify-content:center;gap:10px;margin:14px 0 26px}.tr .b{min-height:46px;font-size:15px;padding:0 18px}
+form{max-width:472px;margin:0 auto}form>div.i{margin-bottom:16px}.er{color:#ff9d8d;font-weight:600;font-size:15px;margin-top:6px}.er:empty{display:none}
+form h3{font-size:20px;font-weight:800;margin:24px 0 10px;line-height:1.2}form .b{width:100%;min-height:58px;font-size:18px}form .b[disabled]{opacity:.45;cursor:not-allowed}
+.cap{position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(60% 90% at 50% 45%,#ffa42e,#ff7a0a 45%,#e65300);aspect-ratio:2/1;user-select:none;-webkit-user-select:none}
+.cap .f{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:fill}
+.cap .k{position:absolute;left:0;width:23.125%;height:auto;aspect-ratio:900/486;filter:drop-shadow(0 4px 5px #6a1c00aa);z-index:1;pointer-events:none}
+.cap .esp{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:#fff;background:#0f080499}.cap .esp[hidden]{display:none}
+#cS{-webkit-appearance:none;appearance:none;width:100%;height:56px;margin:10px 0 14px;border-radius:16px;background:#2d180c;display:block;cursor:grab;touch-action:pan-y;padding:4px}
+#cS:active{cursor:grabbing}
+#cS::-webkit-slider-thumb{-webkit-appearance:none;width:70px;height:48px;border-radius:13px;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a0a02' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E") center/26px no-repeat}
+#cS::-moz-range-thumb{width:70px;height:48px;border:0;border-radius:13px;background:var(--gold)}
+
+.fimv{text-align:center;padding-bottom:10px}.fimv h2{font-size:clamp(40px,12vw,64px)!important;color:var(--gold)}.fimv>p{font-size:18px;color:var(--ink)!important;font-weight:600}
+.fimv .b{margin-top:22px}
 </style>
 <main class="w" id="main">
-<div class="av" id="av"><h2>Quem merece a coroa?</h2><p>Toque em votar no seu casal favorito. Cada celular vota uma vez, com verificação contra robôs.</p></div>
-<section class="meu" id="meu" hidden aria-live="polite"><div><span>Seu voto foi para</span><b id="meuN"></b></div><a class="b" id="zap" href="#">Chamar no WhatsApp</a></section>
-<section class="lista" id="lista" aria-label="Casais"></section>
+<section class="passo" id="sR"><h2>Escolha o rei</h2><p>Toque na foto dele. Se ele não estiver aqui, escreva o nome.</p><div class="gr" id="gR" role="radiogroup" aria-label="Reis"></div>
+<button class="ou" id="oR" role="radio" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg><span id="oRt">Meu rei não está na lista<small>Escrever o nome dele</small></span></button>
+<div class="esc" id="eR" hidden><label for="iR">Nome do rei</label><input type="text" id="iR" maxlength="40" autocomplete="off" placeholder="Nome e sobrenome"><button class="b" id="uR">Usar nome</button></div></section>
+<section class="passo" id="sQ" hidden><h2>Agora, a rainha</h2><p>Toque na foto dela. Se ela não estiver aqui, escreva o nome.</p><div class="gr" id="gQ" role="radiogroup" aria-label="Rainhas"></div>
+<button class="ou" id="oQ" role="radio" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg><span id="oQt">Minha rainha não está na lista<small>Escrever o nome dela</small></span></button>
+<div class="esc" id="eQ" hidden><label for="iQ">Nome da rainha</label><input type="text" id="iQ" maxlength="40" autocomplete="off" placeholder="Nome e sobrenome"><button class="b" id="uQ">Usar nome</button></div></section>
+<section class="passo" id="sC" hidden><h2>Este é o seu casal</h2><p>Confira e confirme o voto aqui embaixo.</p><div class="par" id="par"></div>
+<div class="tr"><button class="b g" id="tR">Trocar rei</button><button class="b g" id="tQ">Trocar rainha</button></div>
+<form id="fm" novalidate>
+<div class="i"><label for="nm">Seu nome e sobrenome</label><input type="text" id="nm" maxlength="60" autocomplete="name"><p class="er" id="nmE" role="alert"></p></div>
+<div class="i"><label for="fo">Seu WhatsApp</label><input type="tel" id="fo" inputmode="numeric" autocomplete="tel-national" placeholder="(62) 9 0000-0000"><p class="er" id="foE" role="alert"></p></div>
+<h3>Arraste a coroa até o encaixe</h3>
+<div class="cap"><img class="f" id="cF" alt=""><img class="k" id="cK" src="img/coroa.webp" alt=""><span class="esp" id="cE">Carregando verificação</span></div><input type="range" id="cS" min="0" max="246" step="1" value="0" aria-label="Arraste a coroa até o encaixe"><p class="er" id="cEr" role="alert"></p>
+<button class="b" id="ok">Confirmar voto</button></form></section>
+<section class="passo fimv" id="sF" hidden aria-live="polite"><h2 id="fT">Parabéns!</h2><p id="fP">Seu voto foi registrado.</p><div class="par" id="par2" hidden></div><a class="b" id="zap" href="#">Chamar mais gente para votar</a></section>
 </main>
 
 <style>
@@ -92,26 +126,6 @@ h1,h2,h3,p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:poi
 .l:hover{background:#3a1f0e}.l b{display:block;font-weight:800;font-size:17px}.l span{color:var(--mute);font-size:15px}.l svg{flex:none;width:22px;color:var(--or)}
 .pe{color:#b99c84;font-size:14px;margin-top:26px}
 @media(min-width:760px){.ls{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
-dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(440px,100%);max-width:100%;border-radius:26px 26px 0 0;margin:auto auto 0;overflow:hidden}
-dialog::backdrop{background:#0a0401cc}
-dialog img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-dialog .d{padding:8px 20px 24px;text-align:center}
-dialog h2{font-size:25px;font-weight:900;line-height:1.15;text-wrap:balance}
-dialog p{color:var(--mute);margin:8px 0 18px}
-dialog{max-height:100dvh;overflow:auto}
-dialog #dF{aspect-ratio:16/9;object-position:50% 22%}
-dialog p{margin:6px 0 14px}
-.cap{position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(60% 90% at 50% 45%,#ffa42e,#ff7a0a 45%,#e65300);aspect-ratio:2/1;user-select:none;-webkit-user-select:none}
-.cap .f{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:fill}
-.cap .k{position:absolute;left:0;width:23.125%;height:auto;aspect-ratio:900/486;filter:drop-shadow(0 4px 5px #6a1c00aa);z-index:1;pointer-events:none}
-.cap .esp{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:#fff;background:#0f080499}.cap .esp[hidden]{display:none}
-#cS{-webkit-appearance:none;appearance:none;width:100%;height:56px;margin:10px 0 14px;border-radius:16px;background:#2d180c;display:block;cursor:grab;touch-action:pan-y;padding:4px}
-#cS:active{cursor:grabbing}
-#cS::-webkit-slider-thumb{-webkit-appearance:none;width:70px;height:48px;border-radius:13px;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a0a02' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E") center/26px no-repeat}
-#cS::-moz-range-thumb{width:70px;height:48px;border:0;border-radius:13px;background:var(--gold)}
-dialog .b[disabled]{opacity:.45;cursor:not-allowed}
-dialog .b{width:100%}dialog .b+.b{margin-top:10px}
-@media(min-width:560px){dialog{border-radius:26px;margin:auto}}
 .t{position:fixed;left:18px;right:18px;bottom:20px;margin:auto;width:fit-content;max-width:calc(100% - 36px);background:#fff6ec;color:var(--dk);font-weight:700;padding:13px 18px;border-radius:14px;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;z-index:9}
 .t.on{opacity:1;transform:none}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
@@ -122,67 +136,77 @@ dialog .b{width:100%}dialog .b+.b{margin-top:10px}
 <a class="l" href="https://encontro.ochurch.com.br"><span><b>Encontro com Deus</b>22 a 24 de janeiro. Faça sua inscrição</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 <a class="l" href="https://ochurch.com.br"><span><b>Site da OChurch</b>Cultos, eventos e como chegar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div>
-<p class="pe">Para contar um voto por celular, guardamos só o seu voto e um código do aparelho e da rede. Não pedimos nome nem telefone.</p>
+<p class="pe">Seu nome e WhatsApp servem só para garantir um voto por pessoa. Só a organização da votação vê, e não vamos mandar mensagem.</p>
 </div></footer>
-
-<dialog id="dlg" aria-labelledby="dN"><img id="dF" alt=""><div class="d"><h2 id="dN"></h2><p>Arraste a coroa até o encaixe para confirmar. O voto não pode ser trocado.</p><div class="cap"><img class="f" id="cF" alt=""><img class="k" id="cK" src="img/coroa.webp" alt=""><span class="esp" id="cE">Carregando verificação</span></div><input type="range" id="cS" min="0" max="246" step="1" value="0" aria-label="Arraste a coroa até o encaixe"><button class="b" id="dS" disabled>Confirmar voto</button><button class="b g" id="dV">Voltar</button></div></dialog>
 <div class="t" id="t" role="status"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <script>
 {
 const API='https://n8n-er1i.srv2124444.hstgr.cloud/webhook/virada-api',LINK='https://mvcr2906-coder.github.io/virada/';
-const CASAIS=[['c1','Aly e Davi'],['c2','Hellen e Natanael'],['c3','Hellen e Kauan'],['c4','Danyara e Airton'],['c5','Thiago e Sara'],['c6','Vanessa e Davi'],['c7','Lana e Diego'],['c8','Kauan e Endy']];
-const $=i=>document.getElementById(i),nome=id=>(CASAIS.find(c=>c[0]===id)||[])[1];
+const REIS=[['r1','Davi'],['r2','Natanael'],['r3','Kauan'],['r4','Airton'],['r5','Thiago'],['r6','Diego']];
+const RAINHAS=[['q1','Aly'],['q2','Hellen'],['q3','Danyara'],['q4','Sara'],['q5','Vanessa'],['q6','Lana'],['q7','Endy']];
+const $=i=>document.getElementById(i),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mem={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
-const ck=()=>(document.cookie.match(/(?:^|; )virada=([\w-]+)/)||[])[1];
-let disp=mem.get('virada_id')||ck();
+let disp=mem.get('virada_id')||(document.cookie.match(/(?:^|; )virada=([\w-]+)/)||[])[1];
 if(!disp)disp='v'+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)+Math.random().toString(36).slice(2,12));
 mem.set('virada_id',disp);document.cookie='virada='+disp+';max-age=7776000;path=/;samesite=lax';
 const api=async o=>{const a=new AbortController(),h=setTimeout(()=>a.abort(),15000);try{const r=await fetch(API,{method:'POST',body:new URLSearchParams({d:JSON.stringify({...o,disp})}),signal:a.signal});return await r.json()}finally{clearTimeout(h)}};
 const toast=m=>{$('t').textContent=m;$('t').classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>$('t').classList.remove('on'),3600)};
-
+const vai=i=>setTimeout(()=>$(i).scrollIntoView({behavior:'smooth',block:'start'}),380);
 $('raios').innerHTML=Array.from({length:20},(_,i)=>{const a=i*Math.PI/10,c=Math.cos(a),s=Math.sin(a),f=i%2?84:96;return`<line x1="${c*52}" y1="${s*52}" x2="${c*f}" y2="${s*f}"/>`}).join('');
-$('lista').innerHTML=CASAIS.map(([id,n],i)=>`<article class="c" id="${id}"><img src="img/${id}.jpg" width="1080" height="810" alt="${n}"${i>1?' loading="lazy"':''}><span class="selo">Seu voto</span><div class="p"><h3>${n}</h3><button class="b" data-v="${id}" aria-label="Votar em ${n}">Votar</button></div></article>`).join('');
-
 const alvo=new Date('2027-01-01T00:00:00-03:00').getTime();
-const tic=()=>{const s=Math.floor((alvo-Date.now())/1000);if(s<=0){$('conta').textContent='Feliz 2027!';return}const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),z=n=>String(n).padStart(2,'0');$('conta').innerHTML=`Faltam <b>${d?d+(d>1?' dias ':' dia '):''}${z(h)}h ${z(m)}min ${z(s%60)}s</b>`};
-tic();setInterval(tic,1000);
+const tic=()=>{const s=Math.floor((alvo-Date.now())/1000);if(s<=0){$('conta').textContent='Feliz 2027!';return}const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),z=n=>String(n).padStart(2,'0');$('conta').innerHTML=`Faltam <b>${d?d+(d>1?' dias ':' dia '):''}${z(h)}h ${z(m)}min ${z(s%60)}s</b>`};tic();setInterval(tic,1000);
 
-const pinta=(meu,aberta=true)=>{
- document.querySelectorAll('.c').forEach(c=>c.classList.toggle('eu',c.id===meu));
- $('main').classList.toggle('fim',!!meu||!aberta);$('meu').hidden=!meu;
- const [h,p]=$('av').children;
- if(meu){$('meuN').textContent=nome(meu);$('zap').href='https://wa.me/?text='+encodeURIComponent('Votei em *'+nome(meu)+'* para Rei e Rainha da Virada da OChurch! Vote também: '+LINK);h.textContent='Voto confirmado';p.textContent=aberta?'Agora chame mais gente para votar.':'A votação foi encerrada. Obrigado por participar.'}
- else if(!aberta){h.textContent='Votação encerrada';p.textContent='Obrigado a todos que participaram.'}
- else{h.textContent='Quem merece a coroa?';p.textContent='Toque em votar no seu casal favorito. Cada celular vota uma vez, com verificação contra robôs.'}
-};
-pinta(mem.get('virada_voto'));
-api({acao:'status'}).then(r=>{if(r&&r.ok){mem.set('virada_voto',r.meu);pinta(r.meu,r.aberta)}}).catch(()=>{});
+const card=([id,n],i)=>`<button class="p" role="radio" aria-checked="false" data-id="${id}"><img class="f" src="img/${id}.jpg" width="720" height="960" alt=""${i>3?' loading="lazy"':''}><span class="s">Escolhido</span><b>${n}</b></button>`;
+$('gR').innerHTML=REIS.map(card).join('');$('gQ').innerHTML=RAINHAS.map(card).join('').replaceAll('Escolhido','Escolhida');
+const E={R:null,Q:null},LI={R:REIS,Q:RAINHAS};
+const vulto=q=>`<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="400" fill="#c94700"/><circle cx="150" cy="150" r="150" fill="#ff8a1e" opacity=".55"/><g fill="#1b0b04">${q==='R'?'<ellipse cx="150" cy="160" rx="58" ry="68"/><path d="M20 400c0-100 50-140 105-150v-40h50v40c55 10 105 50 105 150z"/>':'<path d="M75 235c22-10 17-50 17-88 0-48 26-74 58-74s58 26 58 74c0 38-5 78 17 88-12 12-32 12-46 4v12c50 14 92 50 96 149H25c4-99 46-135 96-149v-12c-14 8-34 8-46-4z"/>'}</g></svg>`;
+const meia=(q,e)=>`<div>${e.id==='outro'?vulto(q):`<img src="img/${esc(e.id)}.jpg" alt="">`}</div>`;
+const par=(r,q)=>`<div class="d">${meia('R',r)}${meia('Q',q)}<img class="co" src="img/coroa.webp" alt=""></div><div class="n"><div><b>${esc(r.nome)}</b><span>Rei</span></div><div><b>${esc(q.nome)}</b><span>Rainha</span></div></div>`;
+const marca=q=>{const e=E[q];document.querySelectorAll('#g'+q+' .p').forEach(b=>b.setAttribute('aria-checked',!!e&&b.dataset.id===e.id));$('g'+q).classList.toggle('tem',!!e);$('o'+q).setAttribute('aria-checked',!!e&&e.id==='outro');$('o'+q+'t').innerHTML=e&&e.id==='outro'?`${esc(e.nome)}<small>Toque para mudar o nome</small>`:q==='R'?'Meu rei não está na lista<small>Escrever o nome dele</small>':'Minha rainha não está na lista<small>Escrever o nome dela</small>'};
+const segue=q=>{marca(q);$('e'+q).hidden=true;$('sQ').hidden=false;if(E.R&&E.Q){const p=$('par');p.innerHTML=par(E.R,E.Q);p.classList.remove('vai');void p.offsetWidth;p.classList.add('vai');const era=$('sC').hidden;$('sC').hidden=false;vai('sC');if(era||!cap)novo()}else vai(E.R?'sQ':'sR')};
+for(const q of['R','Q']){
+ $('g'+q).onclick=e=>{const b=e.target.closest('.p');if(!b)return;const c=LI[q].find(c=>c[0]===b.dataset.id);E[q]={id:c[0],nome:c[1]};segue(q)};
+ $('o'+q).onclick=()=>{const h=!$('e'+q).hidden;$('e'+q).hidden=h;if(!h)$('i'+q).focus()};
+ const usa=()=>{const v=$('i'+q).value.replace(/\s+/g,' ').trim();const bom=(v.match(/\p{L}/gu)||[]).length>=3;$('i'+q).setAttribute('aria-invalid',!bom);if(!bom){toast('Escreva o nome para continuar');return}$('i'+q).blur();E[q]={id:'outro',nome:v};segue(q)};
+ $('u'+q).onclick=usa;$('i'+q).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();usa()}};
+ $('t'+q).onclick=()=>$('s'+q).scrollIntoView({behavior:'smooth'})}
 
 // captcha: o servidor sorteia o encaixe e confere; o aparelho resolve uma conta enquanto a pessoa arrasta
 const fp=(()=>{let s=[screen.width,screen.height,devicePixelRatio,navigator.hardwareConcurrency,navigator.language,new Date().getTimezoneOffset()].join('|');try{const c=document.createElement('canvas'),x=c.getContext('2d');x.font='18px Montserrat,Arial';x.fillText('OChurch 2027 \u{1F451}',2,20);s+=c.toDataURL()}catch(e){}let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return h.toString(36)})();
 const trab=`onmessage=e=>{const{id,bits}=e.data,K=[],H=[],q={};let n=2,c=0;while(c<64){if(!q[n]){for(let i=n*n;i<312;i+=n)q[i]=1;if(c<8)H[c]=Math.pow(n,.5)*4294967296|0;K[c++]=Math.pow(n,1/3)*4294967296|0}n++}const r=(x,n)=>x>>>n|x<<32-n,w=new Int32Array(64);const sha=s=>{const L=s.length,b=new Uint8Array(L+9+63&~63);for(let i=0;i<L;i++)b[i]=s.charCodeAt(i);b[L]=128;const t=L*8,B=b.length;b[B-1]=t;b[B-2]=t>>>8;let h=H.slice();for(let o=0;o<B;o+=64){let[a,x,y,d,e,f,g,k]=h;for(let i=0;i<64;i++){w[i]=i<16?b[o+i*4]<<24|b[o+i*4+1]<<16|b[o+i*4+2]<<8|b[o+i*4+3]:(r(w[i-2],17)^r(w[i-2],19)^w[i-2]>>>10)+w[i-7]+(r(w[i-15],7)^r(w[i-15],18)^w[i-15]>>>3)+w[i-16]|0;const t=k+(r(e,6)^r(e,11)^r(e,25))+(e&f^~e&g)+K[i]+w[i]|0,u=(r(a,2)^r(a,13)^r(a,22))+(a&x^a&y^x&y)|0;k=g;g=f;f=e;e=d+t|0;d=y;y=x;x=a;a=t+u|0}h=[a,x,y,d,e,f,g,k].map((v,i)=>v+h[i]|0)}return h[0]>>>0};let i=0;while(sha(id+':'+i)>>>32-bits)i++;postMessage(i)}`;
 let cap=null,wk=null;
-const novo=async()=>{cap=null;$('dS').disabled=true;$('cS').value=0;$('cS').disabled=true;$('cK').style.left='0';$('cE').hidden=false;$('cE').textContent='Carregando verificação';if(wk)wk.terminate();
+const novo=async()=>{cap=null;$('cS').value=0;$('cS').disabled=true;$('cK').style.left='0';$('cE').hidden=false;$('cE').textContent='Carregando verificação';if(wk)wk.terminate();
  try{const r=await api({acao:'desafio'});
-  if(!r.ok){if(r.erro==='ja_votou'){mem.set('virada_voto',r.meu);$('dlg').close();pinta(r.meu);toast('Este celular já votou em '+nome(r.meu)+'.')}else if(r.erro==='fechada'){$('dlg').close();pinta(null,false);toast('A votação já foi encerrada.')}else $('cE').textContent=r.erro==='limite'?'Muitas tentativas nesta rede. Espere 10 minutos ou use os dados do celular':'Não carregou. Feche e tente de novo';return}
-  $('cF').src='data:image/png;base64,'+r.img;$('cK').style.top=r.y/160*100+'%';$('cE').hidden=true;$('cS').disabled=false;cap={id:r.id};
+  if(!r.ok){if(r.erro==='ja')fim(null,r.rodada);else if(r.erro==='fechada')fechou();else $('cE').textContent=r.erro==='limite'?'Muitas tentativas nesta rede. Espere 10 minutos ou use os dados do celular':'Não carregou. Toque aqui para tentar de novo';return}
+  $('cF').src='data:image/png;base64,'+r.img;$('cK').style.top=r.y/160*100+'%';$('cE').hidden=true;$('cS').disabled=false;cap={id:r.id,t:Date.now()};
   cap.n=new Promise((ok,no)=>{wk=new Worker(URL.createObjectURL(new Blob([trab],{type:'text/javascript'})));wk.onmessage=e=>ok(e.data);wk.onerror=no;wk.postMessage({id:r.id,bits:r.bits})})}
- catch(e){$('cE').textContent='Sem conexão. Feche e tente de novo'}};
-$('cS').oninput=()=>{$('cK').style.left=$('cS').value/320*100+'%';$('dS').disabled=!cap||+$('cS').value<20};
+ catch(e){$('cE').textContent='Sem conexão. Toque aqui para tentar de novo'}};
+$('cE').onclick=()=>{if(!cap&&!$('cE').textContent.startsWith('Carr'))novo()};
+$('cS').oninput=()=>{$('cK').style.left=$('cS').value/320*100+'%';$('cEr').textContent=''};
 
-let sel=null;
-$('lista').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;sel=b.dataset.v;$('dF').src=`img/${sel}.jpg`;$('dN').textContent='Votar em '+nome(sel)+'?';$('dlg').showModal();$('dlg').scrollTop=0;novo()};
-$('dV').onclick=()=>$('dlg').close();
-$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
-$('dS').onclick=async()=>{const b=$('dS');b.disabled=true;b.textContent='Enviando voto';
- try{const r=await api({acao:'votar',casal:sel,fp,c:{id:cap.id,x:+$('cS').value,n:await cap.n}});
-  if(r.ok||r.erro==='ja_votou'){mem.set('virada_voto',r.meu);$('dlg').close();pinta(r.meu);$('av').scrollIntoView({block:'start'});if(r.ok)confete();else toast('Este celular já votou em '+nome(r.meu)+'.')}
-  else if(r.erro==='fechada'){$('dlg').close();pinta(null,false);toast('A votação já foi encerrada.')}
-  else{toast(r.erro==='captcha'?'A coroa não encaixou. Tente de novo.':'Não deu para registrar. Tente de novo.');b.textContent='Confirmar voto';await novo();return}}
- catch(e){toast('Sem conexão com a votação. Tente de novo.');b.disabled=false}
- b.textContent='Confirmar voto'};
+$('fo').oninput=()=>{let d=$('fo').value.replace(/\D/g,'');if(d.length>11&&d.startsWith('55'))d=d.slice(2);d=d.slice(0,11);$('fo').value=d.length<3?d:`(${d.slice(0,2)}) ${d.slice(2,3)}${d.length>3?' '+d.slice(3,7):''}${d.length>7?'-'+d.slice(7):''}`;$('foE').textContent=''};
+$('nm').oninput=()=>$('nmE').textContent='';
+const err=(c,m)=>{$(c+'E').textContent=m;$(c).setAttribute('aria-invalid',!!m);if(m)$(c).focus()};
+const FN='Escreva seu nome e sobrenome.',FF='Confira o número. Precisa ter DDD e 9 dígitos.';
+$('fm').onsubmit=async e=>{e.preventDefault();const n=$('nm').value.replace(/\s+/g,' ').trim(),f=$('fo').value.replace(/\D/g,'');err('nm','');err('fo','');$('nm').removeAttribute('aria-invalid');$('fo').removeAttribute('aria-invalid');
+ if(n.split(' ').filter(p=>p.length>1).length<2)return err('nm',FN);if(f.length!==11||f[2]!=='9')return err('fo',FF);
+ if(!cap){$('cEr').textContent='Espere a verificação carregar.';return}if(+$('cS').value<20){$('cEr').textContent='Arraste a coroa até o encaixe antes de confirmar.';return}
+ const b=$('ok');b.disabled=true;b.textContent='Enviando voto';
+ try{const r=await api({acao:'votar',nome:n,fone:f,rei:E.R.id,reiTxt:E.R.id==='outro'?E.R.nome:'',rainha:E.Q.id,rainhaTxt:E.Q.id==='outro'?E.Q.nome:'',fp,c:{id:cap.id,x:+$('cS').value,n:await cap.n}});
+  if(r.ok){fim({R:E.R,Q:E.Q},r.rodada,true)}else if(r.erro==='ja')fim(null,r.rodada,true);else if(r.erro==='fechada')fechou();else if(r.erro==='nome')err('nm',FN);else if(r.erro==='fone')err('fo',FF);
+  else{if(r.erro==='captcha')$('cEr').textContent='A coroa não encaixou. Tente de novo.';else toast('Não deu para registrar. Tente de novo.');await novo()}}
+ catch(x){toast('Sem conexão com a votação. Tente de novo.')}
+ b.disabled=false;b.textContent='Confirmar voto'};
+
+const some=()=>['sR','sQ','sC'].forEach(i=>$(i).hidden=true);
+$('zap').href='https://wa.me/?text='+encodeURIComponent('Já votei no Rei e na Rainha da Virada da OChurch! Vote também: '+LINK);
+const fim=(v,rodada,agora)=>{if(rodada)mem.set('virada_ok',JSON.stringify({rodada,v}));some();$('sF').hidden=false;$('fT').textContent=v?'Parabéns!':'Voto registrado';$('fP').textContent=v?'Seu voto foi registrado.':'Seu voto já está registrado. Cada pessoa vota uma vez. Obrigado por participar!';$('par2').hidden=!v;if(v)$('par2').innerHTML=par(v.R,v.Q);if(agora){$('sF').scrollIntoView({block:'start'});if(v)confete()}};
+const fechou=()=>{some();$('sF').hidden=false;$('fT').textContent='Votação encerrada';$('fP').textContent='Obrigado a todos que participaram.';$('par2').hidden=true;$('zap').hidden=true};
+let salvo=null;try{salvo=JSON.parse(mem.get('virada_ok')||'null')}catch(e){}
+if(salvo)fim(salvo.v);
+api({acao:'status'}).then(r=>{if(!r||!r.ok||!r.rodada)return;if(salvo&&salvo.rodada!==r.rodada&&!r.votou){mem.set('virada_ok',null);$('sF').hidden=true;$('sR').hidden=false;salvo=null}if(r.votou&&!salvo)fim(null,r.rodada);if(!r.aberta&&!salvo&&!r.votou)fechou()}).catch(()=>{});
 
 function confete(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=$('fx'),x=c.getContext('2d'),k=Math.min(2,devicePixelRatio||1),W=c.width=innerWidth*k,H=c.height=innerHeight*k,cor=['#ff7a0a','#ffce6e','#ffffff','#e65300','#ffa42e'];
  const p=Array.from({length:130},(_,i)=>({x:W/2+(Math.random()-.5)*W*.5,y:H*.42,vx:(Math.random()-.5)*15*k,vy:(-8-Math.random()*13)*k,r:(4+Math.random()*6)*k,a:Math.random()*6,s:(Math.random()-.5)*.3,c:cor[i%5]}));let n=0;
