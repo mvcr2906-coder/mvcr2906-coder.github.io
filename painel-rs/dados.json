@@ -1,9 +1,9 @@
 {
- "atualizado": "27/12/2026 07:54",
+ "atualizado": "29/12/2026 13:24",
  "inicio": "28/11/2026",
  "vendas": 5,
- "veiculando": true,
- "motivoParado": "",
+ "veiculando": false,
+ "motivoParado": "saldo insuficiente",
  "recargas": [
   [
    "30/11/2026",
@@ -227,37 +227,51 @@
    "26/12",
    149.03,
    104,
-   202,
+   203,
    76
   ],
   [
    "27/12",
-   15.39,
-   14,
-   27,
-   5
+   114.3,
+   84,
+   194,
+   50
+  ],
+  [
+   "28/12",
+   64.19,
+   66,
+   122,
+   49
+  ],
+  [
+   "29/12",
+   0,
+   0,
+   0,
+   1
   ]
  ],
  "total": {
-  "gasto": 2692.02,
-  "impressoes": 194785,
-  "alcance": 73978,
-  "cliquesLink": 2703,
-  "cliques": 5150,
-  "conversas": 1242
+  "gasto": 2855.12,
+  "impressoes": 206787,
+  "alcance": 75992,
+  "cliquesLink": 2839,
+  "cliques": 5440,
+  "conversas": 1337
  },
  "anuncios": [
   [
    "AD26 · Reels 31/07",
-   669.26,
-   407,
+   766.86,
+   477,
    "conversas",
    1
   ],
   [
    "AD00 · Reels (mais visto)",
-   685.4,
-   322,
+   750.9,
+   347,
    "conversas",
    1
   ],
