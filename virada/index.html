@@ -100,14 +100,14 @@ form h3{font-size:20px;font-weight:800;margin:24px 0 10px;line-height:1.2}form .
 
 [hidden]{display:none!important}.gps,.esp1{text-align:center}.pin{width:74px;color:var(--gold);display:block;margin:0 auto 10px}.gps .b,.fimv .b{min-height:58px;padding:0 30px;font-size:18px}
 .aj{max-width:472px;margin:20px auto 0;background:#2d180c;border-radius:18px;padding:16px 18px;text-align:start;line-height:1.45}.aj b{display:block;font-size:18px;font-weight:800;margin-bottom:4px}.aj ol{margin:8px 0 0;padding-left:20px}.aj li{margin-bottom:6px}
-.fimv{text-align:center;padding-bottom:10px}.fimv h2{font-size:clamp(40px,12vw,64px)!important;color:var(--gold)}.fimv>p{font-size:18px;color:var(--ink)!important;font-weight:600}
+.gps .lo{color:var(--mute);font-size:15px;max-width:34ch;margin:12px auto 0}.fimv{text-align:center;padding-bottom:10px}.fimv h2{font-size:clamp(40px,12vw,64px)!important;color:var(--gold)}.fimv>p{font-size:18px;color:var(--ink)!important;font-weight:600}
 .fimv .b{margin-top:22px}
 </style>
 <main class="w" id="main">
 <section class="passo esp1" id="sW"><h2>Carregando</h2><p>Só um instante.</p></section>
-<section class="passo gps" id="sL" hidden><svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg>
-<h2>Você está na festa?</h2><p>A votação é só para quem está aqui. Libere a localização do celular para votar.</p>
-<button class="b" id="bL">Liberar localização</button><div class="aj" id="aj" role="alert" hidden></div></section>
+<section class="passo gps" id="sL" hidden><svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M8 8h3v3H8zM13.5 8H16v2.5M8 13.5V16h2.5M13.5 13.5H16V16h-2.5z"/></svg>
+<h2>Aponte a câmera para o telão</h2><p id="lP">Só vota quem está na festa. Leia o QR code que está no telão agora e você entra direto.</p>
+<button class="b g" id="bL">Não consigo ler o QR code</button><p class="lo">Nesse caso, o celular vai pedir a sua localização para confirmar que você está aqui.</p><div class="aj" id="aj" role="alert" hidden></div></section>
 <section class="passo" id="sR" hidden><h2>Escolha o rei</h2><p>Toque na foto dele. Se ele não estiver aqui, escreva o nome.</p><div class="gr" id="gR" role="radiogroup" aria-label="Reis"></div>
 <button class="ou" id="oR" role="radio" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg><span id="oRt">Meu rei não está na lista<small>Escrever o nome dele</small></span></button>
 <div class="esc" id="eR" hidden><label for="iR">Nome do rei</label><input type="text" id="iR" maxlength="40" autocomplete="off" placeholder="Nome e sobrenome"><button class="b" id="uR">Usar nome</button></div></section>
@@ -142,7 +142,7 @@ form h3{font-size:20px;font-weight:800;margin:24px 0 10px;line-height:1.2}form .
 <a class="l" href="https://encontro.ochurch.com.br"><span><b>Encontro com Deus</b>22 a 24 de janeiro. Faça sua inscrição</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 <a class="l" href="https://ochurch.com.br"><span><b>Site da OChurch</b>Cultos, eventos e como chegar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div>
-<p class="pe">Seu nome e WhatsApp servem só para garantir um voto por pessoa. Só a organização da votação vê, e não vamos mandar mensagem. A localização é conferida na hora do voto: guardamos só a distância até a festa, não o lugar onde você está.</p>
+<p class="pe">Seu nome e WhatsApp servem só para garantir um voto por pessoa. Só a organização da votação vê, e não vamos mandar mensagem. Se você votar pela localização, guardamos só a distância até a festa, não o lugar onde você está.</p>
 </div></footer>
 <div class="t" id="t" role="status"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -157,7 +157,9 @@ const mem={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(
 let disp=mem.get('virada_id')||(document.cookie.match(/(?:^|; )virada=([\w-]+)/)||[])[1];
 if(!disp)disp='v'+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)+Math.random().toString(36).slice(2,12));
 mem.set('virada_id',disp);document.cookie='virada='+disp+';max-age=7776000;path=/;samesite=lax';
-const api=async o=>{const a=new AbortController(),h=setTimeout(()=>a.abort(),15000);try{const r=await fetch(API,{method:'POST',body:new URLSearchParams({d:JSON.stringify({...o,disp})}),signal:a.signal});return await r.json()}finally{clearTimeout(h)}};
+// quem le o QR do telao chega com a chave ?k=; ela sai do endereco para o link copiado nao servir para quem esta fora
+let QK=(new URLSearchParams(location.search).get('k')||'').replace(/\W/g,'').slice(0,8),PASSE=mem.get('virada_passe')||'',porta=false;const veioQR=!!QK;if(QK){mem.set('virada_k',QK);try{history.replaceState(null,'',location.pathname)}catch(e){}}else QK=mem.get('virada_k')||'';
+const api=async o=>{const a=new AbortController(),h=setTimeout(()=>a.abort(),15000);try{const r=await fetch(API,{method:'POST',body:new URLSearchParams({d:JSON.stringify({...o,disp,k:QK,passe:PASSE})}),signal:a.signal});return await r.json()}finally{clearTimeout(h)}};
 const toast=m=>{$('t').textContent=m;$('t').classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>$('t').classList.remove('on'),3600)};
 const vai=i=>setTimeout(()=>$(i).scrollIntoView({behavior:'smooth',block:'start'}),380);
 $('raios').innerHTML=Array.from({length:20},(_,i)=>{const a=i*Math.PI/10,c=Math.cos(a),s=Math.sin(a),f=i%2?84:96;return`<line x1="${c*52}" y1="${s*52}" x2="${c*f}" y2="${s*f}"/>`}).join('');
@@ -200,7 +202,7 @@ $('fm').onsubmit=async e=>{e.preventDefault();const n=$('nm').value.replace(/\s+
  if(n.split(' ').filter(p=>p.length>1).length<2)return err('nm',FN);if(f.length!==11||f[2]!=='9')return err('fo',FF);
  if(!cap){$('cEr').textContent='Espere a verificação carregar.';return}if(+$('cS').value<20){$('cEr').textContent='Arraste a coroa até o encaixe antes de confirmar.';return}
  const b=$('ok');b.disabled=true;b.textContent='Enviando voto';
- try{if(LOC.exige&&(!geo||Date.now()-geo.t>480000))try{geo=await onde()}catch(e){}const r=await api({acao:'votar',...(geo?{lat:geo.lat,lon:geo.lon,acc:geo.acc}:{}),nome:n,fone:f,rei:E.R.id,reiTxt:E.R.id==='outro'?E.R.nome:'',rainha:E.Q.id,rainhaTxt:E.Q.id==='outro'?E.Q.nome:'',fp,c:{id:cap.id,x:+$('cS').value,n:await cap.n}});
+ try{if(LOC.exige&&!porta&&(!geo||Date.now()-geo.t>480000))try{geo=await onde()}catch(e){}const r=await api({acao:'votar',...(geo?{lat:geo.lat,lon:geo.lon,acc:geo.acc}:{}),nome:n,fone:f,rei:E.R.id,reiTxt:E.R.id==='outro'?E.R.nome:'',rainha:E.Q.id,rainhaTxt:E.Q.id==='outro'?E.Q.nome:'',fp,c:{id:cap.id,x:+$('cS').value,n:await cap.n}});
   if(r.ok){fim({R:E.R,Q:E.Q},r.rodada,true)}else if(r.erro==='ja')fim(null,r.rodada,true);else if(r.erro==='fechada')fechou(r.estado);else if(['local','longe','impreciso'].includes(r.erro)){some();$('sL').hidden=false;if(r.erro==='longe')longe(r.m);else if(r.erro==='impreciso')aprox();else confere();vai('sL')}else if(r.erro==='nome')err('nm',FN);else if(r.erro==='fone')err('fo',FF);
   else{if(r.erro==='captcha')$('cEr').textContent='A coroa não encaixou. Tente de novo.';else toast('Não deu para registrar. Tente de novo.');await novo()}}
  catch(x){toast('Sem conexão com a votação. Tente de novo.')}
@@ -223,11 +225,11 @@ const onde=async()=>{let g;try{g=await pega({enableHighAccuracy:true,timeout:120
 const entra=()=>{$('sW').hidden=$('sL').hidden=true;$('sR').hidden=false;if(E.R)$('sQ').hidden=false;if(E.R&&E.Q){$('sC').hidden=false;if(!cap)novo()}};
 const confere=async()=>{const b=$('bL');b.disabled=true;b.textContent='Conferindo';$('aj').hidden=true;try{const g=await onde(),m=metros(g.lat,g.lon,LOC.lat,LOC.lon);if(g.acc>500)aprox();else if(m-Math.min(g.acc,100)>LOC.raio)longe(m);else{geo=g;entra();vai('sR')}}catch(e){if(e.code===1)negou();else ajuda('Não achamos sua localização','Ligue o GPS e o Wi-Fi do celular e tente de novo.')}b.disabled=false;if(b.textContent==='Conferindo')b.textContent='Tentar de novo'};
 $('bL').onclick=confere;
-const abre=()=>{if(!LOC.exige){entra();return}$('sW').hidden=true;$('sL').hidden=false;if(navigator.permissions)navigator.permissions.query({name:'geolocation'}).then(p=>{if(p.state==='granted')confere()}).catch(()=>{})};
+const abre=()=>{if(!LOC.exige||porta){entra();return}$('sW').hidden=true;$('sL').hidden=false;if(navigator.permissions)navigator.permissions.query({name:'geolocation'}).then(p=>{if(p.state==='granted')confere()}).catch(()=>{})};
 
 let salvo=null;try{salvo=JSON.parse(mem.get('virada_ok')||'null')}catch(e){}
 if(salvo)fim(salvo.v);
-const inicio=()=>api({acao:'status'}).then(r=>{if(!r||!r.ok||!r.rodada)throw 0;LOC=r.local||LOC;if(salvo&&salvo.rodada!==r.rodada&&!r.votou){mem.set('virada_ok',null);$('sF').hidden=true;salvo=null}if(r.votou&&!salvo)return fim(null,r.rodada);if(salvo)return;if(r.estado!=='aberta')return fechou(r.estado);abre()}).catch(()=>{if(salvo)return;$('sW').innerHTML='<h2>Sem conexão</h2><p>Confira a internet do celular e tente de novo.</p><button class="b" onclick="location.reload()">Tentar de novo</button>'});inicio();
+const inicio=(n=0)=>api({acao:'status'}).then(r=>{if(!r||!r.ok||!r.rodada)throw 0;LOC=r.local||LOC;porta=!!r.porta;if(r.passe){PASSE=r.passe;mem.set('virada_passe',PASSE);mem.set('virada_k',null);QK=''}else if(veioQR)$('lP').textContent='Esse QR code já trocou. Aponte a câmera para o que está no telão agora e você entra direto.';if(salvo&&salvo.rodada!==r.rodada&&!r.votou){mem.set('virada_ok',null);$('sF').hidden=true;salvo=null}if(r.votou&&!salvo)return fim(null,r.rodada);if(salvo)return;if(r.estado!=='aberta')return fechou(r.estado);abre()}).catch(()=>{if(salvo)return;if(n<3){setTimeout(()=>inicio(n+1),900+n*1500+Math.random()*900);return}$('sW').innerHTML='<h2>Sem conexão</h2><p>Confira a internet do celular e tente de novo.</p><button class="b" onclick="location.reload()">Tentar de novo</button>'});inicio();
 
 function confete(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=$('fx'),x=c.getContext('2d'),k=Math.min(2,devicePixelRatio||1),W=c.width=innerWidth*k,H=c.height=innerHeight*k,cor=['#ff7a0a','#ffce6e','#ffffff','#e65300','#ffa42e'];
  const p=Array.from({length:130},(_,i)=>({x:W/2+(Math.random()-.5)*W*.5,y:H*.42,vx:(Math.random()-.5)*15*k,vy:(-8-Math.random()*13)*k,r:(4+Math.random()*6)*k,a:Math.random()*6,s:(Math.random()-.5)*.3,c:cor[i%5]}));let n=0;
