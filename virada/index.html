@@ -150,7 +150,7 @@ form h3{font-size:20px;font-weight:800;margin:24px 0 10px;line-height:1.2}form .
 <script>
 {
 const API='https://n8n-er1i.srv2124444.hstgr.cloud/webhook/virada-api',LINK='https://mvcr2906-coder.github.io/virada/';
-const REIS=[['r1','Davi'],['r2','Natanael'],['r3','Kauan'],['r4','Airton'],['r5','Thiago'],['r6','Diego']];
+const REIS=[['r1','Davi'],['r2','Natanael'],['r3','Kauan'],['r4','Airton'],['r6','Diego']];
 const RAINHAS=[['q1','Aly'],['q2','Hellen'],['q3','Danyara'],['q4','Sara'],['q5','Vanessa'],['q6','Lana'],['q7','Endy']];
 const $=i=>document.getElementById(i),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mem={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
@@ -175,7 +175,7 @@ const segue=q=>{marca(q);$('e'+q).hidden=true;$('sQ').hidden=false;if(E.R&&E.Q){
 for(const q of['R','Q']){
  $('g'+q).onclick=e=>{const b=e.target.closest('.p');if(!b)return;const c=LI[q].find(c=>c[0]===b.dataset.id);E[q]={id:c[0],nome:c[1]};segue(q)};
  $('o'+q).onclick=()=>{const h=!$('e'+q).hidden;$('e'+q).hidden=h;if(!h)$('i'+q).focus()};
- const usa=()=>{const v=$('i'+q).value.replace(/\s+/g,' ').trim();const bom=(v.match(/\p{L}/gu)||[]).length>=3;$('i'+q).setAttribute('aria-invalid',!bom);if(!bom){toast('Escreva o nome para continuar');return}$('i'+q).blur();E[q]={id:'outro',nome:v};segue(q)};
+ const usa=()=>{const v=$('i'+q).value.replace(/\s+/g,' ').trim();const bom=(v.match(/\p{L}/gu)||[]).length>=3;$('i'+q).setAttribute('aria-invalid',!bom);if(!bom){toast('Escreva o nome para continuar');return}if(q==='R'&&/^th?iago( .*)?( neres)$|^th?iago$/.test(v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase())){toast('O Thiago Neres não está participando. Escolha outro nome.');return}$('i'+q).blur();E[q]={id:'outro',nome:v};segue(q)};
  $('u'+q).onclick=usa;$('i'+q).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();usa()}};
  $('t'+q).onclick=()=>$('s'+q).scrollIntoView({behavior:'smooth'})}
 

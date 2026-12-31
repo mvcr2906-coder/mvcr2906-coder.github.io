@@ -89,7 +89,7 @@ body.quieto{cursor:none}
 <script>
 {
 const API='https://n8n-er1i.srv2124444.hstgr.cloud/webhook/virada-api',$=i=>document.getElementById(i),espera=t=>new Promise(r=>setTimeout(r,t));
-const LI={R:[['r1','Davi'],['r2','Natanael'],['r3','Kauan'],['r4','Airton'],['r5','Thiago'],['r6','Diego']],Q:[['q1','Aly'],['q2','Hellen'],['q3','Danyara'],['q4','Sara'],['q5','Vanessa'],['q6','Lana'],['q7','Endy']]};
+const LI={R:[['r1','Davi'],['r2','Natanael'],['r3','Kauan'],['r4','Airton'],['r6','Diego']],Q:[['q1','Aly'],['q2','Hellen'],['q3','Danyara'],['q4','Sara'],['q5','Vanessa'],['q6','Lana'],['q7','Endy']]};
 for(const q in LI)LI[q]=LI[q].map(([id,nome])=>({id,nome}));
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const foto=(c,q)=>c.id==='outro'?'n'+q+'.svg':'../img/'+c.id+'.jpg',igual=(a,b)=>a.id===b.id&&(a.id!=='outro'||a.nome===b.nome);
